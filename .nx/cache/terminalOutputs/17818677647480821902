@@ -1,0 +1,57 @@
+[4m[34mapps/client/src/components/stripe/stripe-checkout.tsx:91:11[39m[24m - [31m[1merror[22m[39m [90mTS2322[39m: Type '{}' is not assignable to type 'StripeCardElement | StripeCardNumberElement | { token: string; }'.
+
+[0m [90m 89 | [39m      [36mconst[39m { error[33m,[39m paymentIntent } [33m=[39m await stripe[33m.[39mconfirmCardPayment(clientSecret[33m,[39m {[0m
+[0m [90m 90 | [39m        payment_method[33m:[39m {[0m
+[0m[31m[1m>[22m[39m[90m 91 | [39m          card[33m:[39m {[0m
+[0m [90m    | [39m          [31m[1m^[22m[39m[0m
+[0m [90m 92 | [39m            [90m// This would typically be a Stripe Elements card input[39m[0m
+[0m [90m 93 | [39m            [90m// For now, this is a simplified example[39m[0m
+[0m [90m 94 | [39m          }[33m,[39m[0m
+
+[4m[34mapps/client/src/pages/checkout/page.tsx:13:46[39m[24m - [31m[1merror[22m[39m [90mTS2307[39m: Cannot find module 'react-router-dom' or its corresponding type declarations.
+
+[0m [90m 11 | [39m[36mimport[39m { loadStripe } from [32m"@stripe/stripe-js"[39m[33m;[39m[0m
+[0m [90m 12 | [39m[36mimport[39m { useEffect[33m,[39m useState } from [32m"react"[39m[33m;[39m[0m
+[0m[31m[1m>[22m[39m[90m 13 | [39m[36mimport[39m { useNavigate[33m,[39m useSearchParams } from [32m"react-router-dom"[39m[33m;[39m[0m
+[0m [90m    | [39m                                             [31m[1m^[22m[39m[0m
+[0m [90m 14 | [39m[0m
+[0m [90m 15 | [39m[36mimport[39m { toast } from [32m"@/client/hooks/use-toast"[39m[33m;[39m[0m
+[0m [90m 16 | [39m[36mimport[39m { useStripeConfig } from [32m"@/client/services/stripe"[39m[33m;[39m[0m
+
+[4m[34mapps/client/src/pages/checkout/success.tsx:4:46[39m[24m - [31m[1merror[22m[39m [90mTS2307[39m: Cannot find module 'react-router-dom' or its corresponding type declarations.
+
+[0m [90m 2 | [39m[36mimport[39m { [33mCheckCircle[39m[33m,[39m [33mCoins[39m } from [32m"@phosphor-icons/react"[39m[33m;[39m[0m
+[0m [90m 3 | [39m[36mimport[39m { useEffect } from [32m"react"[39m[33m;[39m[0m
+[0m[31m[1m>[22m[39m[90m 4 | [39m[36mimport[39m { useNavigate[33m,[39m useSearchParams } from [32m"react-router-dom"[39m[33m;[39m[0m
+[0m [90m   | [39m                                             [31m[1m^[22m[39m[0m
+[0m [90m 5 | [39m[0m
+[0m [90m 6 | [39m[36mimport[39m {[0m
+[0m [90m 7 | [39m  [33mButton[39m[33m,[39m[0m
+
+[4m[34mapps/client/src/pages/dashboard/credits/stripe-page.tsx:38:17[39m[24m - [31m[1merror[22m[39m [90mTS2339[39m: Property 'refetch' does not exist on type '{ user: UserDto | undefined; loading: boolean; error: Error | null; }'.
+
+[0m [90m 36 | [39m[0m
+[0m [90m 37 | [39m[36mexport[39m [36mconst[39m [33mStripeCreditsPage[39m [33m=[39m () [33m=>[39m {[0m
+[0m[31m[1m>[22m[39m[90m 38 | [39m  [36mconst[39m { user[33m,[39m refetch } [33m=[39m useUser()[33m;[39m[0m
+[0m [90m    | [39m                [31m[1m^[22m[39m[0m
+[0m [90m 39 | [39m  [36mconst[39m [loading[33m,[39m setLoading] [33m=[39m useState([36mfalse[39m)[33m;[39m[0m
+[0m [90m 40 | [39m  [36mconst[39m [clientSecret[33m,[39m setClientSecret] [33m=[39m useState[33m<[39m[33mstring[39m [33m|[39m [36mnull[39m[33m>[39m([36mnull[39m)[33m;[39m[0m
+[0m [90m 41 | [39m  [36mconst[39m [selectedPackage[33m,[39m setSelectedPackage] [33m=[39m useState[33m<[39m[33mCreditPackage[39m [33m|[39m [36mnull[39m[33m>[39m([36mnull[39m)[33m;[39m[0m
+
+[4m[34mapps/client/src/pages/dashboard/credits/stripe-page.tsx:270:17[39m[24m - [31m[1merror[22m[39m [90mTS2322[39m: Type '"default" | "outline"' is not assignable to type '"error" | "link" | "primary" | "secondary" | "warning" | "info" | "success" | "outline" | "ghost" | null | undefined'.
+  Type '"default"' is not assignable to type '"error" | "link" | "primary" | "secondary" | "warning" | "info" | "success" | "outline" | "ghost" | null | undefined'.
+
+[0m [90m 268 | [39m                disabled[33m=[39m{loading}[0m
+[0m [90m 269 | [39m                className[33m=[39m[32m"w-full"[39m[0m
+[0m[31m[1m>[22m[39m[90m 270 | [39m                variant[33m=[39m{pkg[33m.[39mpopular [33m?[39m [32m"default"[39m [33m:[39m [32m"outline"[39m}[0m
+[0m [90m     | [39m                [31m[1m^[22m[39m[0m
+[0m [90m 271 | [39m                onClick[33m=[39m{() [33m=>[39m handlePurchase(pkg)}[0m
+[0m [90m 272 | [39m              [33m>[39m[0m
+[0m [90m 273 | [39m                {loading [33m&&[39m selectedPackage[33m?[39m[33m.[39mid [33m===[39m pkg[33m.[39mid [33m?[39m ([0m
+
+Found 5 errors.
+
+[0m[7m[1m[31m NX [39m[22m[27m[0m  [31mFound type errors. See above.[39m
+
+Pass --verbose to see the stacktrace.
+

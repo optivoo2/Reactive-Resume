@@ -1,0 +1,12 @@
+
+Linting "server"...
+[0m[0m
+[0m[4m/home/arthur/Reactive-Resume/apps/server/src/stripe/stripe.service.ts[24m[0m
+[0m  [2m165:49[22m  [31merror[39m  Unnecessary conditional, expected left-hand side of `??` operator to be possibly null or undefined  [2m@typescript-eslint/no-unnecessary-condition[22m[0m
+[0m  [2m175:52[22m  [31merror[39m  Unnecessary conditional, expected left-hand side of `??` operator to be possibly null or undefined  [2m@typescript-eslint/no-unnecessary-condition[22m[0m
+[0m  [2m307:9[22m   [31merror[39m  Unnecessary conditional, value is always falsy                                                      [2m@typescript-eslint/no-unnecessary-condition[22m[0m
+[0m[0m
+[0m[31m[1m✖ 3 problems (3 errors, 0 warnings)[22m[39m[0m
+[0m[31m[1m[22m[39m[0m
+✖ 3 problems (3 errors, 0 warnings)
+

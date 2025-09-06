@@ -1,0 +1,54 @@
+# Coolify Deployment Configuration
+# This file is optimized for Coolify deployment
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      # Database
+      - DATABASE_URL=${DATABASE_URL}
+      # Authentication
+      - ACCESS_TOKEN_SECRET=${ACCESS_TOKEN_SECRET}
+      - REFRESH_TOKEN_SECRET=${REFRESH_TOKEN_SECRET}
+      # Chrome/PDF
+      - CHROME_URL=${CHROME_URL:-ws://chrome:8080}
+      - CHROME_TOKEN=${CHROME_TOKEN}
+      # Storage
+      - STORAGE_ENDPOINT=${STORAGE_ENDPOINT}
+      - STORAGE_PORT=${STORAGE_PORT:-9000}
+      - STORAGE_ACCESS_KEY=${STORAGE_ACCESS_KEY}
+      - STORAGE_SECRET_KEY=${STORAGE_SECRET_KEY}
+      - STORAGE_BUCKET=${STORAGE_BUCKET:-reactive-resume}
+      - STORAGE_USE_SSL=${STORAGE_USE_SSL:-true}
+      - STORAGE_URL=${STORAGE_URL}
+      # Stripe
+      - STRIPE_SECRET_KEY=${STRIPE_SECRET_KEY}
+      - STRIPE_PUBLISHABLE_KEY=${STRIPE_PUBLISHABLE_KEY}
+      - STRIPE_WEBHOOK_SECRET=${STRIPE_WEBHOOK_SECRET}
+      # Mail
+      - MAIL_FROM=${MAIL_FROM}
+      - SMTP_URL=${SMTP_URL}
+      # URLs
+      - PUBLIC_URL=${PUBLIC_URL}
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  chrome:
+    image: browserless/chrome:latest
+    environment:
+      - TOKEN=${CHROME_TOKEN}
+      - CONCURRENT=2
+      - TIMEOUT=30000
+    restart: unless-stopped

@@ -3,31 +3,25 @@ import { Button, Card, CardContent, CardHeader, CardTitle } from "@reactive-resu
 import { PaymentElement, useElements, useStripe } from "@stripe/react-stripe-js";
 import { useState } from "react";
 
+// ✅ Format amount for display
+const formatAmount = (amountCents: number) => {
+  return new Intl.NumberFormat("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+  }).format(amountCents / 100);
+};
+
 type StripeCheckoutFormProps = {
-  clientSecret: string;
   amount: number;
   onSuccess: () => void;
   onError: (error: string) => void;
 };
 
-export const StripeCheckoutForm = ({
-  clientSecret,
-  amount,
-  onSuccess,
-  onError,
-}: StripeCheckoutFormProps) => {
+export const StripeCheckoutForm = ({ amount, onSuccess, onError }: StripeCheckoutFormProps) => {
   const stripe = useStripe();
   const elements = useElements();
   const [isProcessing, setIsProcessing] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
-
-  // ✅ Format amount for display
-  const formatAmount = (amountCents: number) => {
-    return new Intl.NumberFormat("pt-BR", {
-      style: "currency",
-      currency: "BRL",
-    }).format(amountCents / 100);
-  };
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();

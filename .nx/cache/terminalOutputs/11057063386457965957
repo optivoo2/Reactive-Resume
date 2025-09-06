@@ -1,0 +1,26 @@
+[4m[34mapps/client/src/components/stripe/stripe-checkout.tsx:91:11[39m[24m - [31m[1merror[22m[39m [90mTS2322[39m: Type '{}' is not assignable to type 'StripeCardElement | StripeCardNumberElement | { token: string; }'.
+
+[0m [90m 89 | [39m      [36mconst[39m { error[33m,[39m paymentIntent } [33m=[39m await stripe[33m.[39mconfirmCardPayment(clientSecret[33m,[39m {[0m
+[0m [90m 90 | [39m        payment_method[33m:[39m {[0m
+[0m[31m[1m>[22m[39m[90m 91 | [39m          card[33m:[39m {[0m
+[0m [90m    | [39m          [31m[1m^[22m[39m[0m
+[0m [90m 92 | [39m            [90m// This would typically be a Stripe Elements card input[39m[0m
+[0m [90m 93 | [39m            [90m// For now, this is a simplified example[39m[0m
+[0m [90m 94 | [39m          }[33m,[39m[0m
+
+[4m[34mapps/client/src/pages/dashboard/credits/stripe-page.tsx:139:11[39m[24m - [31m[1merror[22m[39m [90mTS2552[39m: Cannot find name 'refetch'. Did you mean 'fetch'?
+
+[0m [90m 137 | [39m[0m
+[0m [90m 138 | [39m    [90m// Refresh user data to show updated credits[39m[0m
+[0m[31m[1m>[22m[39m[90m 139 | [39m    await refetch()[33m;[39m[0m
+[0m [90m     | [39m          [31m[1m^[22m[39m[0m
+[0m [90m 140 | [39m    [90m// Reset state[39m[0m
+[0m [90m 141 | [39m    setClientSecret([36mnull[39m)[33m;[39m[0m
+[0m [90m 142 | [39m    setSelectedPackage([36mnull[39m)[33m;[39m[0m
+
+Found 2 errors.
+
+[0m[7m[1m[31m NX [39m[22m[27m[0m  [31mFound type errors. See above.[39m
+
+Pass --verbose to see the stacktrace.
+

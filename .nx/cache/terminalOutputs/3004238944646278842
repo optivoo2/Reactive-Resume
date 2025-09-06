@@ -1,0 +1,26 @@
+
+Linting "server"...
+[0m[0m
+[0m[4m/home/arthur/Reactive-Resume/apps/server/src/config/schema.ts[24m[0m
+[0m  [2m91:1[22m  [33mwarning[39m  Delete `⏎`  [2mprettier/prettier[22m[0m
+[0m[0m
+[0m[4m/home/arthur/Reactive-Resume/apps/server/src/credits/credits.service.ts[24m[0m
+[0m  [2m196:16[22m  [31merror[39m  Unexpected any. Specify a different type  [2m@typescript-eslint/no-explicit-any[22m[0m
+[0m[0m
+[0m[4m/home/arthur/Reactive-Resume/apps/server/src/stripe/stripe.service.ts[24m[0m
+[0m   [2m75:25[22m  [31merror[39m  Forbidden non-null assertion                                                                               [2m@typescript-eslint/no-non-null-assertion[22m[0m
+[0m  [2m165:49[22m  [31merror[39m  Unnecessary conditional, expected left-hand side of `??` operator to be possibly null or undefined         [2m@typescript-eslint/no-unnecessary-condition[22m[0m
+[0m  [2m175:52[22m  [31merror[39m  Unnecessary conditional, expected left-hand side of `??` operator to be possibly null or undefined         [2m@typescript-eslint/no-unnecessary-condition[22m[0m
+[0m  [2m207:29[22m  [31merror[39m  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator  [2m@typescript-eslint/prefer-nullish-coalescing[22m[0m
+[0m  [2m213:16[22m  [31merror[39m  Forbidden non-null assertion                                                                               [2m@typescript-eslint/no-non-null-assertion[22m[0m
+[0m  [2m237:81[22m  [31merror[39m  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator  [2m@typescript-eslint/prefer-nullish-coalescing[22m[0m
+[0m  [2m243:38[22m  [31merror[39m  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator  [2m@typescript-eslint/prefer-nullish-coalescing[22m[0m
+[0m  [2m307:9[22m   [31merror[39m  Unnecessary conditional, value is always falsy                                                             [2m@typescript-eslint/no-unnecessary-condition[22m[0m
+[0m[0m
+[0m[31m[1m✖ 10 problems (9 errors, 1 warning)[22m[39m[0m
+[0m[31m[1m[22m[39m[31m[1m  0 errors and 1 warning potentially fixable with the `--fix` option.[22m[39m[0m
+[0m[31m[1m[22m[39m[0m
+✖ 10 problems (9 errors, 1 warning)
+
+  0 errors and 1 warning are potentially fixable with the `--fix` option.
+

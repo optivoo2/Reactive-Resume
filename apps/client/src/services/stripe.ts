@@ -1,7 +1,8 @@
 import { t } from "@lingui/macro";
-import { loadStripe, Stripe } from "@stripe/stripe-js";
+import type { Stripe } from "@stripe/stripe-js";
+import { loadStripe } from "@stripe/stripe-js";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { AxiosResponse } from "axios";
+import type { AxiosResponse } from "axios";
 
 import { axios } from "@/client/libs/axios";
 
@@ -11,7 +12,7 @@ export type StripeConfig = {
 };
 
 export type CreateStripePaymentRequest = {
-  credits: number;
+  priceId: string;
   currency?: string;
 };
 
@@ -19,10 +20,24 @@ export type CreateStripePaymentResponse = {
   clientSecret: string;
   paymentIntentId: string;
   amount: number;
+  priceId: string;
+};
+
+// ✅ Legacy support for existing components
+export type CreateStripePaymentLegacyRequest = {
+  credits: number;
+  currency?: string;
+};
+
+export type CreateStripePaymentLegacyResponse = {
+  clientSecret: string;
+  paymentIntentId: string;
+  amount: number;
 };
 
 export type CreditPackage = {
   id: string;
+  priceId: string; // ✅ Stripe Price ID for payment processing
   name: string;
   credits: number;
   price: number;
@@ -41,18 +56,16 @@ const getStripe = async (): Promise<Stripe | null> => {
       // Get publishable key from backend API
       const response = await axios.get<StripeConfig>("/stripe/config");
       const { publishableKey } = response.data;
-      
-      if (!publishableKey) {
-      // eslint-disable-next-line no-console
-      console.error("Stripe publishable key not configured");
-      return null;
-    }
 
-    stripePromise = loadStripe(publishableKey);
-  } catch (error) {
-    // eslint-disable-next-line no-console
-    console.error("Failed to get Stripe configuration:", error);
-      return null;
+      if (!publishableKey) {
+        throw new Error("Stripe publishable key not configured");
+      }
+
+      stripePromise = loadStripe(publishableKey);
+    } catch (error) {
+      throw new Error(
+        `Failed to get Stripe configuration: ${error instanceof Error ? error.message : "Unknown error"}`,
+      );
     }
   }
   return stripePromise;
@@ -69,8 +82,23 @@ const fetchCreditPackages = async (): Promise<CreditPackage[]> => {
   return response.data;
 };
 
-const createStripePayment = async (data: CreateStripePaymentRequest): Promise<CreateStripePaymentResponse> => {
-  const response: AxiosResponse<CreateStripePaymentResponse> = await axios.post("/stripe/create-payment", data);
+const createStripePayment = async (
+  data: CreateStripePaymentRequest,
+): Promise<CreateStripePaymentResponse> => {
+  const response: AxiosResponse<CreateStripePaymentResponse> = await axios.post(
+    "/stripe/create-payment",
+    data,
+  );
+  return response.data;
+};
+
+const createStripePaymentLegacy = async (
+  data: CreateStripePaymentLegacyRequest,
+): Promise<CreateStripePaymentLegacyResponse> => {
+  const response: AxiosResponse<CreateStripePaymentLegacyResponse> = await axios.post(
+    "/stripe/create-payment-legacy",
+    data,
+  );
   return response.data;
 };
 
@@ -97,6 +125,12 @@ export const useCreateStripePayment = () => {
   });
 };
 
+export const useCreateStripePaymentLegacy = () => {
+  return useMutation({
+    mutationFn: createStripePaymentLegacy,
+  });
+};
+
 // ✅ Stripe Payment Processing Helper
 export const processStripePayment = async (
   clientSecret: string,
@@ -109,7 +143,7 @@ export const processStripePayment = async (
     }
 
     let result;
-    
+
     if (paymentMethodId) {
       // Confirm with existing payment method
       result = await stripe.confirmCardPayment(clientSecret, {
@@ -125,7 +159,7 @@ export const processStripePayment = async (
       return { success: false, error: result.error.message };
     }
 
-    if (result.paymentIntent?.status === "succeeded") {
+    if (result.paymentIntent.status === "succeeded") {
       return { success: true };
     }
 

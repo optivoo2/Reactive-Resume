@@ -1,5 +1,5 @@
 import { t, Trans } from "@lingui/macro";
-import { Bank, Check, Coins, CreditCard, Gift, Lightning, QrCode } from "@phosphor-icons/react";
+import { Check, Coins, CreditCard, Gift } from "@phosphor-icons/react";
 import {
   Badge,
   Button,
@@ -16,7 +16,11 @@ import {
 import { useState } from "react";
 
 import { toast } from "@/client/hooks/use-toast";
-import { useCreateStripePayment, useStripeCreditPackages, type CreditPackage as StripeCreditPackage } from "@/client/services/stripe";
+import {
+  type CreditPackage as StripeCreditPackage,
+  useCreateStripePayment,
+  useStripeCreditPackages,
+} from "@/client/services/stripe";
 import { useUser } from "@/client/services/user";
 
 // ✅ Using Stripe's CreditPackage type, extending with UI-specific fields
@@ -27,8 +31,12 @@ type CreditPackage = StripeCreditPackage & {
   recommended?: boolean;
 };
 
-// eslint-disable-next-line lingui/no-unlocalized-strings
-const formatPrice = (price: number) => `R$ ${price.toFixed(2)}`;
+const formatPrice = (price: number) => {
+  return new Intl.NumberFormat("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+  }).format(price);
+};
 
 export const CreditsPage = () => {
   const { user } = useUser();
@@ -44,15 +52,17 @@ export const CreditsPage = () => {
       // Fallback packages while loading
       return [];
     }
-    
-    return stripePackages.map((pkg): CreditPackage => ({
-      ...pkg,
-      price: pkg.price / 100, // Convert from cents to reais for display
-      label: pkg.name,
-      features: getCreditPackageFeatures(pkg.id, pkg.credits),
-      badge: pkg.id === "popular" ? t`Mais Vendido` : undefined,
-      recommended: pkg.popular || pkg.id === "popular",
-    }));
+
+    return stripePackages.map(
+      (pkg): CreditPackage => ({
+        ...pkg,
+        price: pkg.price / 100, // Convert from cents to reais for display
+        label: pkg.name,
+        features: getCreditPackageFeatures(pkg.id, pkg.credits),
+        badge: pkg.id === "popular" ? t`Mais Vendido` : undefined,
+        recommended: pkg.popular ?? pkg.id === "popular",
+      }),
+    );
   };
 
   // ✅ Define features based on package
@@ -65,13 +75,10 @@ export const CreditsPage = () => {
     ];
 
     switch (id) {
-      case "starter":
-        return [
-          ...baseFeatures,
-          t`Templates básicos`,
-          t`Suporte por email`,
-        ];
-      case "popular":
+      case "starter": {
+        return [...baseFeatures, t`Templates básicos`, t`Suporte por email`];
+      }
+      case "popular": {
         return [
           ...baseFeatures,
           t`Todos os templates premium`,
@@ -79,7 +86,8 @@ export const CreditsPage = () => {
           t`Suporte prioritário`,
           t`Sem marca d'água`,
         ];
-      case "premium":
+      }
+      case "premium": {
         return [
           ...baseFeatures,
           t`Análise avançada com IA`,
@@ -87,7 +95,8 @@ export const CreditsPage = () => {
           t`Analytics detalhados`,
           t`Suporte prioritário`,
         ];
-      case "enterprise":
+      }
+      case "enterprise": {
         return [
           ...baseFeatures,
           t`Gestão de equipe`,
@@ -95,26 +104,32 @@ export const CreditsPage = () => {
           t`Suporte dedicado`,
           t`SLA garantido`,
         ];
-      default:
+      }
+      default: {
         return baseFeatures;
+      }
     }
   };
 
-  // ✅ Handle purchase with Stripe
+  // ✅ Handle purchase with Stripe using Price ID
   const handlePurchase = async (packageId: string) => {
     setIsProcessing(true);
-    
+
     try {
       const creditPackages = getCreditPackages();
       const selectedPkg = creditPackages.find((pkg) => pkg.id === packageId);
-      
+
       if (!selectedPkg) {
         throw new Error("Package not found");
       }
 
-      // Create Stripe PaymentIntent
+      if (!selectedPkg.priceId) {
+        throw new Error("Price ID not found for selected package");
+      }
+
+      // Create Stripe PaymentIntent with Price ID
       const result = await createStripePayment.mutateAsync({
-        credits: selectedPkg.credits,
+        priceId: selectedPkg.priceId,
         currency: "brl",
       });
 
@@ -123,25 +138,21 @@ export const CreditsPage = () => {
         description: t`Você será redirecionado para concluir o pagamento seguro.`,
       });
 
-      // ✅ Redirect to Stripe Checkout or open payment modal
-      // For now, we'll create a simple redirect - in production, this would be a proper Stripe checkout
-      const checkoutUrl = `/checkout?payment_intent=${result.paymentIntentId}&client_secret=${result.clientSecret}`;
+      // ✅ Redirect to proper checkout page with all necessary data
+      const checkoutUrl = `/checkout?payment_intent=${result.paymentIntentId}&client_secret=${result.clientSecret}&price_id=${result.priceId}&amount=${result.amount}`;
       window.location.href = checkoutUrl;
-      
     } catch (error) {
-      console.error("Payment creation failed:", error);
-      
+      const errorMessage = error instanceof Error ? error.message : t`Unknown error`;
+
       toast({
         title: t`Erro ao processar pagamento`,
-        description: t`Não foi possível criar o pagamento. Tente novamente.`,
-        variant: "error", 
+        description: errorMessage,
+        variant: "error",
       });
     } finally {
       setIsProcessing(false);
     }
   };
-
-  // ✅ Removed OpenPix handlers - Stripe handles this via webhooks
 
   const creditPackages = getCreditPackages();
 
@@ -172,14 +183,14 @@ export const CreditsPage = () => {
           {[1, 2, 3, 4].map((i) => (
             <Card key={i} className="animate-pulse">
               <CardHeader>
-                <div className="h-6 bg-gray-200 rounded mb-2" />
-                <div className="h-4 bg-gray-200 rounded w-2/3" />
+                <div className="mb-2 h-6 rounded bg-gray-200" />
+                <div className="h-4 w-2/3 rounded bg-gray-200" />
               </CardHeader>
               <CardContent>
-                <div className="h-8 bg-gray-200 rounded mb-4" />
+                <div className="mb-4 h-8 rounded bg-gray-200" />
                 <div className="space-y-2">
-                  <div className="h-3 bg-gray-200 rounded" />
-                  <div className="h-3 bg-gray-200 rounded w-3/4" />
+                  <div className="h-3 rounded bg-gray-200" />
+                  <div className="h-3 w-3/4 rounded bg-gray-200" />
                 </div>
               </CardContent>
             </Card>
@@ -188,51 +199,51 @@ export const CreditsPage = () => {
       ) : (
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {creditPackages.map((pkg) => (
-          <Card
-            key={pkg.id}
-            className={`relative cursor-pointer transition-all hover:shadow-lg ${
-              selectedPackage === pkg.id ? "ring-2 ring-primary" : ""
-            } ${pkg.recommended ? "scale-105 shadow-lg" : ""}`}
-            onClick={() => {
-              setSelectedPackage(pkg.id);
-            }}
-          >
-            {pkg.badge && (
-              <Badge className="absolute -top-3 left-1/2 -translate-x-1/2">{pkg.badge}</Badge>
-            )}
-            {pkg.savings && (
-              <Badge variant="secondary" className="absolute -top-3 right-4">
-                {t`Economize`} {pkg.savings}
-              </Badge>
-            )}
+            <Card
+              key={pkg.id}
+              className={`relative cursor-pointer transition-all hover:shadow-lg ${
+                selectedPackage === pkg.id ? "ring-2 ring-primary" : ""
+              } ${pkg.recommended ? "scale-105 shadow-lg" : ""}`}
+              onClick={() => {
+                setSelectedPackage(pkg.id);
+              }}
+            >
+              {pkg.badge && (
+                <Badge className="absolute -top-3 left-1/2 -translate-x-1/2">{pkg.badge}</Badge>
+              )}
+              {pkg.savings && (
+                <Badge variant="secondary" className="absolute -top-3 right-4">
+                  {t`Economize`} {pkg.savings}
+                </Badge>
+              )}
 
-            <CardHeader>
-              <CardTitle className="flex items-center justify-between">
-                {pkg.label}
-                <Coins size={24} className="text-primary" />
-              </CardTitle>
-              <CardDescription>{pkg.description}</CardDescription>
-            </CardHeader>
+              <CardHeader>
+                <CardTitle className="flex items-center justify-between">
+                  {pkg.label}
+                  <Coins size={24} className="text-primary" />
+                </CardTitle>
+                <CardDescription>{pkg.description}</CardDescription>
+              </CardHeader>
 
-            <CardContent className="space-y-4">
-              <div className="text-center">
-                <span className="text-3xl font-bold">{formatPrice(pkg.price)}</span>
-                <span className="block text-sm text-gray-600 dark:text-gray-400">
-                  {pkg.credits} {pkg.credits > 1 ? t`créditos` : t`crédito`}
-                </span>
-              </div>
+              <CardContent className="space-y-4">
+                <div className="text-center">
+                  <span className="text-3xl font-bold">{formatPrice(pkg.price)}</span>
+                  <span className="block text-sm text-gray-600 dark:text-gray-400">
+                    {pkg.credits} {pkg.credits > 1 ? t`créditos` : t`crédito`}
+                  </span>
+                </div>
 
-              <ul className="space-y-2">
-                {pkg.features.map((feature, index) => (
-                  <li key={index} className="flex items-start gap-2 text-sm">
-                    <Check size={16} className="mt-0.5 shrink-0 text-green-600" />
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
-            </CardContent>
-          </Card>
-        ))}
+                <ul className="space-y-2">
+                  {pkg.features.map((feature, index) => (
+                    <li key={index} className="flex items-start gap-2 text-sm">
+                      <Check size={16} className="mt-0.5 shrink-0 text-green-600" />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
+          ))}
         </div>
       )}
 
@@ -277,7 +288,9 @@ export const CreditsPage = () => {
               void handlePurchase(selectedPackage);
             }}
           >
-            {(isProcessing || createStripePayment.isPending) ? t`Processando...` : t`Finalizar Compra`}
+            {isProcessing || createStripePayment.isPending
+              ? t`Processando...`
+              : t`Finalizar Compra`}
           </Button>
         </CardContent>
       </Card>
@@ -317,7 +330,6 @@ export const CreditsPage = () => {
           </div>
         </CardContent>
       </Card>
-
     </div>
   );
 };

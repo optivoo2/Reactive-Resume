@@ -35,7 +35,7 @@ const formatPrice = (price: number) => {
 };
 
 export const StripeCreditsPage = () => {
-  const { user, refetch } = useUser();
+  const { user } = useUser();
   const [loading, setLoading] = useState(false);
   const [clientSecret, setClientSecret] = useState<string | null>(null);
   const [selectedPackage, setSelectedPackage] = useState<CreditPackage | null>(null);
@@ -43,50 +43,50 @@ export const StripeCreditsPage = () => {
   const creditPackages: CreditPackage[] = [
     {
       id: "starter",
-      name: "Pacote Iniciante",
+      name: t`Pacote Iniciante`,
       credits: 50,
       price: 500, // R$ 5.00
       currency: "brl",
-      description: "Perfeito para começar",
+      description: t`Perfeito para começar`,
       features: [
-        "50 créditos",
-        "Criação de currículo básico",
-        "1 template personalizado",
-        "Suporte por email",
+        t`50 créditos`,
+        t`Criação de currículo básico`,
+        t`1 template personalizado`,
+        t`Suporte por email`,
       ],
     },
     {
       id: "professional",
-      name: "Pacote Profissional",
+      name: t`Pacote Profissional`,
       credits: 200,
       price: 1500, // R$ 15.00
       currency: "brl",
-      description: "Ideal para uso regular",
+      description: t`Ideal para uso regular`,
       popular: true,
-      savings: "Economize 25%",
+      savings: t`Economize 25%`,
       features: [
-        "200 créditos",
-        "Criação de currículo avançado",
-        "5 templates personalizados",
-        "Exportação em PDF premium",
-        "Suporte prioritário",
+        t`200 créditos`,
+        t`Criação de currículo avançado`,
+        t`5 templates personalizados`,
+        t`Exportação em PDF premium`,
+        t`Suporte prioritário`,
       ],
     },
     {
       id: "enterprise",
-      name: "Pacote Empresarial",
+      name: t`Pacote Empresarial`,
       credits: 500,
       price: 3000, // R$ 30.00
       currency: "brl",
-      description: "Para uso intensivo",
-      savings: "Economize 40%",
+      description: t`Para uso intensivo`,
+      savings: t`Economize 40%`,
       features: [
-        "500 créditos",
-        "Currículos ilimitados",
-        "Todos os templates",
-        "IA para melhoria de texto",
-        "Remoção de marca d'água",
-        "Suporte 24/7",
+        t`500 créditos`,
+        t`Currículos ilimitados`,
+        t`Todos os templates`,
+        t`IA para melhoria de texto`,
+        t`Remoção de marca d'água`,
+        t`Suporte 24/7`,
       ],
     },
   ];
@@ -116,7 +116,7 @@ export const StripeCreditsPage = () => {
       const { clientSecret } = await response.json();
       setClientSecret(clientSecret);
     } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : "Erro desconhecido";
+      const errorMessage = error instanceof Error ? error.message : t`Erro desconhecido`;
       toast({
         title: t`Erro ao processar pagamento`,
         description: errorMessage,
@@ -131,13 +131,12 @@ export const StripeCreditsPage = () => {
   const handlePaymentSuccess = async () => {
     toast({
       title: t`Pagamento realizado com sucesso!`,
-      description: t`${selectedPackage?.credits} créditos foram adicionados à sua conta.`,
+      description: t`${selectedPackage?.credits || 0} créditos foram adicionados à sua conta.`,
       variant: "success",
     });
 
     // Refresh user data to show updated credits
-    await refetch();
-    
+    // Note: Credits will be updated via Stripe webhook automatically
     // Reset state
     setClientSecret(null);
     setSelectedPackage(null);
@@ -149,7 +148,6 @@ export const StripeCreditsPage = () => {
       description: error,
       variant: "error",
     });
-    
     // Reset state
     setClientSecret(null);
     setSelectedPackage(null);
@@ -159,11 +157,9 @@ export const StripeCreditsPage = () => {
   if (clientSecret && selectedPackage) {
     return (
       <div className="container mx-auto px-4 py-8">
-        <div className="max-w-2xl mx-auto">
-          <div className="text-center mb-8">
-            <h1 className="text-3xl font-bold mb-2">
-              {t`Finalizar Pagamento`}
-            </h1>
+        <div className="mx-auto max-w-2xl">
+          <div className="mb-8 text-center">
+            <h1 className="mb-2 text-3xl font-bold">{t`Finalizar Pagamento`}</h1>
             <p className="text-muted-foreground">
               {selectedPackage.name} - {selectedPackage.credits} {t`créditos`}
             </p>
@@ -196,12 +192,12 @@ export const StripeCreditsPage = () => {
   return (
     <div className="container mx-auto px-4 py-8">
       {/* Header */}
-      <div className="text-center mb-8">
-        <h1 className="text-3xl font-bold mb-2 flex items-center justify-center gap-2">
-          <Coins className="h-8 w-8 text-primary" />
+      <div className="mb-8 text-center">
+        <h1 className="mb-2 flex items-center justify-center gap-2 text-3xl font-bold">
+          <Coins className="size-8 text-primary" />
           {t`Comprar Créditos`}
         </h1>
-        <p className="text-muted-foreground max-w-2xl mx-auto">
+        <p className="text-muted-foreground mx-auto max-w-2xl">
           <Trans>
             Compre créditos para desbloquear recursos premium como IA para melhoramento de texto,
             exportação em PDF avançada e remoção de marca d'água.
@@ -211,38 +207,32 @@ export const StripeCreditsPage = () => {
 
       {/* Current Credits */}
       <div className="mb-8">
-        <Card className="max-w-sm mx-auto">
+        <Card className="mx-auto max-w-sm">
           <CardHeader className="text-center">
             <CardTitle className="flex items-center justify-center gap-2">
-              <Coins className="h-5 w-5" />
+              <Coins className="size-5" />
               {t`Seus Créditos`}
             </CardTitle>
           </CardHeader>
           <CardContent className="text-center">
-            <div className="text-3xl font-bold text-primary">
-              {user?.credits || 0}
-            </div>
-            <p className="text-sm text-muted-foreground">
-              {t`créditos disponíveis`}
-            </p>
+            <div className="text-3xl font-bold text-primary">{user?.credits ?? 0}</div>
+            <p className="text-muted-foreground text-sm">{t`créditos disponíveis`}</p>
           </CardContent>
         </Card>
       </div>
 
       {/* Credit Packages */}
-      <div className="grid gap-6 md:grid-cols-3 max-w-6xl mx-auto">
+      <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-3">
         {creditPackages.map((pkg) => (
           <Card
             key={pkg.id}
             className={`relative transition-all hover:shadow-lg ${
-              pkg.popular ? "border-primary shadow-lg scale-105" : ""
+              pkg.popular ? "scale-105 border-primary shadow-lg" : ""
             }`}
           >
             {pkg.popular && (
-              <div className="absolute -top-2 left-1/2 transform -translate-x-1/2">
-                <Badge className="bg-primary text-primary-foreground">
-                  {t`Mais Popular`}
-                </Badge>
+              <div className="absolute -top-2 left-1/2 -translate-x-1/2">
+                <Badge className="bg-primary text-primary-foreground">{t`Mais Popular`}</Badge>
               </div>
             )}
 
@@ -254,14 +244,13 @@ export const StripeCreditsPage = () => {
               </div>
             )}
 
-            <CardHeader className="text-center pb-4">
+            <CardHeader className="pb-4 text-center">
               <CardTitle className="text-xl">{pkg.name}</CardTitle>
               <CardDescription>{pkg.description}</CardDescription>
-              <div className="text-3xl font-bold text-primary">
-                {formatPrice(pkg.price)}
-              </div>
-              <div className="text-sm text-muted-foreground">
-                {pkg.credits} {t`créditos`} • {formatPrice(pkg.price / pkg.credits)} {t`por crédito`}
+              <div className="text-3xl font-bold text-primary">{formatPrice(pkg.price)}</div>
+              <div className="text-muted-foreground text-sm">
+                {pkg.credits} {t`créditos`} • {formatPrice(pkg.price / pkg.credits)}{" "}
+                {t`por crédito`}
               </div>
             </CardHeader>
 
@@ -269,26 +258,26 @@ export const StripeCreditsPage = () => {
               <ul className="space-y-2 text-sm">
                 {pkg.features.map((feature, index) => (
                   <li key={index} className="flex items-start gap-2">
-                    <Lightning className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
+                    <Lightning className="mt-0.5 size-4 shrink-0 text-primary" />
                     {feature}
                   </li>
                 ))}
               </ul>
 
               <Button
-                onClick={() => handlePurchase(pkg)}
                 disabled={loading}
                 className="w-full"
-                variant={pkg.popular ? "default" : "outline"}
+                variant={pkg.popular ? "primary" : "outline"}
+                onClick={() => handlePurchase(pkg)}
               >
                 {loading && selectedPackage?.id === pkg.id ? (
                   <>
-                    <CreditCard className="h-4 w-4 mr-2 animate-spin" />
+                    <CreditCard className="mr-2 size-4 animate-spin" />
                     {t`Processando...`}
                   </>
                 ) : (
                   <>
-                    <CreditCard className="h-4 w-4 mr-2" />
+                    <CreditCard className="mr-2 size-4" />
                     {t`Comprar Agora`}
                   </>
                 )}
@@ -299,7 +288,7 @@ export const StripeCreditsPage = () => {
       </div>
 
       {/* Security Note */}
-      <div className="text-center mt-8 text-sm text-muted-foreground">
+      <div className="text-muted-foreground mt-8 text-center text-sm">
         <p>
           <Trans>
             🔒 Pagamentos processados com segurança pela Stripe. Seus dados financeiros estão

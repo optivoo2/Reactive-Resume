@@ -34,6 +34,11 @@
     "messages:extract": "pnpm exec lingui extract --clean --overwrite",
     "validate:context": "bash scripts/validate-context.sh",
     "validate:deploy": "bash scripts/pre-deploy-check.sh",
+    "validate:production": "bash scripts/validate-production.sh",
+    "validate:stripe": "bash scripts/validate-production.sh env",
+    "stripe:setup:auto": "bash scripts/auto-stripe-setup.sh auto",
+    "stripe:setup:manual": "node scripts/mcp-stripe-setup.js",
+    "stripe:setup": "node scripts/mcp-stripe-setup.js",
     "health:check": "pnpm typecheck && pnpm lint && pnpm test",
     "prepare": "husky install"
   },

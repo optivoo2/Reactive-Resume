@@ -17,7 +17,7 @@ export const AuthLayout = () => {
   const { providers } = useAuthProviders();
   const isAuthRoute = useMemo(() => matchRoutes(authRoutes, location) !== null, [location]);
 
-  if (!providers) return null;
+  if (!providers || !Array.isArray(providers)) return null;
 
   // Condition (providers.length === 1) hides the divider if providers[] includes only "email"
   const hideDivider = !providers.includes("email") || providers.length === 1;

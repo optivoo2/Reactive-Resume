@@ -1,0 +1,140 @@
+// Updated schema for Brazilian market with credit system
+// Copy the contents of this file to schema.prisma when ready to implement
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Provider {
+  email
+  github
+  google
+  openid
+}
+
+enum Visibility {
+  public
+  private
+}
+
+enum TransactionType {
+  PURCHASE
+  REFERRAL_BONUS
+  SIGNUP_BONUS
+  RESUME_CREATION
+  PREMIUM_TEMPLATE
+  AI_USAGE
+  EXPORT_DOCX
+  SOCIAL_SHARE
+  REVIEW_BONUS
+}
+
+model User {
+  id                   String              @id @default(cuid())
+  name                 String
+  picture              String?
+  username             String              @unique
+  email                String              @unique
+  locale               String              @default("pt-BR")
+  emailVerified        Boolean             @default(false)
+  twoFactorEnabled     Boolean             @default(false)
+  createdAt            DateTime            @default(now())
+  updatedAt            DateTime            @updatedAt
+  provider             Provider
+  // Credit system fields
+  credits              Int                 @default(3)
+  referralCode         String              @unique @default(cuid())
+  referredBy           String?
+  totalEarnedCredits   Int                 @default(0)
+  // Relations
+  secrets              Secrets?
+  resumes              Resume[]
+  creditTransactions   CreditTransaction[]
+  referredUsers        User[]              @relation("ReferralSystem")
+  referrer             User?               @relation("ReferralSystem", fields: [referredBy], references: [referralCode])
+}
+
+model Secrets {
+  id                   String   @id @default(cuid())
+  password             String?
+  lastSignedIn         DateTime @default(now())
+  verificationToken    String?
+  twoFactorSecret      String?
+  twoFactorBackupCodes String[] @default([])
+  refreshToken         String?
+  resetToken           String?  @unique
+  userId               String   @unique
+  user                 User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, id])
+}
+
+model Resume {
+  id           String      @id @default(cuid())
+  title        String
+  slug         String
+  data         Json        @default("{}")
+  visibility   Visibility  @default(private)
+  locked       Boolean     @default(false)
+  // Credit system fields
+  isPremium    Boolean     @default(false)
+  templateType String      @default("free")
+  hasWatermark Boolean     @default(true)
+  // Relations
+  statistics   Statistics?
+  userId       String
+  user         User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+
+  @@unique([userId, id])
+  @@unique([userId, slug])
+  @@index(fields: [userId])
+}
+
+model Statistics {
+  id        String   @id @default(cuid())
+  views     Int      @default(0)
+  downloads Int      @default(0)
+  resumeId  String   @unique
+  resume    Resume   @relation(fields: [resumeId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([resumeId, id])
+}
+
+model CreditTransaction {
+  id          String          @id @default(cuid())
+  userId      String
+  user        User            @relation(fields: [userId], references: [id])
+  amount      Int             // Positive for credits added, negative for credits used
+  balance     Int             // Balance after transaction
+  type        TransactionType
+  description String
+  metadata    Json?           // Store payment ID, referral info, etc
+  createdAt   DateTime        @default(now())
+
+  @@index(fields: [userId, createdAt])
+}
+
+model Payment {
+  id            String   @id @default(cuid())
+  userId        String
+  amount        Float    // Amount in BRL
+  credits       Int      // Credits purchased
+  provider      String   // pagseguro, mercadopago, stripe
+  status        String   // pending, completed, failed
+  transactionId String?  // Provider transaction ID
+  metadata      Json?    // Provider specific data
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index(fields: [userId])
+  @@index(fields: [transactionId])
+}

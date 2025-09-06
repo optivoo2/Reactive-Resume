@@ -19,20 +19,41 @@ enum Visibility {
   private
 }
 
+enum TransactionType {
+  PURCHASE
+  REFERRAL_BONUS
+  SIGNUP_BONUS
+  RESUME_CREATION
+  PREMIUM_TEMPLATE
+  AI_USAGE
+  EXPORT_DOCX
+  SOCIAL_SHARE
+  REVIEW_BONUS
+}
+
 model User {
-  id               String   @id @default(cuid())
-  name             String
-  picture          String?
-  username         String   @unique
-  email            String   @unique
-  locale           String   @default("en-US")
-  emailVerified    Boolean  @default(false)
-  twoFactorEnabled Boolean  @default(false)
-  createdAt        DateTime @default(now())
-  updatedAt        DateTime @updatedAt
-  provider         Provider
-  secrets          Secrets?
-  resumes          Resume[]
+  id                   String              @id @default(cuid())
+  name                 String
+  picture              String?
+  username             String              @unique
+  email                String              @unique
+  locale               String              @default("pt-BR")
+  emailVerified        Boolean             @default(false)
+  twoFactorEnabled     Boolean             @default(false)
+  createdAt            DateTime            @default(now())
+  updatedAt            DateTime            @updatedAt
+  provider             Provider
+  // Credit system fields
+  credits              Int                 @default(3)
+  referralCode         String              @unique @default(cuid())
+  referredBy           String?
+  totalEarnedCredits   Int                 @default(0)
+  // Relations
+  secrets              Secrets?
+  resumes              Resume[]
+  creditTransactions   CreditTransaction[]
+  referredUsers        User[]              @relation("ReferralSystem")
+  referrer             User?               @relation("ReferralSystem", fields: [referredBy], references: [referralCode])
 }
 
 model Secrets {
@@ -51,17 +72,22 @@ model Secrets {
 }
 
 model Resume {
-  id         String      @id @default(cuid())
-  title      String
-  slug       String
-  data       Json        @default("{}")
-  visibility Visibility  @default(private)
-  locked     Boolean     @default(false)
-  statistics Statistics?
-  userId     String
-  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
-  createdAt  DateTime    @default(now())
-  updatedAt  DateTime    @updatedAt
+  id           String      @id @default(cuid())
+  title        String
+  slug         String
+  data         Json        @default("{}")
+  visibility   Visibility  @default(private)
+  locked       Boolean     @default(false)
+  // Credit system fields
+  isPremium    Boolean     @default(false)
+  templateType String      @default("free")
+  hasWatermark Boolean     @default(true)
+  // Relations
+  statistics   Statistics?
+  userId       String
+  user         User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
 
   @@unique([userId, id])
   @@unique([userId, slug])
@@ -78,4 +104,34 @@ model Statistics {
   updatedAt DateTime @updatedAt
 
   @@unique([resumeId, id])
+}
+
+model CreditTransaction {
+  id          String          @id @default(cuid())
+  userId      String
+  user        User            @relation(fields: [userId], references: [id])
+  amount      Int             // Positive for credits added, negative for credits used
+  balance     Int             // Balance after transaction
+  type        TransactionType
+  description String
+  metadata    Json?           // Store payment ID, referral info, etc
+  createdAt   DateTime        @default(now())
+
+  @@index(fields: [userId, createdAt])
+}
+
+model Payment {
+  id            String   @id @default(cuid())
+  userId        String
+  amount        Float    // Amount in BRL
+  credits       Int      // Credits purchased
+  provider      String   // pagseguro, mercadopago, stripe
+  status        String   // pending, completed, failed
+  transactionId String?  // Provider transaction ID
+  metadata      Json?    // Provider specific data
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index(fields: [userId])
+  @@index(fields: [transactionId])
 }

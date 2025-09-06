@@ -1,0 +1,44 @@
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
+# Pre-commit hook to ensure code quality
+
+echo "🔍 Running pre-commit checks..."
+
+# 1. Run lint-staged (formats and lints staged files)
+npx lint-staged
+
+# 2. Check TypeScript
+echo "📝 Checking TypeScript..."
+pnpm typecheck || {
+    echo "❌ TypeScript errors found. Please fix before committing."
+    exit 1
+}
+
+# 3. Run tests for changed files
+echo "🧪 Running tests..."
+pnpm test:related || {
+    echo "❌ Tests failed. Please fix before committing."
+    exit 1
+}
+
+# 4. Check for console.log in staged files
+CONSOLE_CHECK=$(git diff --cached --name-only --diff-filter=ACM | grep -E '\.(ts|tsx|js|jsx)$' | xargs grep -l 'console\.log' || true)
+if [ ! -z "$CONSOLE_CHECK" ]; then
+    echo "❌ Found console.log statements in:"
+    echo "$CONSOLE_CHECK"
+    echo "Please remove them before committing."
+    exit 1
+fi
+
+# 5. Update Single Source of Truth last modified
+if [ -f "AI_AGENT_SINGLE_SOURCE_OF_TRUTH.md" ]; then
+    # Check if the file is being modified
+    if git diff --cached --name-only | grep -q "AI_AGENT_SINGLE_SOURCE_OF_TRUTH.md"; then
+        echo "✅ Single Source of Truth is being updated"
+    else
+        echo "⚠️  Remember to update AI_AGENT_SINGLE_SOURCE_OF_TRUTH.md if needed"
+    fi
+fi
+
+echo "✅ Pre-commit checks passed!"

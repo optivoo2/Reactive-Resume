@@ -16,19 +16,26 @@
   "scripts": {
     "dev": "nx run-many -t serve",
     "test": "pnpm vitest run",
+    "test:related": "pnpm vitest run --changed",
+    "test:watch": "pnpm vitest",
     "prebuild": "pnpm prisma:generate",
     "build": "nx run-many -t build",
     "prestart": "pnpm prisma:migrate",
     "start": "node dist/apps/server/main",
     "lint": "nx run-many -t lint",
     "lint:fix": "nx run-many -t lint --fix",
+    "typecheck": "nx run-many -t typecheck",
     "format": "pnpm exec prettier -c --log-level error .",
     "format:fix": "pnpm exec prettier -w --log-level error .",
     "crowdin:sync": "crowdin push && crowdin pull",
     "prisma:generate": "pnpm exec prisma generate",
     "prisma:migrate": "pnpm exec prisma migrate deploy",
     "prisma:migrate:dev": "pnpm exec prisma migrate dev",
-    "messages:extract": "pnpm exec lingui extract --clean --overwrite"
+    "messages:extract": "pnpm exec lingui extract --clean --overwrite",
+    "validate:context": "bash scripts/validate-context.sh",
+    "validate:deploy": "bash scripts/pre-deploy-check.sh",
+    "health:check": "pnpm typecheck && pnpm lint && pnpm test",
+    "prepare": "husky install"
   },
   "devDependencies": {
     "@babel/core": "^7.26.7",
@@ -105,9 +112,11 @@
     "eslint-plugin-tailwindcss": "^3.18.0",
     "eslint-plugin-unicorn": "^55.0.0",
     "eslint-plugin-unused-imports": "^3.2.0",
+    "husky": "^9.1.7",
     "jest": "^29.7.0",
     "jest-environment-node": "^29.7.0",
     "jsdom": "^25.0.1",
+    "lint-staged": "^15.5.2",
     "nx": "^19.8.14",
     "postcss": "^8.5.1",
     "postcss-import": "^16.1.0",
@@ -255,5 +264,15 @@
   },
   "prisma": {
     "schema": "tools/prisma/schema.prisma"
+  },
+  "packageManager": "pnpm@10.15.1+sha512.34e538c329b5553014ca8e8f4535997f96180a1d0f614339357449935350d924e22f8614682191264ec33d1462ac21561aff97f6bb18065351c162c7e8f6de67",
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,yml,yaml}": [
+      "prettier --write"
+    ]
   }
 }

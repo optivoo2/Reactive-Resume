@@ -7,7 +7,7 @@ import { useAuthProviders } from "@/client/services/auth/providers";
 export const SocialAuth = () => {
   const { providers } = useAuthProviders();
 
-  if (!providers || providers.length === 0) return null;
+  if (!providers || !Array.isArray(providers) || providers.length === 0) return null;
 
   return (
     <div className="grid grid-cols-2 gap-4">

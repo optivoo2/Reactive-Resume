@@ -1,0 +1,104 @@
+chunk (runtime: main) [1m[32mmain.js[39m[22m (main) 656 KiB [1m[33m[entry][39m[22m [1m[32m[rendered][39m[22m
+webpack compiled [1m[32msuccessfully[39m[22m (4b5db0ec3093c30f)
+[1m[31mDebugger listening on ws://localhost:9229/3737cfed-2958-43d4-b767-064d41a14296[39m[22m
+[1m[31mDebugger listening on ws://localhost:9229/3737cfed-2958-43d4-b767-064d41a14296[39m[22m
+[1m[31mFor help, see: https://nodejs.org/en/docs/inspector[39m[22m
+[1m[31m[39m[22m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +25ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mMailerModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mRavenModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPassportModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuthModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mHttpModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mJwtModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigHostModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mDatabaseModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTerminusModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mServeStaticModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mServeStaticModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +0ms[39m
+[33m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [33m   WARN[39m [38;5;3m[MailModule] [39m[33mSince `SMTP_URL` is not set, emails would be logged to the console instead. This is not recommended for production environments.[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPrismaModule dependencies initialized[39m[38;5;3m +8ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mMailerCoreModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mMinioModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mFeatureModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTranslationModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mContributorsModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mMailModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPrinterModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mStorageModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mHealthModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mUserModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mResumeModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuthModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mHealthController {/api/health}:[39m[38;5;3m +27ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/health, GET} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/health/environment, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mStorageController {/api/storage}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/storage/image, PUT} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAuthController {/api/auth}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/register, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/login, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/providers, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/github, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/github/callback, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/google, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/google/callback, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/openid, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/openid/callback, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/refresh, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/password, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/logout, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/2fa/setup, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/2fa/enable, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/2fa/disable, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/2fa/verify, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/2fa/backup, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/forgot-password, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/reset-password, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/verify-email, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/verify-email/resend, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mUserController {/api/user}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/user/me, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/user/me, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/user/me, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mResumeController {/api/resume}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/resume/schema, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/resume, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/resume/import, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/resume, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/resume/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/resume/:id/statistics, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/resume/public/:username/:slug, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/resume/:id, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/resume/:id/lock, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/resume/:id, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/resume/print/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/resume/print/:id/preview, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mFeatureController {/api/feature}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/feature/flags, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mTranslationController {/api/translation}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/translation/languages, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mContributorsController {/api/contributors}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/contributors/github, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/contributors/crowdin, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[StorageService] [39m[32mA new storage bucket has been created and the policy has been applied successfully.[39m
+[32m[Nest] 2767647  - [39m09/06/2025, 2:22:45 PM [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +4ms[39m
+[1m[31m[31m[Nest] 2767647  - [39m[31m09/06/2025, 2:22:45 PM [31m  ERROR[39m[31m [38;5;3m[NestApplication] [39m[31m[31mError: listen EADDRINUSE: address already in use :::3000[39m[31m[38;5;3m +1ms[39m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31mError: listen EADDRINUSE: address already in use :::3000[39m[22m
+[1m[31m    at Server.setupListenHandle [as _listen2] (node:net:1908:16)[39m[22m
+[1m[31m    at listenInCluster (node:net:1965:12)[39m[22m
+[1m[31m    at Server.listen (node:net:2067:7)[39m[22m
+[1m[31m    at ExpressAdapter.listen (/home/arthur/Reactive-Resume/node_modules/.pnpm/@nestjs+platform-express@10.4.15_@nestjs+common@10.4.15_reflect-metadata@0.2.2_rxjs@7.8.1__@nestjs+core@10.4.15/node_modules/@nestjs/platform-express/adapters/express-adapter.js:95:32)[39m[22m
+[1m[31m    at /home/arthur/Reactive-Resume/node_modules/.pnpm/@nestjs+core@10.4.15_@nestjs+common@10.4.15_reflect-metadata@0.2.2_rxjs@7.8.1__@nestjs+_3d8f1410c889744019a0e42a4715aa3d/node_modules/@nestjs/core/nest-application.js:183:30[39m[22m
+[1m[31m    at new Promise (<anonymous>)[39m[22m
+[1m[31m    at NestApplication.listen (/home/arthur/Reactive-Resume/node_modules/.pnpm/@nestjs+core@10.4.15_@nestjs+common@10.4.15_reflect-metadata@0.2.2_rxjs@7.8.1__@nestjs+_3d8f1410c889744019a0e42a4715aa3d/node_modules/@nestjs/core/nest-application.js:173:16)[39m[22m
+[1m[31m    at processTicksAndRejections (node:internal/process/task_queues:95:5)[39m[22m
+[1m[31m    at bootstrap (/home/arthur/Reactive-Resume/dist/apps/server/main.js:14527:5)[39m[22m
+[1m[31m[39m[22m
+
+[7m[1m[36m NX [39m[22m[27m [1mProcess exited with code 1, waiting for changes to restart...[22m
+

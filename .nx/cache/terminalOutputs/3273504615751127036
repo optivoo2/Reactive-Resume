@@ -1,0 +1,49 @@
+
+Linting "client"...
+[0m[0m
+[0m[4m/home/arthur/Reactive-Resume/apps/client/src/components/credits/CreditDisplay.tsx[24m[0m
+[0m   [2m1:1[22m   [31merror[39m    Filename is not in kebab case. Rename it to `credit-display.tsx`          [2municorn/filename-case[22m[0m
+[0m  [2m76:36[22m  [33mwarning[39m  'action' is defined but never used. Allowed unused args must match /^_/u  [2munused-imports/no-unused-vars[22m[0m
+[0m  [2m82:7[22m   [33mwarning[39m  Classname 'text-muted-foreground' is not a Tailwind CSS class!            [2mtailwindcss/no-custom-classname[22m[0m
+[0m  [2m88:28[22m  [31merror[39m    Should be ${variable}, not ${object.property} or ${myFunction()}          [2mlingui/no-expression-in-message[22m[0m
+[0m[0m
+[0m[4m/home/arthur/Reactive-Resume/apps/client/src/pages/dashboard/credits/page.tsx[24m[0m
+[0m   [2m24:12[22m  [31merror[39m    t`` and t() call should be inside function                                                                                                                          [2mlingui/t-call-in-function[22m[0m
+[0m   [2m25:18[22m  [31merror[39m    t`` and t() call should be inside function                                                                                                                          [2mlingui/t-call-in-function[22m[0m
+[0m   [2m26:16[22m  [31merror[39m    t`` and t() call should be inside function                                                                                                                          [2mlingui/t-call-in-function[22m[0m
+[0m   [2m26:31[22m  [31merror[39m    t`` and t() call should be inside function                                                                                                                          [2mlingui/t-call-in-function[22m[0m
+[0m   [2m26:57[22m  [31merror[39m    t`` and t() call should be inside function                                                                                                                          [2mlingui/t-call-in-function[22m[0m
+[0m   [2m32:12[22m  [31merror[39m    t`` and t() call should be inside function                                                                                                                          [2mlingui/t-call-in-function[22m[0m
+[0m   [2m33:12[22m  [31merror[39m    t`` and t() call should be inside function                                                                                                                          [2mlingui/t-call-in-function[22m[0m
+[0m   [2m34:18[22m  [31merror[39m    t`` and t() call should be inside function                                                                                                                          [2mlingui/t-call-in-function[22m[0m
+[0m   [2m36:7[22m   [31merror[39m    t`` and t() call should be inside function                                                                                                                          [2mlingui/t-call-in-function[22m[0m
+[0m   [2m37:7[22m   [31merror[39m    t`` and t() call should be inside function                                                                                                                          [2mlingui/t-call-in-function[22m[0m
+[0m   [2m38:7[22m   [31merror[39m    t`` and t() call should be inside function                                                                                                                          [2mlingui/t-call-in-function[22m[0m
+[0m   [2m39:7[22m   [31merror[39m    t`` and t() call should be inside function                                                                                                                          [2mlingui/t-call-in-function[22m[0m
+[0m   [2m47:12[22m  [31merror[39m    t`` and t() call should be inside function                                                                                                                          [2mlingui/t-call-in-function[22m[0m
+[0m   [2m49:18[22m  [31merror[39m    t`` and t() call should be inside function                                                                                                                          [2mlingui/t-call-in-function[22m[0m
+[0m   [2m51:7[22m   [31merror[39m    t`` and t() call should be inside function                                                                                                                          [2mlingui/t-call-in-function[22m[0m
+[0m   [2m52:7[22m   [31merror[39m    t`` and t() call should be inside function                                                                                                                          [2mlingui/t-call-in-function[22m[0m
+[0m   [2m53:7[22m   [31merror[39m    t`` and t() call should be inside function                                                                                                                          [2mlingui/t-call-in-function[22m[0m
+[0m   [2m54:7[22m   [31merror[39m    t`` and t() call should be inside function                                                                                                                          [2mlingui/t-call-in-function[22m[0m
+[0m   [2m61:12[22m  [31merror[39m    t`` and t() call should be inside function                                                                                                                          [2mlingui/t-call-in-function[22m[0m
+[0m   [2m63:18[22m  [31merror[39m    t`` and t() call should be inside function                                                                                                                          [2mlingui/t-call-in-function[22m[0m
+[0m   [2m65:7[22m   [31merror[39m    t`` and t() call should be inside function                                                                                                                          [2mlingui/t-call-in-function[22m[0m
+[0m   [2m66:7[22m   [31merror[39m    t`` and t() call should be inside function                                                                                                                          [2mlingui/t-call-in-function[22m[0m
+[0m   [2m67:7[22m   [31merror[39m    t`` and t() call should be inside function                                                                                                                          [2mlingui/t-call-in-function[22m[0m
+[0m   [2m68:7[22m   [31merror[39m    t`` and t() call should be inside function                                                                                                                          [2mlingui/t-call-in-function[22m[0m
+[0m  [2m114:12[22m  [33mwarning[39m  Classname 'text-muted-foreground' is not a Tailwind CSS class!                                                                                                      [2mtailwindcss/no-custom-classname[22m[0m
+[0m  [2m161:54[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                                                             [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m162:23[22m  [33mwarning[39m  Classname 'text-muted-foreground' is not a Tailwind CSS class!                                                                                                      [2mtailwindcss/no-custom-classname[22m[0m
+[0m  [2m163:24[22m  [31merror[39m    Should be ${variable}, not ${object.property} or ${myFunction()}                                                                                                    [2mlingui/no-expression-in-message[22m[0m
+[0m  [2m216:18[22m  [33mwarning[39m  Classname 'text-muted-foreground' is not a Tailwind CSS class!                                                                                                      [2mtailwindcss/no-custom-classname[22m[0m
+[0m  [2m222:18[22m  [33mwarning[39m  Classname 'text-muted-foreground' is not a Tailwind CSS class!                                                                                                      [2mtailwindcss/no-custom-classname[22m[0m
+[0m  [2m262:17[22m  [31merror[39m    Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator  [2m@typescript-eslint/no-floating-promises[22m[0m
+[0m[0m
+[0m[4m/home/arthur/Reactive-Resume/apps/client/src/pages/dashboard/settings/_sections/security.tsx[24m[0m
+[0m  [2m94:37[22m  [33mwarning[39m  'fieldState' is defined but never used. Allowed unused args must match /^_/u  [2munused-imports/no-unused-vars[22m[0m
+[0m[0m
+[0m[31m[1m✖ 36 problems (29 errors, 7 warnings)[22m[39m[0m
+[0m[31m[1m[22m[39m[0m
+✖ 36 problems (29 errors, 7 warnings)
+

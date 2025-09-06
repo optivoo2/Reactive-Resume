@@ -83,6 +83,15 @@ export const configSchema = z.object({
   OPENID_SCOPE: z.string().optional(),
   OPENID_TOKEN_URL: z.string().url().optional(),
   OPENID_USER_INFO_URL: z.string().url().optional(),
+
+  // Stripe Payment Integration (Optional)
+  STRIPE_SECRET_KEY: z.string().optional(),
+  STRIPE_PUBLISHABLE_KEY: z.string().optional(),
+  STRIPE_WEBHOOK_SECRET: z.string().optional(),
+
+  // OpenPix Payment Integration (Legacy - to be deprecated)
+  OPENPIX_APP_ID: z.string().optional(),
+  OPENPIX_WEBHOOK_URL: z.string().url().optional(),
 });
 
 export type Config = z.infer<typeof configSchema>;

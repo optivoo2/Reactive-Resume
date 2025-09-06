@@ -1,0 +1,36 @@
+[4m[34mapps/client/src/components/credits/credit-display.tsx:4:29[39m[24m - [31m[1merror[22m[39m [90mTS2307[39m: Cannot find module 'react-router-dom' or its corresponding type declarations.
+
+[0m [90m 2 | [39m[36mimport[39m { [33mCoins[39m[33m,[39m [33mCreditCard[39m } from [32m"@phosphor-icons/react"[39m[33m;[39m[0m
+[0m [90m 3 | [39m[36mimport[39m { useState } from [32m"react"[39m[33m;[39m[0m
+[0m[31m[1m>[22m[39m[90m 4 | [39m[36mimport[39m { useNavigate } from [32m"react-router-dom"[39m[33m;[39m[0m
+[0m [90m   | [39m                            [31m[1m^[22m[39m[0m
+[0m [90m 5 | [39m[0m
+[0m [90m 6 | [39m[36mimport[39m { [33mButton[39m[33m,[39m [33mTooltip[39m[33m,[39m [33mTooltipContent[39m[33m,[39m [33mTooltipProvider[39m[33m,[39m [33mTooltipTrigger[39m } from [32m"@reactive-resume/ui"[39m[33m;[39m[0m
+[0m [90m 7 | [39m[36mimport[39m { useUser } from [32m"@/client/services/user"[39m[33m;[39m[0m
+
+[4m[34mapps/client/src/components/credits/credit-display.tsx:24:10[39m[24m - [31m[1merror[22m[39m [90mTS2741[39m: Property 'content' is missing in type '{ children: Element[]; }' but required in type '{ content: ReactNode; }'.
+
+[0m [90m 22 | [39m    [33m<[39m[33mTooltipProvider[39m[33m>[39m[0m
+[0m [90m 23 | [39m      [33m<[39m[33mdiv[39m className[33m=[39m[32m"flex items-center gap-2"[39m[33m>[39m[0m
+[0m[31m[1m>[22m[39m[90m 24 | [39m        [33m<[39m[33mTooltip[39m[33m>[39m[0m
+[0m [90m    | [39m         [31m[1m^[22m[39m[0m
+[0m [90m 25 | [39m          [33m<[39m[33mTooltipTrigger[39m asChild[33m>[39m[0m
+[0m [90m 26 | [39m            [33m<[39m[33mdiv[39m[0m
+[0m [90m 27 | [39m              className[33m=[39m{[32m`flex items-center gap-1 rounded-full px-3 py-1 transition-all ${[39m[0m
+
+[4m[34mapps/client/src/components/credits/credit-display.tsx:54:29[39m[24m - [31m[1merror[22m[39m [90mTS2322[39m: Type '"default"' is not assignable to type '"error" | "link" | "primary" | "secondary" | "warning" | "info" | "success" | "outline" | "ghost" | null | undefined'.
+
+[0m [90m 52 | [39m[0m
+[0m [90m 53 | [39m        {hasLowCredits [33m&&[39m ([0m
+[0m[31m[1m>[22m[39m[90m 54 | [39m          [33m<[39m[33mButton[39m size[33m=[39m[32m"sm"[39m variant[33m=[39m[32m"default"[39m className[33m=[39m[32m"gap-1"[39m onClick[33m=[39m{handleBuyCredits}[33m>[39m[0m
+[0m [90m    | [39m                            [31m[1m^[22m[39m[0m
+[0m [90m 55 | [39m            [33m<[39m[33mCreditCard[39m size[33m=[39m{[35m16[39m} [33m/[39m[33m>[39m[0m
+[0m [90m 56 | [39m            {t[32m`Comprar`[39m}[0m
+[0m [90m 57 | [39m          [33m<[39m[33m/[39m[33mButton[39m[33m>[39m[0m
+
+Found 3 errors.
+
+[0m[7m[1m[31m NX [39m[22m[27m[0m  [31mFound type errors. See above.[39m
+
+Pass --verbose to see the stacktrace.
+

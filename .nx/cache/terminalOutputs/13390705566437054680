@@ -1,0 +1,11 @@
+
+Linting "client"...
+[0m[0m
+[0m[4m/home/arthur/Reactive-Resume/apps/client/src/components/credits/credit-display.tsx[24m[0m
+[0m  [2m20:33[22m  [31merror[39m  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator  [2m@typescript-eslint/prefer-nullish-coalescing[22m[0m
+[0m  [2m78:43[22m  [31merror[39m  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator  [2m@typescript-eslint/prefer-nullish-coalescing[22m[0m
+[0m[0m
+[0m[31m[1m✖ 2 problems (2 errors, 0 warnings)[22m[39m[0m
+[0m[31m[1m[22m[39m[0m
+✖ 2 problems (2 errors, 0 warnings)
+

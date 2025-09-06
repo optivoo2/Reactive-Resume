@@ -1,0 +1,146 @@
+[4m[34mapps/client/src/components/credits/credit-display.tsx:4:29[39m[24m - [31m[1merror[22m[39m [90mTS2307[39m: Cannot find module 'react-router-dom' or its corresponding type declarations.
+
+[0m [90m 2 | [39m[36mimport[39m { [33mCoins[39m[33m,[39m [33mCreditCard[39m } from [32m"@phosphor-icons/react"[39m[33m;[39m[0m
+[0m [90m 3 | [39m[36mimport[39m { useState } from [32m"react"[39m[33m;[39m[0m
+[0m[31m[1m>[22m[39m[90m 4 | [39m[36mimport[39m { useNavigate } from [32m"react-router-dom"[39m[33m;[39m[0m
+[0m [90m   | [39m                            [31m[1m^[22m[39m[0m
+[0m [90m 5 | [39m[0m
+[0m [90m 6 | [39m[36mimport[39m { [33mButton[39m } from [32m"@/client/components/ui/button"[39m[33m;[39m[0m
+[0m [90m 7 | [39m[36mimport[39m {[0m
+
+[4m[34mapps/client/src/components/credits/credit-display.tsx:6:24[39m[24m - [31m[1merror[22m[39m [90mTS2307[39m: Cannot find module '@/client/components/ui/button' or its corresponding type declarations.
+
+[0m [90m 4 | [39m[36mimport[39m { useNavigate } from [32m"react-router-dom"[39m[33m;[39m[0m
+[0m [90m 5 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 6 | [39m[36mimport[39m { [33mButton[39m } from [32m"@/client/components/ui/button"[39m[33m;[39m[0m
+[0m [90m   | [39m                       [31m[1m^[22m[39m[0m
+[0m [90m 7 | [39m[36mimport[39m {[0m
+[0m [90m 8 | [39m  [33mTooltip[39m[33m,[39m[0m
+[0m [90m 9 | [39m  [33mTooltipContent[39m[33m,[39m[0m
+
+[4m[34mapps/client/src/components/credits/credit-display.tsx:12:8[39m[24m - [31m[1merror[22m[39m [90mTS2307[39m: Cannot find module '@/client/components/ui/tooltip' or its corresponding type declarations.
+
+[0m [90m 10 | [39m  [33mTooltipProvider[39m[33m,[39m[0m
+[0m [90m 11 | [39m  [33mTooltipTrigger[39m[33m,[39m[0m
+[0m[31m[1m>[22m[39m[90m 12 | [39m} from [32m"@/client/components/ui/tooltip"[39m[33m;[39m[0m
+[0m [90m    | [39m       [31m[1m^[22m[39m[0m
+[0m [90m 13 | [39m[36mimport[39m { useUser } from [32m"@/client/services/user"[39m[33m;[39m[0m
+[0m [90m 14 | [39m[0m
+[0m [90m 15 | [39m[36mexport[39m [36mconst[39m [33mCreditDisplay[39m [33m=[39m () [33m=>[39m {[0m
+
+[4m[34mapps/client/src/components/lgpd/cookie-consent.tsx:13:24[39m[24m - [31m[1merror[22m[39m [90mTS2307[39m: Cannot find module '@/components/ui/button' or its corresponding type declarations.
+
+[0m [90m 11 | [39m[36mimport[39m { [33mLink[39m } from [32m"react-router"[39m[33m;[39m[0m
+[0m [90m 12 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 13 | [39m[36mimport[39m { [33mButton[39m } from [32m"@/components/ui/button"[39m[33m;[39m[0m
+[0m [90m    | [39m                       [31m[1m^[22m[39m[0m
+[0m [90m 14 | [39m[36mimport[39m { [33mCard[39m } from [32m"@/components/ui/card"[39m[33m;[39m[0m
+[0m [90m 15 | [39m[0m
+[0m [90m 16 | [39m[36mimport[39m { [33mLGPD_STRINGS[39m[33m,[39m [33mLgpdEmoji[39m[33m,[39m [33mLgpdText[39m } from [32m"./lgpd-text"[39m[33m;[39m[0m
+
+[4m[34mapps/client/src/components/lgpd/cookie-consent.tsx:14:22[39m[24m - [31m[1merror[22m[39m [90mTS2307[39m: Cannot find module '@/components/ui/card' or its corresponding type declarations.
+
+[0m [90m 12 | [39m[0m
+[0m [90m 13 | [39m[36mimport[39m { [33mButton[39m } from [32m"@/components/ui/button"[39m[33m;[39m[0m
+[0m[31m[1m>[22m[39m[90m 14 | [39m[36mimport[39m { [33mCard[39m } from [32m"@/components/ui/card"[39m[33m;[39m[0m
+[0m [90m    | [39m                     [31m[1m^[22m[39m[0m
+[0m [90m 15 | [39m[0m
+[0m [90m 16 | [39m[36mimport[39m { [33mLGPD_STRINGS[39m[33m,[39m [33mLgpdEmoji[39m[33m,[39m [33mLgpdText[39m } from [32m"./lgpd-text"[39m[33m;[39m[0m
+[0m [90m 17 | [39m[0m
+
+[4m[34mapps/client/src/pages/dashboard/credits/page.tsx:6:23[39m[24m - [31m[1merror[22m[39m [90mTS2307[39m: Cannot find module '@/client/components/ui/badge' or its corresponding type declarations.
+
+[0m [90m 4 | [39m[0m
+[0m [90m 5 | [39m[36mimport[39m { [33mPixPayment[39m } from [32m"@/client/components/openpix/pix-payment"[39m[33m;[39m[0m
+[0m[31m[1m>[22m[39m[90m 6 | [39m[36mimport[39m { [33mBadge[39m } from [32m"@/client/components/ui/badge"[39m[33m;[39m[0m
+[0m [90m   | [39m                      [31m[1m^[22m[39m[0m
+[0m [90m 7 | [39m[36mimport[39m { [33mButton[39m } from [32m"@/client/components/ui/button"[39m[33m;[39m[0m
+[0m [90m 8 | [39m[36mimport[39m {[0m
+[0m [90m 9 | [39m  [33mCard[39m[33m,[39m[0m
+
+[4m[34mapps/client/src/pages/dashboard/credits/page.tsx:7:24[39m[24m - [31m[1merror[22m[39m [90mTS2307[39m: Cannot find module '@/client/components/ui/button' or its corresponding type declarations.
+
+[0m [90m  5 | [39m[36mimport[39m { [33mPixPayment[39m } from [32m"@/client/components/openpix/pix-payment"[39m[33m;[39m[0m
+[0m [90m  6 | [39m[36mimport[39m { [33mBadge[39m } from [32m"@/client/components/ui/badge"[39m[33m;[39m[0m
+[0m[31m[1m>[22m[39m[90m  7 | [39m[36mimport[39m { [33mButton[39m } from [32m"@/client/components/ui/button"[39m[33m;[39m[0m
+[0m [90m    | [39m                       [31m[1m^[22m[39m[0m
+[0m [90m  8 | [39m[36mimport[39m {[0m
+[0m [90m  9 | [39m  [33mCard[39m[33m,[39m[0m
+[0m [90m 10 | [39m  [33mCardContent[39m[33m,[39m[0m
+
+[4m[34mapps/client/src/pages/dashboard/credits/page.tsx:14:8[39m[24m - [31m[1merror[22m[39m [90mTS2307[39m: Cannot find module '@/client/components/ui/card' or its corresponding type declarations.
+
+[0m [90m 12 | [39m  [33mCardHeader[39m[33m,[39m[0m
+[0m [90m 13 | [39m  [33mCardTitle[39m[33m,[39m[0m
+[0m[31m[1m>[22m[39m[90m 14 | [39m} from [32m"@/client/components/ui/card"[39m[33m;[39m[0m
+[0m [90m    | [39m       [31m[1m^[22m[39m[0m
+[0m [90m 15 | [39m[36mimport[39m { [33mTabs[39m[33m,[39m [33mTabsContent[39m[33m,[39m [33mTabsList[39m[33m,[39m [33mTabsTrigger[39m } from [32m"@/client/components/ui/tabs"[39m[33m;[39m[0m
+[0m [90m 16 | [39m[36mimport[39m { toast } from [32m"@/client/hooks/use-toast"[39m[33m;[39m[0m
+[0m [90m 17 | [39m[36mimport[39m { openPixService[33m,[39m type [33mPixCharge[39m } from [32m"@/client/services/openpix"[39m[33m;[39m[0m
+
+[4m[34mapps/client/src/pages/dashboard/credits/page.tsx:15:58[39m[24m - [31m[1merror[22m[39m [90mTS2307[39m: Cannot find module '@/client/components/ui/tabs' or its corresponding type declarations.
+
+[0m [90m 13 | [39m  [33mCardTitle[39m[33m,[39m[0m
+[0m [90m 14 | [39m} from [32m"@/client/components/ui/card"[39m[33m;[39m[0m
+[0m[31m[1m>[22m[39m[90m 15 | [39m[36mimport[39m { [33mTabs[39m[33m,[39m [33mTabsContent[39m[33m,[39m [33mTabsList[39m[33m,[39m [33mTabsTrigger[39m } from [32m"@/client/components/ui/tabs"[39m[33m;[39m[0m
+[0m [90m    | [39m                                                         [31m[1m^[22m[39m[0m
+[0m [90m 16 | [39m[36mimport[39m { toast } from [32m"@/client/hooks/use-toast"[39m[33m;[39m[0m
+[0m [90m 17 | [39m[36mimport[39m { openPixService[33m,[39m type [33mPixCharge[39m } from [32m"@/client/services/openpix"[39m[33m;[39m[0m
+[0m [90m 18 | [39m[36mimport[39m { useCreatePayment } from [32m"@/client/services/payment"[39m[33m;[39m[0m
+
+[4m[34mapps/client/src/pages/dashboard/credits/page.tsx:139:9[39m[24m - [31m[1merror[22m[39m [90mTS2322[39m: Type '"destructive"' is not assignable to type '"error" | "default" | "primary" | "secondary" | "warning" | "info" | "success" | null | undefined'.
+
+[0m [90m 137 | [39m        title[33m:[39m t[32m`Erro ao processar pagamento`[39m[33m,[39m[0m
+[0m [90m 138 | [39m        description[33m:[39m t[32m`Por favor, tente novamente.`[39m[33m,[39m[0m
+[0m[31m[1m>[22m[39m[90m 139 | [39m        variant[33m:[39m [32m"destructive"[39m[33m,[39m[0m
+[0m [90m     | [39m        [31m[1m^[22m[39m[0m
+[0m [90m 140 | [39m      })[33m;[39m[0m
+[0m [90m 141 | [39m    }[0m
+[0m [90m 142 | [39m  }[33m;[39m[0m
+
+[4m[34mapps/client/src/pages/dashboard/credits/page.tsx:246:29[39m[24m - [31m[1merror[22m[39m [90mTS7006[39m: Parameter 'v' implicitly has an 'any' type.
+
+[0m [90m 244 | [39m          [33m<[39m[33mTabs[39m[0m
+[0m [90m 245 | [39m            value[33m=[39m{paymentMethod}[0m
+[0m[31m[1m>[22m[39m[90m 246 | [39m            onValueChange[33m=[39m{(v) [33m=>[39m {[0m
+[0m [90m     | [39m                            [31m[1m^[22m[39m[0m
+[0m [90m 247 | [39m              setPaymentMethod(v as [32m"pix"[39m [33m|[39m [32m"card"[39m [33m|[39m [32m"boleto"[39m)[33m;[39m[0m
+[0m [90m 248 | [39m            }}[0m
+[0m [90m 249 | [39m          [33m>[39m[0m
+
+[4m[34mapps/client/src/pages/privacy-policy/page.tsx:16:24[39m[24m - [31m[1merror[22m[39m [90mTS2307[39m: Cannot find module '@/components/ui/button' or its corresponding type declarations.
+
+[0m [90m 14 | [39m[36mimport[39m { [33mLink[39m } from [32m"react-router"[39m[33m;[39m[0m
+[0m [90m 15 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 16 | [39m[36mimport[39m { [33mButton[39m } from [32m"@/components/ui/button"[39m[33m;[39m[0m
+[0m [90m    | [39m                       [31m[1m^[22m[39m[0m
+[0m [90m 17 | [39m[36mimport[39m { [33mCard[39m } from [32m"@/components/ui/card"[39m[33m;[39m[0m
+[0m [90m 18 | [39m[36mimport[39m { [33mSeparator[39m } from [32m"@/components/ui/separator"[39m[33m;[39m[0m
+[0m [90m 19 | [39m[0m
+
+[4m[34mapps/client/src/pages/privacy-policy/page.tsx:17:22[39m[24m - [31m[1merror[22m[39m [90mTS2307[39m: Cannot find module '@/components/ui/card' or its corresponding type declarations.
+
+[0m [90m 15 | [39m[0m
+[0m [90m 16 | [39m[36mimport[39m { [33mButton[39m } from [32m"@/components/ui/button"[39m[33m;[39m[0m
+[0m[31m[1m>[22m[39m[90m 17 | [39m[36mimport[39m { [33mCard[39m } from [32m"@/components/ui/card"[39m[33m;[39m[0m
+[0m [90m    | [39m                     [31m[1m^[22m[39m[0m
+[0m [90m 18 | [39m[36mimport[39m { [33mSeparator[39m } from [32m"@/components/ui/separator"[39m[33m;[39m[0m
+[0m [90m 19 | [39m[0m
+[0m [90m 20 | [39m[36mexport[39m [36mconst[39m [33mPrivacyPolicyPage[39m [33m=[39m () [33m=>[39m {[0m
+
+[4m[34mapps/client/src/pages/privacy-policy/page.tsx:18:27[39m[24m - [31m[1merror[22m[39m [90mTS2307[39m: Cannot find module '@/components/ui/separator' or its corresponding type declarations.
+
+[0m [90m 16 | [39m[36mimport[39m { [33mButton[39m } from [32m"@/components/ui/button"[39m[33m;[39m[0m
+[0m [90m 17 | [39m[36mimport[39m { [33mCard[39m } from [32m"@/components/ui/card"[39m[33m;[39m[0m
+[0m[31m[1m>[22m[39m[90m 18 | [39m[36mimport[39m { [33mSeparator[39m } from [32m"@/components/ui/separator"[39m[33m;[39m[0m
+[0m [90m    | [39m                          [31m[1m^[22m[39m[0m
+[0m [90m 19 | [39m[0m
+[0m [90m 20 | [39m[36mexport[39m [36mconst[39m [33mPrivacyPolicyPage[39m [33m=[39m () [33m=>[39m {[0m
+[0m [90m 21 | [39m  [36mreturn[39m ([0m
+
+Found 14 errors.
+
+[0m[7m[1m[31m NX [39m[22m[27m[0m  [31mFound type errors. See above.[39m
+
+Pass --verbose to see the stacktrace.
+

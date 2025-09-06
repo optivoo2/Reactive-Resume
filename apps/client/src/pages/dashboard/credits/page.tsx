@@ -15,21 +15,15 @@ import {
 } from "@reactive-resume/ui";
 import { useState } from "react";
 
-import { PixPayment } from "@/client/components/openpix/pix-payment";
 import { toast } from "@/client/hooks/use-toast";
-import { openPixService, type PixCharge } from "@/client/services/openpix";
-import { useCreatePayment } from "@/client/services/payment";
+import { useCreateStripePayment, useStripeCreditPackages, type CreditPackage as StripeCreditPackage } from "@/client/services/stripe";
 import { useUser } from "@/client/services/user";
 
-type CreditPackage = {
-  id: string;
-  credits: number;
-  price: number;
-  label: string;
-  description: string;
+// ✅ Using Stripe's CreditPackage type, extending with UI-specific fields
+type CreditPackage = StripeCreditPackage & {
+  label?: string;
   features: string[];
   badge?: string;
-  savings?: string;
   recommended?: boolean;
 };
 
@@ -38,131 +32,116 @@ const formatPrice = (price: number) => `R$ ${price.toFixed(2)}`;
 
 export const CreditsPage = () => {
   const { user } = useUser();
-  const createPayment = useCreatePayment();
+  const createStripePayment = useCreateStripePayment();
+  const { data: stripePackages, isLoading: packagesLoading } = useStripeCreditPackages();
   const [selectedPackage, setSelectedPackage] = useState("popular");
-  const [paymentMethod, setPaymentMethod] = useState<"pix" | "card" | "boleto">("pix");
-  const [showPixPayment, setShowPixPayment] = useState(false);
-  const [currentPixCharge, setCurrentPixCharge] = useState<PixCharge | null>(null);
-  const [currentCredits, setCurrentCredits] = useState<number>(0);
+  const [paymentMethod, setPaymentMethod] = useState<"card">("card"); // ✅ Stripe supports card payments primarily
+  const [isProcessing, setIsProcessing] = useState(false);
 
-  const getCreditPackages = (): CreditPackage[] => [
-    {
-      id: "basic",
-      credits: 5,
-      price: 9.9,
-      label: t`Pacote Básico`,
-      description: t`Ideal para criar alguns currículos`,
-      features: [t`5 créditos`, t`Crie até 5 currículos`, t`Acesso a templates básicos`],
-    },
-    {
-      id: "popular",
-      credits: 15,
-      price: 24.9,
-      label: t`Pacote Popular`,
-      badge: t`Mais Vendido`,
-      description: t`Perfeito para quem está procurando emprego`,
-      features: [
-        t`15 créditos`,
-        t`Crie múltiplos currículos`,
-        t`Acesso a templates premium`,
-        t`Exportação em DOCX`,
-      ],
-      recommended: true,
-    },
-    {
-      id: "professional",
-      credits: 30,
-      price: 39.9,
-      label: t`Pacote Profissional`,
-      savings: "33%",
-      description: t`Para profissionais exigentes`,
-      features: [
-        t`30 créditos`,
-        t`Todos os recursos disponíveis`,
-        t`Remover marca d'água`,
-        t`Suporte prioritário`,
-      ],
-    },
-    {
-      id: "business",
-      credits: 100,
-      price: 99.9,
-      label: t`Pacote Empresarial`,
-      savings: "50%",
-      description: t`Ideal para equipes e RH`,
-      features: [
-        t`100 créditos`,
-        t`Perfeito para equipes`,
-        t`Todos os recursos premium`,
-        t`Suporte dedicado`,
-      ],
-    },
-  ];
+  // ✅ Get credit packages from Stripe with UI enhancements
+  const getCreditPackages = (): CreditPackage[] => {
+    if (!stripePackages) {
+      // Fallback packages while loading
+      return [];
+    }
+    
+    return stripePackages.map((pkg): CreditPackage => ({
+      ...pkg,
+      price: pkg.price / 100, // Convert from cents to reais for display
+      label: pkg.name,
+      features: getCreditPackageFeatures(pkg.id, pkg.credits),
+      badge: pkg.id === "popular" ? t`Mais Vendido` : undefined,
+      recommended: pkg.popular || pkg.id === "popular",
+    }));
+  };
 
-  const handlePurchase = async (packageId: string) => {
-    try {
-      if (paymentMethod === "pix") {
-        // Use OpenPix for PIX payments
-        const selectedPkg = creditPackages.find((pkg) => pkg.id === packageId);
-        if (!selectedPkg) {
-          throw new Error("Package not found");
-        }
+  // ✅ Define features based on package
+  const getCreditPackageFeatures = (id: string, credits: number): string[] => {
+    const baseFeatures = [
+      t`${credits} créditos`,
+      t`Criação ilimitada de currículos`,
+      t`Exportação em PDF`,
+      t`Suporte por email`,
+    ];
 
-        const result = await openPixService.createCharge({
-          credits: selectedPkg.credits,
-          customerData: {
-            name: user?.name ?? "",
-            email: user?.email ?? "",
-          },
-        });
-
-        setCurrentPixCharge(result.charge);
-        setCurrentCredits(selectedPkg.credits);
-        setShowPixPayment(true);
-
-        toast({
-          title: t`PIX gerado com sucesso!`,
-          description: t`Escaneie o QR Code para finalizar o pagamento.`,
-        });
-      } else {
-        // Use existing payment service for card/boleto
-        const result = await createPayment.mutateAsync({
-          packageId,
-          paymentMethod,
-        });
-
-        // Redirect to payment provider
-        window.location.href = result.checkoutUrl;
-      }
-    } catch {
-      // Error handled by toast
-      toast({
-        title: t`Erro ao processar pagamento`,
-        description: t`Por favor, tente novamente.`,
-        variant: "error",
-      });
+    switch (id) {
+      case "starter":
+        return [
+          ...baseFeatures,
+          t`Templates básicos`,
+          t`Suporte por email`,
+        ];
+      case "popular":
+        return [
+          ...baseFeatures,
+          t`Todos os templates premium`,
+          t`Integração com IA`,
+          t`Suporte prioritário`,
+          t`Sem marca d'água`,
+        ];
+      case "premium":
+        return [
+          ...baseFeatures,
+          t`Análise avançada com IA`,
+          t`Templates exclusivos`,
+          t`Analytics detalhados`,
+          t`Suporte prioritário`,
+        ];
+      case "enterprise":
+        return [
+          ...baseFeatures,
+          t`Gestão de equipe`,
+          t`Templates empresariais`,
+          t`Suporte dedicado`,
+          t`SLA garantido`,
+        ];
+      default:
+        return baseFeatures;
     }
   };
 
-  const handlePixPaymentComplete = () => {
-    setShowPixPayment(false);
-    setCurrentPixCharge(null);
-    setCurrentCredits(0);
+  // ✅ Handle purchase with Stripe
+  const handlePurchase = async (packageId: string) => {
+    setIsProcessing(true);
+    
+    try {
+      const creditPackages = getCreditPackages();
+      const selectedPkg = creditPackages.find((pkg) => pkg.id === packageId);
+      
+      if (!selectedPkg) {
+        throw new Error("Package not found");
+      }
 
-    toast({
-      title: t`Pagamento confirmado!`,
-      description: t`Seus créditos foram adicionados com sucesso.`,
-    });
+      // Create Stripe PaymentIntent
+      const result = await createStripePayment.mutateAsync({
+        credits: selectedPkg.credits,
+        currency: "brl",
+      });
 
-    // Refresh user data to show updated credits
-    window.location.reload();
+      toast({
+        title: t`Redirecionando para pagamento...`,
+        description: t`Você será redirecionado para concluir o pagamento seguro.`,
+      });
+
+      // ✅ Redirect to Stripe Checkout or open payment modal
+      // For now, we'll create a simple redirect - in production, this would be a proper Stripe checkout
+      const checkoutUrl = `/checkout?payment_intent=${result.paymentIntentId}&client_secret=${result.clientSecret}`;
+      window.location.href = checkoutUrl;
+      
+    } catch (error) {
+      console.error("Payment creation failed:", error);
+      
+      toast({
+        title: t`Erro ao processar pagamento`,
+        description: t`Não foi possível criar o pagamento. Tente novamente.`,
+        variant: "error", 
+      });
+    } finally {
+      setIsProcessing(false);
+    }
   };
 
-  const handlePixCancel = () => {
-    setShowPixPayment(false);
-    setCurrentPixCharge(null);
-    setCurrentCredits(0);
-  };
+  // ✅ Removed OpenPix handlers - Stripe handles this via webhooks
 
   const creditPackages = getCreditPackages();
 
@@ -188,8 +167,27 @@ export const CreditsPage = () => {
       </div>
 
       {/* Credit Packages */}
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-        {creditPackages.map((pkg) => (
+      {packagesLoading ? (
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {[1, 2, 3, 4].map((i) => (
+            <Card key={i} className="animate-pulse">
+              <CardHeader>
+                <div className="h-6 bg-gray-200 rounded mb-2" />
+                <div className="h-4 bg-gray-200 rounded w-2/3" />
+              </CardHeader>
+              <CardContent>
+                <div className="h-8 bg-gray-200 rounded mb-4" />
+                <div className="space-y-2">
+                  <div className="h-3 bg-gray-200 rounded" />
+                  <div className="h-3 bg-gray-200 rounded w-3/4" />
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      ) : (
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {creditPackages.map((pkg) => (
           <Card
             key={pkg.id}
             className={`relative cursor-pointer transition-all hover:shadow-lg ${
@@ -235,7 +233,8 @@ export const CreditsPage = () => {
             </CardContent>
           </Card>
         ))}
-      </div>
+        </div>
+      )}
 
       {/* Payment Methods */}
       <Card className="mx-auto max-w-2xl">
@@ -247,53 +246,38 @@ export const CreditsPage = () => {
           <Tabs
             value={paymentMethod}
             onValueChange={(v: string) => {
-              setPaymentMethod(v as "pix" | "card" | "boleto");
+              setPaymentMethod(v as "card");
             }}
           >
-            <TabsList className="grid w-full grid-cols-3">
-              <TabsTrigger value="pix" className="gap-2">
-                <QrCode size={16} />
-                PIX
-              </TabsTrigger>
+            <TabsList className="grid w-full grid-cols-1">
               <TabsTrigger value="card" className="gap-2">
                 <CreditCard size={16} />
-                {t`Cartão`}
-              </TabsTrigger>
-              <TabsTrigger value="boleto" className="gap-2">
-                <Bank size={16} />
-                {t`Boleto`}
+                {t`Cartão de Crédito/Débito`}
               </TabsTrigger>
             </TabsList>
 
-            <TabsContent value="pix" className="space-y-4">
-              <div className="flex items-center gap-2 rounded-lg bg-green-50 p-4 dark:bg-green-950">
-                <Lightning size={20} className="text-green-600" />
-                <span className="text-sm">{t`Pagamento instantâneo e sem taxas!`}</span>
-              </div>
-            </TabsContent>
-
             <TabsContent value="card" className="space-y-4">
-              <p className="text-sm text-gray-600 dark:text-gray-400">
-                {t`Pague com cartão de crédito ou débito. Processamento seguro via PagSeguro.`}
-              </p>
-            </TabsContent>
-
-            <TabsContent value="boleto" className="space-y-4">
-              <p className="text-sm text-gray-600 dark:text-gray-400">
-                {t`Gere um boleto bancário. O pagamento pode levar até 3 dias úteis para ser processado.`}
-              </p>
+              <div className="flex items-center gap-2 rounded-lg bg-blue-50 p-4 dark:bg-blue-950">
+                <CreditCard size={20} className="text-blue-600" />
+                <div className="text-sm">
+                  <div className="font-medium">{t`Processamento seguro via Stripe`}</div>
+                  <div className="text-gray-600 dark:text-gray-400">
+                    {t`Aceitamos Visa, Mastercard, Elo e outros cartões`}
+                  </div>
+                </div>
+              </div>
             </TabsContent>
           </Tabs>
 
           <Button
             className="mt-6 w-full"
             size="lg"
-            disabled={createPayment.isPending}
+            disabled={isProcessing || createStripePayment.isPending || packagesLoading}
             onClick={() => {
               void handlePurchase(selectedPackage);
             }}
           >
-            {createPayment.isPending ? t`Processando...` : t`Finalizar Compra`}
+            {(isProcessing || createStripePayment.isPending) ? t`Processando...` : t`Finalizar Compra`}
           </Button>
         </CardContent>
       </Card>
@@ -334,17 +318,6 @@ export const CreditsPage = () => {
         </CardContent>
       </Card>
 
-      {/* PIX Payment Modal */}
-      {showPixPayment && currentPixCharge && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <PixPayment
-            charge={currentPixCharge}
-            credits={currentCredits}
-            onPaymentComplete={handlePixPaymentComplete}
-            onCancel={handlePixCancel}
-          />
-        </div>
-      )}
     </div>
   );
 };

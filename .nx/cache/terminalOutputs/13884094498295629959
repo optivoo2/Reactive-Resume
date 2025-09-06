@@ -1,0 +1,23 @@
+
+Linting "server"...
+[0m[0m
+[0m[4m/home/arthur/Reactive-Resume/apps/server/src/credits/credits.controller.ts[24m[0m
+[0m  [2m50:36[22m  [31merror[39m  Unexpected any. Specify a different type  [2m@typescript-eslint/no-explicit-any[22m[0m
+[0m  [2m69:33[22m  [31merror[39m  Unexpected any. Specify a different type  [2m@typescript-eslint/no-explicit-any[22m[0m
+[0m[0m
+[0m[4m/home/arthur/Reactive-Resume/apps/server/src/openpix/openpix.service.ts[24m[0m
+[0m   [2m26:6[22m   [33mwarning[39m  'WebhookChargePayload' is defined but never used. Allowed unused vars must match /^_/u  [2munused-imports/no-unused-vars[22m[0m
+[0m  [2m164:69[22m  [33mwarning[39m  Replace `'Unknown·error'` with `"Unknown·error"`                                        [2mprettier/prettier[22m[0m
+[0m  [2m175:42[22m  [31merror[39m    Unexpected any. Specify a different type                                                [2m@typescript-eslint/no-explicit-any[22m[0m
+[0m  [2m188:73[22m  [33mwarning[39m  Replace `'Unknown·error'` with `"Unknown·error"`                                        [2mprettier/prettier[22m[0m
+[0m  [2m197:34[22m  [31merror[39m    Unexpected any. Specify a different type                                                [2m@typescript-eslint/no-explicit-any[22m[0m
+[0m  [2m234:69[22m  [33mwarning[39m  Replace `'Unknown·error'` with `"Unknown·error"`                                        [2mprettier/prettier[22m[0m
+[0m  [2m262:69[22m  [33mwarning[39m  Replace `'Unknown·error'` with `"Unknown·error"`                                        [2mprettier/prettier[22m[0m
+[0m[0m
+[0m[31m[1m✖ 9 problems (4 errors, 5 warnings)[22m[39m[0m
+[0m[31m[1m[22m[39m[31m[1m  0 errors and 4 warnings potentially fixable with the `--fix` option.[22m[39m[0m
+[0m[31m[1m[22m[39m[0m
+✖ 9 problems (4 errors, 5 warnings)
+
+  0 errors and 4 warnings are potentially fixable with the `--fix` option.
+

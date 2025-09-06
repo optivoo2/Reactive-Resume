@@ -1,0 +1,76 @@
+chunk (runtime: main) [1m[32mmain.js[39m[22m (main) 705 KiB [1m[33m[entry][39m[22m [1m[32m[rendered][39m[22m
+
+[1m[31mERROR[39m[22m in [1m./apps/server/src/credits/credits.service.ts:[32m[1m72:11[22m[39m[1m[39m[22m
+[90mTS2322: [39mType 'Record<string, unknown> | undefined' is not assignable to type 'NullableJsonNullValueInput | InputJsonValue | undefined'.
+  Type 'Record<string, unknown>' is not assignable to type 'NullableJsonNullValueInput | InputJsonValue | undefined'.
+    Type 'Record<string, unknown>' is missing the following properties from type 'readonly (InputJsonValue | null)[]': length, concat, join, slice, and 20 more.
+  [0m [90m 70 |[39m           type[33m,[39m
+   [90m 71 |[39m           description[33m,[39m
+  [31m[1m>[22m[39m[90m 72 |[39m           metadata[33m:[39m metadata [33m?[39m[33m?[39m undefined[33m,[39m
+   [90m    |[39m           [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+   [90m 73 |[39m         }[33m,[39m
+   [90m 74 |[39m       })[33m,[39m
+   [90m 75 |[39m     ])[33m;[39m[0m
+
+[1m[31mERROR[39m[22m in [1m./apps/server/src/credits/credits.service.ts:[32m[1m109:11[22m[39m[1m[39m[22m
+[90mTS2322: [39mType 'Record<string, unknown> | undefined' is not assignable to type 'NullableJsonNullValueInput | InputJsonValue | undefined'.
+  Type 'Record<string, unknown>' is not assignable to type 'NullableJsonNullValueInput | InputJsonValue | undefined'.
+    Type 'Record<string, unknown>' is missing the following properties from type 'readonly (InputJsonValue | null)[]': length, concat, join, slice, and 20 more.
+  [0m [90m 107 |[39m           type[33m,[39m
+   [90m 108 |[39m           description[33m,[39m
+  [31m[1m>[22m[39m[90m 109 |[39m           metadata[33m:[39m metadata [33m?[39m[33m?[39m undefined[33m,[39m
+   [90m     |[39m           [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+   [90m 110 |[39m         }[33m,[39m
+   [90m 111 |[39m       })[33m,[39m
+   [90m 112 |[39m     ])[33m;[39m[0m
+
+[1m[31mERROR[39m[22m in [1m./apps/server/src/openpix/openpix.controller.ts:[32m[1m129:41[22m[39m[1m[39m[22m
+[90mTS2352: [39mConversion of type 'Request<ParamsDictionary, any, any, ParsedQs, Record<string, any>>' to type 'Request' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+  Type 'Request<ParamsDictionary, any, any, ParsedQs, Record<string, any>>' is missing the following properties from type 'Request': cache, credentials, destination, integrity, and 14 more.
+  [0m [90m 127 |[39m     [36mtry[39m {
+   [90m 128 |[39m       [90m// Process webhook through OpenPix handler[39m
+  [31m[1m>[22m[39m[90m 129 |[39m       [36mconst[39m result [33m=[39m [36mawait[39m handler[33m.[39m[33mPOST[39m(req [36mas[39m [33mParameters[39m[33m<[39m[36mtypeof[39m handler[33m.[39m[33mPOST[39m[33m>[39m[[35m0[39m])[33m;[39m
+   [90m     |[39m                                         [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+   [90m 130 |[39m       [36mreturn[39m { received[33m:[39m [36mtrue[39m[33m,[39m data[33m:[39m result }[33m;[39m
+   [90m 131 |[39m     } [36mcatch[39m {
+   [90m 132 |[39m       [90m// Error handled by webhook handler[39m[0m
+
+[1m[31mERROR[39m[22m in [1m./apps/server/src/openpix/openpix.service.ts:[32m[1m164:57[22m[39m[1m[39m[22m
+[90mTS18046: [39m'error' is of type 'unknown'.
+  [0m [90m 162 |[39m       }[33m;[39m
+   [90m 163 |[39m     } [36mcatch[39m (error[33m:[39m unknown) {
+  [31m[1m>[22m[39m[90m 164 |[39m       [36mthis[39m[33m.[39mlogger[33m.[39merror([32m`Failed to get charge status: ${error.message}`[39m)[33m;[39m
+   [90m     |[39m                                                         [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+   [90m 165 |[39m       [36mconst[39m errorMessage [33m=[39m error [36minstanceof[39m [33mError[39m [33m?[39m error[33m.[39mmessage [33m:[39m [32m'Unknown error'[39m[33m;[39m
+   [90m 166 |[39m       [36mthrow[39m [36mnew[39m [33mError[39m([32m`Failed to get charge status: ${errorMessage}`[39m)[33m;[39m
+   [90m 167 |[39m     }[0m
+
+[1m[31mERROR[39m[22m in [1m./apps/server/src/openpix/openpix.service.ts:[32m[1m175:7[22m[39m[1m[39m[22m
+[90mTS2322: [39mType '(payload: WebhookChargePayload) => Promise<Response>' is not assignable to type 'HandlerFn<ChargeCompletedPayload>'.
+  Types of parameters 'payload' and 'payload' are incompatible.
+    Type 'ChargeCompletedPayload' is not assignable to type 'WebhookChargePayload'.
+      Types of property 'charge' are incompatible.
+        Type 'ChargePayload' has no properties in common with type '{ correlationID?: string | undefined; globalID?: string | undefined; status?: string | undefined; value?: number | undefined; }'.
+  [0m [90m 173 |[39m   getWebhookHandler(creditsService[33m:[39m [33mCreditsService[39m)[33m:[39m [33mWebhooksHandler[39m {
+   [90m 174 |[39m     [36mconst[39m config[33m:[39m [33mWebhookRegistrationConfig[39m [33m=[39m {
+  [31m[1m>[22m[39m[90m 175 |[39m       onChargeCompleted[33m:[39m [36masync[39m (payload[33m:[39m [33mWebhookChargePayload[39m) [33m=>[39m {
+   [90m     |[39m       [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+   [90m 176 |[39m         [36mthis[39m[33m.[39mlogger[33m.[39mlog([32m`PIX payment completed: ${payload.charge?.correlationID ?? "unknown"}`[39m)[33m;[39m
+   [90m 177 |[39m
+   [90m 178 |[39m         [36mtry[39m {[0m
+
+[1m[31mERROR[39m[22m in [1m./apps/server/src/openpix/openpix.service.ts:[32m[1m197:7[22m[39m[1m[39m[22m
+[90mTS2322: [39mType '(payload: WebhookChargePayload) => Response' is not assignable to type 'HandlerFn<ChargeExpiredPayload>'.
+  Types of parameters 'payload' and 'payload' are incompatible.
+    Type 'ChargeExpiredPayload' is not assignable to type 'WebhookChargePayload'.
+      Types of property 'charge' are incompatible.
+        Type 'ChargePayload' has no properties in common with type '{ correlationID?: string | undefined; globalID?: string | undefined; status?: string | undefined; value?: number | undefined; }'.
+  [0m [90m 195 |[39m         })[33m;[39m
+   [90m 196 |[39m       }[33m,[39m
+  [31m[1m>[22m[39m[90m 197 |[39m       onChargeExpired[33m:[39m (payload[33m:[39m [33mWebhookChargePayload[39m) [33m=>[39m {
+   [90m     |[39m       [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+   [90m 198 |[39m         [36mconst[39m correlationID [33m=[39m payload[33m.[39mcharge[33m?[39m[33m.[39mcorrelationID [33m?[39m[33m?[39m payload[33m.[39mpix[33m?[39m[33m.[39mcharge[33m?[39m[33m.[39mcorrelationID[33m;[39m
+   [90m 199 |[39m         [36mthis[39m[33m.[39mlogger[33m.[39mlog([32m`PIX payment expired: ${correlationID ?? "unknown"}`[39m)[33m;[39m
+   [90m 200 |[39m[0m
+
+webpack compiled with [1m[31m6 errors[39m[22m (e8f6ac82fd2b71ab)

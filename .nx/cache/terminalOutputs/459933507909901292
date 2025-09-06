@@ -1,0 +1,40 @@
+chunk (runtime: main) [1m[32mmain.js[39m[22m (main) 705 KiB [1m[33m[entry][39m[22m [1m[32m[rendered][39m[22m
+
+[1m[31mERROR[39m[22m in [1m./apps/server/src/openpix/openpix.controller.ts:[32m[1m129:41[22m[39m[1m[39m[22m
+[90mTS2345: [39mArgument of type 'Request<ParamsDictionary, any, any, ParsedQs, Record<string, any>>' is not assignable to parameter of type 'Request'.
+  Type 'Request<ParamsDictionary, any, any, ParsedQs, Record<string, any>>' is missing the following properties from type 'Request': cache, credentials, destination, integrity, and 14 more.
+  [0m [90m 127 |[39m     [36mtry[39m {
+   [90m 128 |[39m       [90m// Process webhook through OpenPix handler[39m
+  [31m[1m>[22m[39m[90m 129 |[39m       [36mconst[39m result [33m=[39m [36mawait[39m handler[33m.[39m[33mPOST[39m(req)[33m;[39m
+   [90m     |[39m                                         [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+   [90m 130 |[39m       [36mreturn[39m result [33m||[39m { received[33m:[39m [36mtrue[39m }[33m;[39m
+   [90m 131 |[39m     } [36mcatch[39m {
+   [90m 132 |[39m       [90m// Error handled by webhook handler[39m[0m
+
+[1m[31mERROR[39m[22m in [1m./apps/server/src/openpix/openpix.controller.ts:[32m[1m130:7[22m[39m[1m[39m[22m
+[90mTS2741: [39mProperty 'received' is missing in type 'Response' but required in type '{ received: boolean; }'.
+  [0m [90m 128 |[39m       [90m// Process webhook through OpenPix handler[39m
+   [90m 129 |[39m       [36mconst[39m result [33m=[39m [36mawait[39m handler[33m.[39m[33mPOST[39m(req)[33m;[39m
+  [31m[1m>[22m[39m[90m 130 |[39m       [36mreturn[39m result [33m||[39m { received[33m:[39m [36mtrue[39m }[33m;[39m
+   [90m     |[39m       [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+   [90m 131 |[39m     } [36mcatch[39m {
+   [90m 132 |[39m       [90m// Error handled by webhook handler[39m
+   [90m 133 |[39m       [36mreturn[39m { received[33m:[39m [36mfalse[39m }[33m;[39m[0m
+
+[1m[31mERROR[39m[22m in [1m./apps/server/src/openpix/openpix.service.ts:[32m[1m77:9[22m[39m[1m[39m[22m
+[90mTS2322: [39mType '{ name: string; email: string | undefined; taxID: string | undefined; phone: string | undefined; } | undefined' is not assignable to type 'CustomerPayload | undefined'.
+  Type '{ name: string; email: string | undefined; taxID: string | undefined; phone: string | undefined; }' is not assignable to type 'CustomerPayload | undefined'.
+    Type '{ name: string; email: string | undefined; taxID: string | undefined; phone: string | undefined; }' is not assignable to type '{ name: string; address?: Partial<Address> | undefined; } & Required<Pick<{ email?: string | undefined; taxID?: string | undefined; phone?: string | undefined; }, "taxID">> & Partial<...>'.
+      Type '{ name: string; email: string | undefined; taxID: string | undefined; phone: string | undefined; }' is not assignable to type 'Required<Pick<{ email?: string | undefined; taxID?: string | undefined; phone?: string | undefined; }, "taxID">>'.
+        Types of property 'taxID' are incompatible.
+          Type 'string | undefined' is not assignable to type 'string'.
+            Type 'undefined' is not assignable to type 'string'.
+  [0m [90m 75 |[39m         value[33m:[39m data[33m.[39mvalue[33m,[39m
+   [90m 76 |[39m         comment[33m:[39m data[33m.[39mcomment [33m?[39m[33m?[39m [32m"Credit purchase - Reactive Resume"[39m[33m,[39m
+  [31m[1m>[22m[39m[90m 77 |[39m         customer[33m:[39m data[33m.[39mcustomer
+   [90m    |[39m         [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+   [90m 78 |[39m           [33m?[39m {
+   [90m 79 |[39m               name[33m:[39m data[33m.[39mcustomer[33m.[39mname[33m,[39m
+   [90m 80 |[39m               email[33m:[39m data[33m.[39mcustomer[33m.[39memail[33m,[39m[0m
+
+webpack compiled with [1m[31m3 errors[39m[22m (a869ff0bb9f0fed9)

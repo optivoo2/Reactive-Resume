@@ -1,0 +1,18 @@
+
+Linting "server"...
+Quiet mode enabled - filtering out warnings
+
+[0m[0m
+[0m[4m/home/arthur/Reactive-Resume/apps/server/src/openpix/openpix.service.ts[24m[0m
+[0m  [2m124:15[22m  [31merror[39m  Unnecessary conditional, expected left-hand side of `??` operator to be possibly null or undefined         [2m@typescript-eslint/no-unnecessary-condition[22m[0m
+[0m  [2m169:81[22m  [31merror[39m  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator  [2m@typescript-eslint/prefer-nullish-coalescing[22m[0m
+[0m  [2m173:63[22m  [31merror[39m  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator  [2m@typescript-eslint/prefer-nullish-coalescing[22m[0m
+[0m  [2m191:61[22m  [31merror[39m  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator  [2m@typescript-eslint/prefer-nullish-coalescing[22m[0m
+[0m  [2m192:63[22m  [31merror[39m  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator  [2m@typescript-eslint/prefer-nullish-coalescing[22m[0m
+[0m  [2m215:22[22m  [31merror[39m  Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator  [2m@typescript-eslint/prefer-nullish-coalescing[22m[0m
+[0m  [2m223:18[22m  [31merror[39m  Unnecessary conditional, expected left-hand side of `??` operator to be possibly null or undefined         [2m@typescript-eslint/no-unnecessary-condition[22m[0m
+[0m[0m
+[0m[31m[1m✖ 7 problems (7 errors, 0 warnings)[22m[39m[0m
+[0m[31m[1m[22m[39m[0m
+✖ 7 problems (7 errors, 0 warnings)
+

@@ -174,11 +174,11 @@ export class OpenPixService {
   getWebhookHandler(creditsService: CreditsService): WebhooksHandler {
     const config: WebhookRegistrationConfig = {
       onChargeCompleted: async (payload: unknown) => {
-        this.logger.log(`PIX payment completed: ${payload.charge?.correlationID ?? "unknown"}`);
+        this.logger.log(`PIX payment completed: ${(payload as any)?.charge?.correlationID ?? "unknown"}`);
 
         try {
           // Confirm payment and add credits automatically
-          const correlationID = payload.charge?.correlationID ?? payload.pix?.charge?.correlationID;
+          const correlationID = (payload as any)?.charge?.correlationID ?? (payload as any)?.pix?.charge?.correlationID;
           if (correlationID) {
             await creditsService.confirmPayment(correlationID);
             this.logger.log(`Credits added for payment: ${correlationID}`);
@@ -196,7 +196,7 @@ export class OpenPixService {
         });
       },
       onChargeExpired: (payload: unknown) => {
-        const correlationID = payload.charge?.correlationID ?? payload.pix?.charge?.correlationID;
+        const correlationID = (payload as any)?.charge?.correlationID ?? (payload as any)?.pix?.charge?.correlationID;
         this.logger.log(`PIX payment expired: ${correlationID ?? "unknown"}`);
 
         // Mark payment as expired (optional - for analytics)

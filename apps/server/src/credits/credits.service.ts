@@ -186,6 +186,28 @@ export class CreditsService {
     });
   }
 
+  async createPayment(data: {
+    userId: string;
+    correlationID: string;
+    credits: number;
+    amount: number;
+    provider: string;
+    status: string;
+    metadata?: Record<string, unknown>;
+  }): Promise<void> {
+    await this.prisma.payment.create({
+      data: {
+        userId: data.userId,
+        amount: data.amount,
+        credits: data.credits,
+        provider: data.provider,
+        status: data.status.toUpperCase(),
+        transactionId: data.correlationID,
+        metadata: data.metadata ?? null,
+      },
+    });
+  }
+
   async confirmPayment(correlationID: string): Promise<void> {
     const payment = await this.prisma.payment.findFirst({
       where: {

@@ -1,21 +1,37 @@
 import { t } from "@lingui/macro";
-import { loadStripe, Stripe } from "@stripe/stripe-js";
-import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle } from "@reactive-resume/ui";
-import { useEffect, useState } from "react";
+import {
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@reactive-resume/ui";
+import type { Stripe } from "@stripe/stripe-js";
+import { loadStripe } from "@stripe/stripe-js";
+import { useState } from "react";
 
 import { toast } from "@/client/hooks/use-toast";
 
+// ✅ Utility function moved to outer scope
+const formatPrice = (price: number, currency: string) => {
+  return new Intl.NumberFormat("pt-BR", {
+    style: "currency",
+    currency: currency.toUpperCase(),
+  }).format(price / 100);
+};
+
 // Initialize Stripe
-let stripePromise: Promise<Stripe | null>;
+let stripePromise: Promise<Stripe | null> | null = null;
 
 const getStripe = () => {
   if (!stripePromise) {
     // Get publishable key from environment or API
-    const publishableKey = process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY || process.env.STRIPE_PUBLISHABLE_KEY;
-    
+    const publishableKey =
+      process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY ?? process.env.STRIPE_PUBLISHABLE_KEY;
+
     if (!publishableKey) {
-      console.error("Stripe publishable key is not configured");
-      return Promise.resolve(null);
+      throw new Error(t`Stripe publishable key is not configured`);
     }
 
     stripePromise = loadStripe(publishableKey);
@@ -39,7 +55,11 @@ type StripeCheckoutProps = {
   onPaymentError?: (error: string) => void;
 };
 
-export const StripeCheckout = ({ packages, onPaymentSuccess, onPaymentError }: StripeCheckoutProps) => {
+export const StripeCheckout = ({
+  packages,
+  onPaymentSuccess: _onPaymentSuccess,
+  onPaymentError,
+}: StripeCheckoutProps) => {
   const [loading, setLoading] = useState(false);
   const [selectedPackage, setSelectedPackage] = useState<CreditPackage | null>(null);
 
@@ -71,40 +91,20 @@ export const StripeCheckout = ({ packages, onPaymentSuccess, onPaymentError }: S
         throw new Error("Falha ao criar pagamento");
       }
 
-      const { clientSecret } = await response.json();
+      const { clientSecret: _clientSecret } = await response.json();
 
-      // Confirm payment with Stripe
-      const { error, paymentIntent } = await stripe.confirmCardPayment(clientSecret, {
-        payment_method: {
-          card: {
-            // This would typically be a Stripe Elements card input
-            // For now, this is a simplified example
-          },
-        },
-      });
-
-      if (error) {
-        throw new Error(error.message);
-      }
-
-      if (paymentIntent && paymentIntent.status === "succeeded") {
-        toast({
-          title: t`Pagamento bem-sucedido!`,
-          description: t`${creditPackage.credits} créditos foram adicionados à sua conta.`,
-          variant: "success",
-        });
-        
-        onPaymentSuccess?.(creditPackage.credits);
-      }
+      // TODO: Implement proper Stripe Elements for card input
+      // For now, redirect to Stripe Checkout for payment processing
+      throw new Error("Direct card processing not implemented. Please use Stripe Checkout.");
     } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : "Erro desconhecido";
-      
+      const errorMessage = error instanceof Error ? error.message : t`Erro desconhecido`;
+
       toast({
         title: t`Erro no pagamento`,
         description: errorMessage,
         variant: "error",
       });
-      
+
       onPaymentError?.(errorMessage);
     } finally {
       setLoading(false);
@@ -112,52 +112,40 @@ export const StripeCheckout = ({ packages, onPaymentSuccess, onPaymentError }: S
     }
   };
 
-  const formatPrice = (price: number, currency: string) => {
-    return new Intl.NumberFormat("pt-BR", {
-      style: "currency",
-      currency: currency.toUpperCase(),
-    }).format(price / 100);
-  };
-
   return (
     <div className="grid gap-4 md:grid-cols-3">
       {packages.map((pkg) => (
-        <Card 
-          key={pkg.id} 
-          className={`relative ${pkg.popular ? "border-primary shadow-lg" : ""}`}
-        >
+        <Card key={pkg.id} className={`relative ${pkg.popular ? "border-primary shadow-lg" : ""}`}>
           {pkg.popular && (
-            <div className="absolute -top-2 left-1/2 transform -translate-x-1/2">
-              <span className="bg-primary text-primary-foreground text-xs px-2 py-1 rounded-full">
+            <div className="absolute -top-2 left-1/2 -translate-x-1/2">
+              <span className="rounded-full bg-primary px-2 py-1 text-xs text-primary-foreground">
                 {t`Mais Popular`}
               </span>
             </div>
           )}
-          
+
           <CardHeader className="text-center">
             <CardTitle className="text-xl">{pkg.name}</CardTitle>
             <CardDescription>{pkg.description}</CardDescription>
             <div className="text-3xl font-bold text-primary">
               {formatPrice(pkg.price, pkg.currency)}
             </div>
-            <div className="text-sm text-muted-foreground">
+            <div className="text-sm text-gray-600">
               {pkg.credits} {t`créditos`}
             </div>
           </CardHeader>
-          
+
           <CardContent>
             <Button
-              onClick={() => handlePurchase(pkg)}
               disabled={loading}
               className="w-full"
               variant={pkg.popular ? "primary" : "outline"}
+              onClick={() => handlePurchase(pkg)}
             >
-              {loading && selectedPackage?.id === pkg.id
-                ? t`Processando...`
-                : t`Comprar Agora`}
+              {loading && selectedPackage?.id === pkg.id ? t`Processando...` : t`Comprar Agora`}
             </Button>
-            
-            <div className="mt-2 text-xs text-center text-muted-foreground">
+
+            <div className="mt-2 text-center text-xs text-gray-600">
               {t`Pagamento seguro via Stripe`}
             </div>
           </CardContent>

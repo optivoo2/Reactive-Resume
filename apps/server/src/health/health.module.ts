@@ -7,10 +7,16 @@ import { BrowserHealthIndicator } from "./browser.health";
 import { DatabaseHealthIndicator } from "./database.health";
 import { HealthController } from "./health.controller";
 import { StorageHealthIndicator } from "./storage.health";
+import { StripeHealthIndicator } from "./stripe.health";
 
 @Module({
   imports: [TerminusModule, PrinterModule, StorageModule],
   controllers: [HealthController],
-  providers: [DatabaseHealthIndicator, BrowserHealthIndicator, StorageHealthIndicator],
+  providers: [
+    DatabaseHealthIndicator,
+    BrowserHealthIndicator,
+    StorageHealthIndicator,
+    StripeHealthIndicator,
+  ],
 })
 export class HealthModule {}

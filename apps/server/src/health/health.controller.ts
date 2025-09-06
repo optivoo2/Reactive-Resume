@@ -6,6 +6,7 @@ import { configSchema } from "../config/schema";
 import { BrowserHealthIndicator } from "./browser.health";
 import { DatabaseHealthIndicator } from "./database.health";
 import { StorageHealthIndicator } from "./storage.health";
+import { StripeHealthIndicator } from "./stripe.health";
 
 @ApiTags("Health")
 @Controller("health")
@@ -15,6 +16,7 @@ export class HealthController {
     private readonly database: DatabaseHealthIndicator,
     private readonly browser: BrowserHealthIndicator,
     private readonly storage: StorageHealthIndicator,
+    private readonly stripe: StripeHealthIndicator,
   ) {}
 
   private run() {
@@ -22,6 +24,7 @@ export class HealthController {
       () => this.database.isHealthy(),
       () => this.storage.isHealthy(),
       () => this.browser.isHealthy(),
+      () => this.stripe.isHealthy(),
     ]);
   }
 

@@ -14,12 +14,11 @@ import { DatabaseModule } from "./database/database.module";
 import { FeatureModule } from "./feature/feature.module";
 import { HealthModule } from "./health/health.module";
 import { MailModule } from "./mail/mail.module";
-import { OpenPixModule } from "./openpix/openpix.module";
 import { PaymentModule } from "./payment/payment.module";
-import { StripeModule } from "./stripe/stripe.module";
 import { PrinterModule } from "./printer/printer.module";
 import { ResumeModule } from "./resume/resume.module";
 import { StorageModule } from "./storage/storage.module";
+import { StripeModule } from "./stripe/stripe.module";
 import { TranslationModule } from "./translation/translation.module";
 import { UserModule } from "./user/user.module";
 
@@ -43,7 +42,6 @@ import { UserModule } from "./user/user.module";
     ContributorsModule,
     CreditsModule,
     PaymentModule,
-    OpenPixModule,
     StripeModule,
 
     // Static Assets

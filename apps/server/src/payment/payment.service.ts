@@ -114,7 +114,7 @@ export class PaymentService {
     const { reference, status } = payload;
 
     const payment = await this.prisma.payment.findFirst({
-      where: { id: reference },
+      where: { id: reference as string },
     });
 
     if (!payment) {
@@ -127,7 +127,7 @@ export class PaymentService {
         where: { id: payment.id },
         data: {
           status: "completed",
-          transactionId: payload.code,
+          transactionId: payload.code as string,
         },
       });
 

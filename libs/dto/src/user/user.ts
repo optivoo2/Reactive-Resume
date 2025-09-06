@@ -23,12 +23,17 @@ export const userSchema = z.object({
     .string()
     .email()
     .transform((value) => value.toLowerCase()),
-  locale: z.string().default("en-US"),
+  locale: z.string().default("pt-BR"),
   emailVerified: z.boolean().default(false),
   twoFactorEnabled: z.boolean().default(false),
   provider: z.enum(["email", "github", "google", "openid"]).default("email"),
   createdAt: dateSchema,
   updatedAt: dateSchema,
+  // Brazilian market credit system fields
+  credits: z.number().default(3),
+  referralCode: z.string(),
+  referredBy: z.string().nullable().optional(),
+  totalEarnedCredits: z.number().default(0),
 });
 
 export class UserDto extends createZodDto(userSchema) {}

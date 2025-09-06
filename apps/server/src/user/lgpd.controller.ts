@@ -12,13 +12,13 @@ import {
   HttpCode,
   HttpStatus,
   Post,
-  Req,
   UseGuards,
 } from "@nestjs/common";
 import { ApiBearerAuth, ApiOperation, ApiResponse, ApiTags } from "@nestjs/swagger";
-import { Request } from "express";
+import { UserWithSecrets } from "@reactive-resume/dto";
 
 import { TwoFactorGuard } from "@/server/auth/guards/two-factor.guard";
+import { User } from "@/server/user/decorators/user.decorator";
 
 import { DataDeletionResult, LgpdService, UserDataExport } from "./lgpd.service";
 
@@ -47,8 +47,8 @@ export class LgpdController {
     status: 200,
     description: "Resumo dos dados pessoais do usuário",
   })
-  async getDataSummary(@Req() request: Request) {
-    const userId = request.user.id;
+  async getDataSummary(@User() user: UserWithSecrets) {
+    const userId = user.id;
     return this.lgpdService.getUserDataSummary(userId);
   }
 
@@ -68,8 +68,8 @@ export class LgpdController {
   })
   @Header("Content-Type", "application/json")
   @Header("Content-Disposition", 'attachment; filename="meus-dados-reactive-resume.json"')
-  async exportUserData(@Req() request: Request): Promise<UserDataExport> {
-    const userId = request.user.id;
+  async exportUserData(@User() user: UserWithSecrets): Promise<UserDataExport> {
+    const userId = user.id;
     return this.lgpdService.exportUserData(userId);
   }
 
@@ -92,10 +92,10 @@ export class LgpdController {
     description: "Senha incorreta ou dados de exclusão inválidos",
   })
   async deleteUserData(
-    @Req() request: Request,
+    @User() user: UserWithSecrets,
     @Body() deleteDto: DeleteAccountDto,
   ): Promise<DataDeletionResult> {
-    const userId = request.user.id;
+    const userId = user.id;
 
     // In a real implementation, you should verify the password
     // and possibly require additional confirmation steps
@@ -116,8 +116,8 @@ export class LgpdController {
     status: 200,
     description: "Solicitação de exclusão registrada",
   })
-  requestDataDeletion(@Req() request: Request, @Body() _deleteDto: DeleteAccountDto) {
-    const userId = request.user.id;
+  requestDataDeletion(@User() user: UserWithSecrets, @Body() _deleteDto: DeleteAccountDto) {
+    const userId = user.id;
 
     // In a production implementation, this would:
     // 1. Create a deletion request record
@@ -144,8 +144,8 @@ export class LgpdController {
     summary: "Informações sobre processamento de dados",
     description: "Transparência sobre como os dados do usuário são processados",
   })
-  getDataProcessingInfo(@Req() request: Request) {
-    const userId = request.user.id;
+  getDataProcessingInfo(@User() user: UserWithSecrets) {
+    const userId = user.id;
 
     return {
       userId,
@@ -226,10 +226,10 @@ export class LgpdController {
       "Exercer direito de oposição ao tratamento para certas finalidades (LGPD Art. 18, § 2º)",
   })
   objectToProcessing(
-    @Req() request: Request,
+    @User() user: UserWithSecrets,
     @Body() objectionDto: { purposes: string[]; reason?: string },
   ) {
-    const userId = request.user.id;
+    const userId = user.id;
 
     // In a real implementation, this would update user preferences
     // to exclude them from certain data processing activities
@@ -255,7 +255,7 @@ export class LgpdController {
     description: "Retirar ou modificar consentimento para processamento de dados",
   })
   manageConsent(
-    @Req() request: Request,
+    @User() user: UserWithSecrets,
     @Body()
     consentDto: {
       marketing?: boolean;
@@ -263,7 +263,7 @@ export class LgpdController {
       improvements?: boolean;
     },
   ) {
-    const userId = request.user.id;
+    const userId = user.id;
 
     // In a real implementation, this would update user consent preferences
     // in the database and affect how data is processed going forward

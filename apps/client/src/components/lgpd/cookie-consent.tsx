@@ -7,11 +7,9 @@
 
 /* eslint-disable lingui/no-unlocalized-strings */
 
+import { Button, Card } from "@reactive-resume/ui";
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
-
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 
 import { LGPD_STRINGS, LgpdEmoji, LgpdText } from "./lgpd-text";
 

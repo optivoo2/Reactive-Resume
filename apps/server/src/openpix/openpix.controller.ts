@@ -1,10 +1,10 @@
 import { Body, Controller, Get, Param, Post, Req, UseGuards } from "@nestjs/common";
+import { UserWithSecrets } from "@reactive-resume/dto";
 import type { Request } from "express";
 
 import { JwtGuard } from "@/server/auth/guards/jwt.guard";
 import { CreditsService } from "@/server/credits/credits.service";
 import { User } from "@/server/user/decorators/user.decorator";
-import { UserEntity } from "@/server/user/entity/user.entity";
 
 import { OpenPixService } from "./openpix.service";
 
@@ -32,7 +32,7 @@ export class OpenPixController {
   @UseGuards(JwtGuard)
   async createCharge(
     @Body() dto: CreatePixChargeDto,
-    @User() user: UserEntity,
+    @User() user: UserWithSecrets,
   ): Promise<{ success: boolean; charge: Record<string, unknown>; message: string }> {
     const correlationID = `RR_${user.id}_${Date.now()}`;
 
@@ -121,13 +121,13 @@ export class OpenPixController {
    * Webhook endpoint for OpenPix payment notifications
    */
   @Post("webhook")
-  async handleWebhook(@Req() req: Request): Promise<{ received: boolean }> {
+  async handleWebhook(@Req() req: Request): Promise<{ received: boolean; data?: unknown }> {
     const handler = this.openPixService.getWebhookHandler(this.creditsService);
 
     try {
       // Process webhook through OpenPix handler
-      const result = await handler.POST(req);
-      return result || { received: true };
+      const result = await handler.POST(req as unknown as Parameters<typeof handler.POST>[0]);
+      return { received: true, data: result };
     } catch {
       // Error handled by webhook handler
       return { received: false };
@@ -198,7 +198,7 @@ export class OpenPixController {
   @UseGuards(JwtGuard)
   async purchasePackage(
     @Param("packageId") packageId: string,
-    @User() user: UserEntity,
+    @User() user: UserWithSecrets,
     @Body() customerData?: { name?: string; taxID?: string; phone?: string },
   ): Promise<{ success: boolean; charge: Record<string, unknown>; message: string }> {
     const packages = this.getPackages();

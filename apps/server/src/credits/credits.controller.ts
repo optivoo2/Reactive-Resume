@@ -1,6 +1,6 @@
 import { BadRequestException, Body, Controller, Get, Post, UseGuards } from "@nestjs/common";
 import { ApiOperation, ApiResponse, ApiTags } from "@nestjs/swagger";
-import { User as UserEntity } from "@prisma/client";
+import { Prisma, User as UserEntity } from "@prisma/client";
 
 import { TwoFactorGuard } from "../auth/guards/two-factor.guard";
 import { User } from "../user/decorators/user.decorator";
@@ -47,7 +47,7 @@ export class CreditsController {
       deductCreditsDto.amount,
       deductCreditsDto.type,
       deductCreditsDto.description,
-      deductCreditsDto.metadata,
+      deductCreditsDto.metadata as Prisma.InputJsonValue,
     );
 
     return {
@@ -66,7 +66,7 @@ export class CreditsController {
       addCreditsDto.amount,
       addCreditsDto.type,
       addCreditsDto.description,
-      addCreditsDto.metadata,
+      addCreditsDto.metadata as Prisma.InputJsonValue,
     );
 
     return {

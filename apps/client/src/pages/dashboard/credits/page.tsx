@@ -1,18 +1,21 @@
 import { t, Trans } from "@lingui/macro";
 import { Bank, Check, Coins, CreditCard, Gift, Lightning, QrCode } from "@phosphor-icons/react";
-import { useState } from "react";
-
-import { PixPayment } from "@/client/components/openpix/pix-payment";
-import { Badge } from "@/client/components/ui/badge";
-import { Button } from "@/client/components/ui/button";
 import {
+  Badge,
+  Button,
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/client/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/client/components/ui/tabs";
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@reactive-resume/ui";
+import { useState } from "react";
+
+import { PixPayment } from "@/client/components/openpix/pix-payment";
 import { toast } from "@/client/hooks/use-toast";
 import { openPixService, type PixCharge } from "@/client/services/openpix";
 import { useCreatePayment } from "@/client/services/payment";
@@ -136,7 +139,7 @@ export const CreditsPage = () => {
       toast({
         title: t`Erro ao processar pagamento`,
         description: t`Por favor, tente novamente.`,
-        variant: "destructive",
+        variant: "error",
       });
     }
   };
@@ -243,7 +246,7 @@ export const CreditsPage = () => {
         <CardContent>
           <Tabs
             value={paymentMethod}
-            onValueChange={(v) => {
+            onValueChange={(v: string) => {
               setPaymentMethod(v as "pix" | "card" | "boleto");
             }}
           >

@@ -10,12 +10,9 @@
 /* eslint-disable lingui/no-unlocalized-strings */
 /* eslint-disable jsx-a11y/accessible-emoji */
 
+import { Button, Card, Separator } from "@reactive-resume/ui";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router";
-
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
 
 export const PrivacyPolicyPage = () => {
   return (

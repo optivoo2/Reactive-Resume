@@ -1,4 +1,5 @@
 import { BadRequestException, Injectable } from "@nestjs/common";
+import type { Prisma } from "@prisma/client";
 import { TransactionType } from "@prisma/client";
 import { PrismaService } from "nestjs-prisma";
 
@@ -46,7 +47,7 @@ export class CreditsService {
     amount: number,
     type: TransactionType,
     description: string,
-    metadata?: Record<string, unknown>,
+    metadata?: Prisma.InputJsonValue,
   ): Promise<void> {
     const user = await this.prisma.user.findUnique({
       where: { id: userId },
@@ -80,7 +81,7 @@ export class CreditsService {
     amount: number,
     type: TransactionType,
     description: string,
-    metadata?: Record<string, unknown>,
+    metadata?: Prisma.InputJsonValue,
   ): Promise<void> {
     const user = await this.prisma.user.findUnique({
       where: { id: userId },
@@ -197,6 +198,16 @@ export class CreditsService {
       throw new BadRequestException("Pagamento não encontrado ou já processado");
     }
 
+    // Get current user credits for transaction balance calculation
+    const user = await this.prisma.user.findUnique({
+      where: { id: payment.userId },
+      select: { credits: true },
+    });
+
+    if (!user) {
+      throw new BadRequestException("Usuário não encontrado");
+    }
+
     await this.prisma.$transaction([
       this.prisma.payment.update({
         where: { id: payment.id },
@@ -206,17 +217,28 @@ export class CreditsService {
         },
       }),
       // Add credits to user
-      this.addCredits(
-        payment.userId,
-        payment.credits,
-        TransactionType.PURCHASE,
-        `Compra de ${payment.credits} créditos via PIX`,
-        {
-          paymentId: payment.id,
-          correlationID,
-          provider: payment.provider,
+      this.prisma.user.update({
+        where: { id: payment.userId },
+        data: {
+          credits: { increment: payment.credits },
+          totalEarnedCredits: { increment: payment.credits },
         },
-      ),
+      }),
+      // Create transaction record
+      this.prisma.creditTransaction.create({
+        data: {
+          userId: payment.userId,
+          amount: payment.credits,
+          balance: user.credits + payment.credits,
+          type: TransactionType.PURCHASE,
+          description: `Compra de ${payment.credits} créditos via PIX`,
+          metadata: {
+            paymentId: payment.id,
+            correlationID,
+            provider: payment.provider,
+          },
+        },
+      }),
     ]);
   }
 }

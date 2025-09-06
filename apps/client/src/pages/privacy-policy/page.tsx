@@ -93,7 +93,7 @@ export const PrivacyPolicyPage = () => {
               <div className="rounded border-l-4 border-green-400 bg-green-50 p-3 text-sm">
                 <strong>🔒 Importante:</strong> Não armazenamos dados de cartão de crédito ou
                 informações bancárias. Os pagamentos são processados pelos nossos parceiros seguros
-                (OpenPix/PagSeguro).
+                (Stripe).
               </div>
             </section>
 
@@ -227,8 +227,7 @@ export const PrivacyPolicyPage = () => {
 
               <ul className="ml-6 list-disc space-y-2 text-gray-700">
                 <li>
-                  <strong>Processadores de pagamento</strong> (OpenPix, PagSeguro) - apenas para
-                  transações
+                  <strong>Processadores de pagamento</strong> (Stripe) - apenas para transações
                 </li>
                 <li>
                   <strong>Provedores de e-mail</strong> - para comunicações importantes

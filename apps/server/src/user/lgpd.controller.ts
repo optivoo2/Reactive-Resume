@@ -180,7 +180,7 @@ export class LgpdController {
         ],
         dataSharing: [
           {
-            recipient: "OpenPix (processador de pagamentos)",
+            recipient: "Stripe (processador de pagamentos)",
             purpose: "Processar pagamentos PIX",
             dataTypes: ["Nome", "E-mail", "Valor da transação"],
             safeguards: "Contrato de processamento de dados",

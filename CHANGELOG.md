@@ -1,6 +1,15 @@
 # Changelog
 
-### What’s changed from v3 to v4?
+## [Development] - 2025-01-18
+
+### Added
+
+- **Context7 MCP Integration**: Installed and configured Context7 MCP server for enhanced AI coding assistance with up-to-date documentation and code examples
+  - Updated MCP configuration to use NPX method for better reliability
+  - Added `@upstash/context7-mcp@latest` as dev dependency
+  - Context7 provides real-time, version-specific documentation directly within AI coding assistants
+
+### What's changed from v3 to v4?
 
 **The entire app has been rebuilt and reimagined from the ground up.**
 

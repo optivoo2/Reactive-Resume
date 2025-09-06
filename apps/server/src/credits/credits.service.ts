@@ -160,4 +160,63 @@ export class CreditsService {
   getCreditCosts(): CreditCosts {
     return this.CREDIT_COSTS;
   }
+
+  async createPendingPayment(data: {
+    userId: string;
+    correlationID: string;
+    credits: number;
+    amount: number;
+    provider: string;
+    paymentMethod: string;
+  }): Promise<void> {
+    await this.prisma.payment.create({
+      data: {
+        userId: data.userId,
+        amount: data.amount,
+        credits: data.credits,
+        provider: data.provider,
+        status: "PENDING",
+        transactionId: data.correlationID,
+        metadata: {
+          paymentMethod: data.paymentMethod,
+          correlationID: data.correlationID,
+        },
+      },
+    });
+  }
+
+  async confirmPayment(correlationID: string): Promise<void> {
+    const payment = await this.prisma.payment.findFirst({
+      where: {
+        transactionId: correlationID,
+        status: "PENDING",
+      },
+    });
+
+    if (!payment) {
+      throw new BadRequestException("Pagamento não encontrado ou já processado");
+    }
+
+    await this.prisma.$transaction([
+      this.prisma.payment.update({
+        where: { id: payment.id },
+        data: {
+          status: "COMPLETED",
+          updatedAt: new Date(),
+        },
+      }),
+      // Add credits to user
+      this.addCredits(
+        payment.userId,
+        payment.credits,
+        TransactionType.PURCHASE,
+        `Compra de ${payment.credits} créditos via PIX`,
+        {
+          paymentId: payment.id,
+          correlationID,
+          provider: payment.provider,
+        },
+      ),
+    ]);
+  }
 }

@@ -2,6 +2,7 @@ import { t, Trans } from "@lingui/macro";
 import { Bank, Check, Coins, CreditCard, Gift, Lightning, QrCode } from "@phosphor-icons/react";
 import { useState } from "react";
 
+import { PixPayment } from "@/client/components/openpix/pix-payment";
 import { Badge } from "@/client/components/ui/badge";
 import { Button } from "@/client/components/ui/button";
 import {
@@ -13,6 +14,7 @@ import {
 } from "@/client/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/client/components/ui/tabs";
 import { toast } from "@/client/hooks/use-toast";
+import { openPixService, type PixCharge } from "@/client/services/openpix";
 import { useCreatePayment } from "@/client/services/payment";
 import { useUser } from "@/client/services/user";
 
@@ -36,6 +38,9 @@ export const CreditsPage = () => {
   const createPayment = useCreatePayment();
   const [selectedPackage, setSelectedPackage] = useState("popular");
   const [paymentMethod, setPaymentMethod] = useState<"pix" | "card" | "boleto">("pix");
+  const [showPixPayment, setShowPixPayment] = useState(false);
+  const [currentPixCharge, setCurrentPixCharge] = useState<PixCharge | null>(null);
+  const [currentCredits, setCurrentCredits] = useState<number>(0);
 
   const getCreditPackages = (): CreditPackage[] => [
     {
@@ -93,28 +98,67 @@ export const CreditsPage = () => {
 
   const handlePurchase = async (packageId: string) => {
     try {
-      const result = await createPayment.mutateAsync({
-        packageId,
-        paymentMethod,
-      });
-
       if (paymentMethod === "pix") {
+        // Use OpenPix for PIX payments
+        const selectedPkg = creditPackages.find((pkg) => pkg.id === packageId);
+        if (!selectedPkg) {
+          throw new Error("Package not found");
+        }
+
+        const result = await openPixService.createCharge({
+          credits: selectedPkg.credits,
+          customerData: {
+            name: user?.name ?? "",
+            email: user?.email ?? "",
+          },
+        });
+
+        setCurrentPixCharge(result.charge);
+        setCurrentCredits(selectedPkg.credits);
+        setShowPixPayment(true);
+
         toast({
           title: t`PIX gerado com sucesso!`,
           description: t`Escaneie o QR Code para finalizar o pagamento.`,
         });
-        // TODO: Show PIX QR Code modal with result.pixQrCode
       } else {
+        // Use existing payment service for card/boleto
+        const result = await createPayment.mutateAsync({
+          packageId,
+          paymentMethod,
+        });
+
         // Redirect to payment provider
         window.location.href = result.checkoutUrl;
       }
     } catch {
+      // Error handled by toast
       toast({
         title: t`Erro ao processar pagamento`,
         description: t`Por favor, tente novamente.`,
         variant: "destructive",
       });
     }
+  };
+
+  const handlePixPaymentComplete = () => {
+    setShowPixPayment(false);
+    setCurrentPixCharge(null);
+    setCurrentCredits(0);
+
+    toast({
+      title: t`Pagamento confirmado!`,
+      description: t`Seus créditos foram adicionados com sucesso.`,
+    });
+
+    // Refresh user data to show updated credits
+    window.location.reload();
+  };
+
+  const handlePixCancel = () => {
+    setShowPixPayment(false);
+    setCurrentPixCharge(null);
+    setCurrentCredits(0);
   };
 
   const creditPackages = getCreditPackages();
@@ -286,6 +330,18 @@ export const CreditsPage = () => {
           </div>
         </CardContent>
       </Card>
+
+      {/* PIX Payment Modal */}
+      {showPixPayment && currentPixCharge && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+          <PixPayment
+            charge={currentPixCharge}
+            credits={currentCredits}
+            onPaymentComplete={handlePixPaymentComplete}
+            onCancel={handlePixCancel}
+          />
+        </div>
+      )}
     </div>
   );
 };

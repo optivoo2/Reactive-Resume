@@ -62,6 +62,8 @@
     "@tiptap/react": "^2.11.5",
     "@tiptap/starter-kit": "^2.11.5",
     "@types/passport-jwt": "^4.0.1",
+    "@types/qrcode.react": "^3.0.0",
+    "@woovi/node-sdk": "^1.3.2",
     "async-retry": "^1.3.3",
     "axios": "^1.7.9",
     "axios-auth-refresh": "^3.3.6",
@@ -183,6 +185,7 @@
     "@types/webfontloader": "^1.6.38",
     "@typescript-eslint/eslint-plugin": "^8.23.0",
     "@typescript-eslint/parser": "^8.23.0",
+    "@upstash/context7-mcp": "^1.0.17",
     "@vitejs/plugin-react": "^4.3.4",
     "@vitejs/plugin-react-swc": "^3.7.2",
     "@vitest/coverage-v8": "^2.1.9",
@@ -222,158 +225,72 @@
     "vitest": "^2.1.9"
   },
   "pathMappings": {
-    "@/artboard/*": ["apps/artboard/src/*"],
-    "@/client/*": ["apps/client/src/*"],
-    "@/server/*": ["apps/server/src/*"],
-    "@reactive-resume/dto": ["libs/dto/src/index.ts"],
-    "@reactive-resume/hooks": ["libs/hooks/src/index.ts"],
-    "@reactive-resume/parser": ["libs/parser/src/index.ts"],
-    "@reactive-resume/schema": ["libs/schema/src/index.ts"],
-    "@reactive-resume/ui": ["libs/ui/src/index.ts"],
-    "@reactive-resume/utils": ["libs/utils/src/index.ts"]
+    "@/artboard/*": [
+      "apps/artboard/src/*"
+    ],
+    "@/client/*": [
+      "apps/client/src/*"
+    ],
+    "@/server/*": [
+      "apps/server/src/*"
+    ],
+    "@reactive-resume/dto": [
+      "libs/dto/src/index.ts"
+    ],
+    "@reactive-resume/hooks": [
+      "libs/hooks/src/index.ts"
+    ],
+    "@reactive-resume/parser": [
+      "libs/parser/src/index.ts"
+    ],
+    "@reactive-resume/schema": [
+      "libs/schema/src/index.ts"
+    ],
+    "@reactive-resume/ui": [
+      "libs/ui/src/index.ts"
+    ],
+    "@reactive-resume/utils": [
+      "libs/utils/src/index.ts"
+    ]
   },
   "nxJsonPlugins": [],
   "fileMap": {
     "nonProjectFiles": [
       {
+        "file": "tools/compose/traefik-secure.yml",
+        "hash": "2125743130272909618"
+      },
+      {
+        "file": "CHANGELOG.md",
+        "hash": "7672771110063110073"
+      },
+      {
+        "file": ".npmrc",
+        "hash": "18146077964924282686"
+      },
+      {
         "file": "tools/prisma/migrations/migration_lock.toml",
         "hash": "11493296588214560035"
       },
       {
-        "file": "jest.preset.js",
-        "hash": "14932722313705501266"
-      },
-      {
-        "file": "tools/prisma/migrations/20231121234455_initialize_tables/migration.sql",
-        "hash": "5714697823105260854"
-      },
-      {
-        "file": "compose.dev.yml",
-        "hash": "13051559701842844177"
-      },
-      {
-        "file": "package.json",
-        "hash": "2763232549727205455"
-      },
-      {
-        "file": "BRAZILIAN_MARKET_PLAN.md",
-        "hash": "12156218806282185273"
-      },
-      {
-        "file": "tools/compose/traefik.yml",
-        "hash": "1506744278934892438"
-      },
-      {
-        "file": "LICENSE.md",
-        "hash": "5482489377333255808"
-      },
-      {
-        "file": "CHANGELOG.md",
-        "hash": "5636852679192730747"
-      },
-      {
-        "file": "tools/prisma/schema.prisma",
-        "hash": "15091031222989677966"
-      },
-      {
-        "file": ".github/workflows/publish-docker-image.yml",
-        "hash": "9548037743286318664"
-      },
-      {
-        "file": ".prettierrc",
-        "hash": "17434323313656786127"
-      },
-      {
-        "file": "Dockerfile",
-        "hash": "9822896499097891820"
-      },
-      {
-        "file": "README.md",
-        "hash": "12024952067238142327"
-      },
-      {
-        "file": "tools/prisma/schema-brazilian.prisma",
-        "hash": "17100668912254506657"
-      },
-      {
-        "file": "lingui.config.ts",
-        "hash": "2904803566143606614"
+        "file": "set-portuguese.js",
+        "hash": "2328258550692818143"
       },
       {
         "file": "crowdin.yml",
         "hash": "14562398026889430805"
       },
       {
-        "file": "tsconfig.base.json",
-        "hash": "12459168801927543916"
-      },
-      {
-        "file": ".eslintignore",
-        "hash": "7663861978715868291"
-      },
-      {
-        "file": "tools/compose/simple.yml",
-        "hash": "13170889913012604072"
-      },
-      {
-        "file": "DEPLOYMENT_READINESS_CHECKLIST.md",
-        "hash": "2008018219228671961"
-      },
-      {
-        "file": "set-portuguese.js",
-        "hash": "3912666952658874682"
-      },
-      {
-        "file": ".eslintrc.json",
-        "hash": "14420301648115054077"
-      },
-      {
-        "file": "AI_AGENT_SINGLE_SOURCE_OF_TRUTH.md",
-        "hash": "7164530960314585810"
-      },
-      {
-        "file": ".github/ISSUE_TEMPLATE/feature-request.yml",
-        "hash": "304352946338454530"
-      },
-      {
-        "file": ".husky/pre-push",
-        "hash": "4886353303595102432"
-      },
-      {
-        "file": ".ncurc.json",
-        "hash": "9959110822654473737"
-      },
-      {
-        "file": ".prettierignore",
-        "hash": "404821422070351792"
-      },
-      {
-        "file": "tools/prisma/migrations/20250113145008_add_openid_provider_to_enums/migration.sql",
-        "hash": "2164771067578009322"
-      },
-      {
-        "file": "tools/compose/traefik-secure.yml",
-        "hash": "2125743130272909618"
-      },
-      {
-        "file": "tools/tsconfig.tools.json",
-        "hash": "9165945902733727902"
+        "file": ".claude/agents/bigquery-data-analyst.md",
+        "hash": "1108776236109760568"
       },
       {
         "file": "pnpm-workspace.yaml",
         "hash": "15935907918339267685"
       },
       {
-        "file": ".github/workflows/sync-crowdin-translations.yml",
-        "hash": "4618936286895735658"
-      },
-      {
-        "file": "CONTRIBUTING.md",
-        "hash": "10917642195762178303"
-      },
-      {
-        "file": "tools/prisma/migrations/20250112140257_normalize_user_email_fields/migration.sql",
-        "hash": "4728493651007952001"
+        "file": ".editorconfig",
+        "hash": "10322077767218152985"
       },
       {
         "file": "tools/prisma/migrations/20240505101746_add_statistics_table/migration.sql",
@@ -384,107 +301,660 @@
         "hash": "13170889913012604072"
       },
       {
-        "file": ".eslintrc.js",
-        "hash": "17118596954541687706"
-      },
-      {
-        "file": "tools/compose/swarm.yml",
-        "hash": "18332281199437809287"
-      },
-      {
-        "file": "jest.config.ts",
-        "hash": "2392540309333994723"
-      },
-      {
-        "file": "QUICK_START_BRAZILIAN.md",
-        "hash": "18429854314408476702"
-      },
-      {
         "file": "tools/prisma/migrations/20250906151326_add_brazilian_credit_system/migration.sql",
         "hash": "9214230685329678457"
-      },
-      {
-        "file": "nx.json",
-        "hash": "66358124841959836"
-      },
-      {
-        "file": "SECURITY.md",
-        "hash": "14970564342286415460"
-      },
-      {
-        "file": "tailwind.config.js",
-        "hash": "895975969575996570"
-      },
-      {
-        "file": ".editorconfig",
-        "hash": "10322077767218152985"
-      },
-      {
-        "file": ".npmrc",
-        "hash": "18146077964924282686"
-      },
-      {
-        "file": "scripts/pre-deploy-check.sh",
-        "hash": "4547675487301194294"
       },
       {
         "file": "AGENT_WORKFLOW_GUIDE.md",
         "hash": "14497862271035914225"
       },
       {
-        "file": "pnpm-lock.yaml",
-        "hash": "16651685067291992315"
+        "file": ".claude/agents/payment-integration.md",
+        "hash": "7177024231801124025"
       },
       {
-        "file": ".gitignore",
-        "hash": "18262869189845939352"
-      },
-      {
-        "file": ".github/ISSUE_TEMPLATE/bug-report.yml",
-        "hash": "18370429156378589339"
-      },
-      {
-        "file": ".github/workflows/lint-test-build.yml",
-        "hash": "4616919346094233763"
-      },
-      {
-        "file": "tools/compose/nginx-proxy-manager.yml",
-        "hash": "15143266833243100179"
-      },
-      {
-        "file": "CODE_OF_CONDUCT.md",
-        "hash": "5679703579846217184"
-      },
-      {
-        "file": "scripts/validate-context.sh",
-        "hash": "5259639365872513536"
-      },
-      {
-        "file": "tools/compose/development.yml",
+        "file": "compose.dev.yml",
         "hash": "13051559701842844177"
       },
       {
-        "file": ".husky/pre-commit",
-        "hash": "17932161443267741937"
+        "file": ".claude/agents/code-reviewer.md",
+        "hash": "652208206688711506"
       },
       {
-        "file": "tools/prisma/migrations/20240507090221_make_last_signed_in_non_null/migration.sql",
-        "hash": "7556902387049850663"
+        "file": ".eslintrc.js",
+        "hash": "17118596954541687706"
       },
       {
-        "file": ".github/FUNDING.yml",
-        "hash": "15636245719659317486"
+        "file": ".claude/agents/api-security-audit.md",
+        "hash": "17373541847444352639"
+      },
+      {
+        "file": ".github/ISSUE_TEMPLATE/feature-request.yml",
+        "hash": "304352946338454530"
+      },
+      {
+        "file": "tools/compose/simple.yml",
+        "hash": "13170889913012604072"
       },
       {
         "file": ".env.example",
         "hash": "2608435999335704511"
       },
       {
+        "file": ".claude/agents/security-auditor.md",
+        "hash": "5640985660477396435"
+      },
+      {
+        "file": ".mcp.json",
+        "hash": "18123958745398734157"
+      },
+      {
+        "file": "tools/tsconfig.tools.json",
+        "hash": "9165945902733727902"
+      },
+      {
+        "file": "QUICK_START_BRAZILIAN.md",
+        "hash": "18429854314408476702"
+      },
+      {
+        "file": "lingui.config.ts",
+        "hash": "2904803566143606614"
+      },
+      {
+        "file": "tools/compose/swarm.yml",
+        "hash": "18332281199437809287"
+      },
+      {
+        "file": ".claude/agents/database-admin.md",
+        "hash": "12881438347898797657"
+      },
+      {
+        "file": "jest.preset.js",
+        "hash": "14932722313705501266"
+      },
+      {
+        "file": "Dockerfile",
+        "hash": "9822896499097891820"
+      },
+      {
+        "file": ".husky/pre-push",
+        "hash": "4886353303595102432"
+      },
+      {
+        "file": "README.md",
+        "hash": "12024952067238142327"
+      },
+      {
+        "file": ".claude/agents/frontend-developer.md",
+        "hash": "12385421699663688329"
+      },
+      {
+        "file": ".claude/agents/react-performance-optimization.md",
+        "hash": "9139556404006610906"
+      },
+      {
+        "file": ".claude/agents/incident-responder.md",
+        "hash": "17061118546477872615"
+      },
+      {
+        "file": ".prettierrc",
+        "hash": "17434323313656786127"
+      },
+      {
+        "file": "tools/prisma/migrations/20231121234455_initialize_tables/migration.sql",
+        "hash": "5714697823105260854"
+      },
+      {
+        "file": "tools/compose/nginx-proxy-manager.yml",
+        "hash": "15143266833243100179"
+      },
+      {
+        "file": ".husky/pre-commit",
+        "hash": "17932161443267741937"
+      },
+      {
+        "file": "scripts/validate-context.sh",
+        "hash": "5259639365872513536"
+      },
+      {
+        "file": ".gitignore",
+        "hash": "6981514809466738778"
+      },
+      {
+        "file": "CODE_OF_CONDUCT.md",
+        "hash": "5679703579846217184"
+      },
+      {
+        "file": "pnpm-lock.yaml",
+        "hash": "10378855311969844681"
+      },
+      {
+        "file": ".claude/agents/database-optimization.md",
+        "hash": "11692753691967779371"
+      },
+      {
+        "file": ".eslintrc.json",
+        "hash": "14420301648115054077"
+      },
+      {
+        "file": "BRAZILIAN_MARKET_PLAN.md",
+        "hash": "12156218806282185273"
+      },
+      {
+        "file": ".claude/agents/legal-advisor.md",
+        "hash": "11931339513739512661"
+      },
+      {
+        "file": "AI_AGENT_SINGLE_SOURCE_OF_TRUTH.md",
+        "hash": "15850384494986411825"
+      },
+      {
+        "file": "tsconfig.base.json",
+        "hash": "12459168801927543916"
+      },
+      {
+        "file": ".claude/agents/debug-specialist.md",
+        "hash": "13727041173697092547"
+      },
+      {
+        "file": ".claude/agents/e2e-playwright-debugger.md",
+        "hash": "6544448463273097483"
+      },
+      {
+        "file": ".github/workflows/publish-docker-image.yml",
+        "hash": "9548037743286318664"
+      },
+      {
         "file": "SETUP_COMPLETE.md",
         "hash": "8587384649992122908"
+      },
+      {
+        "file": ".github/FUNDING.yml",
+        "hash": "15636245719659317486"
+      },
+      {
+        "file": ".claude/agents/error-detective.md",
+        "hash": "15987231299572418088"
+      },
+      {
+        "file": "scripts/pre-deploy-check.sh",
+        "hash": "4547675487301194294"
+      },
+      {
+        "file": "tailwind.config.js",
+        "hash": "895975969575996570"
+      },
+      {
+        "file": ".claude/agents/whatsapp-integration-specialist.md",
+        "hash": "14434038516450653002"
+      },
+      {
+        "file": "tools/prisma/migrations/20240507090221_make_last_signed_in_non_null/migration.sql",
+        "hash": "7556902387049850663"
+      },
+      {
+        "file": ".claude/agents/report-generator.md",
+        "hash": "11186738077479463509"
+      },
+      {
+        "file": "SECURITY.md",
+        "hash": "14970564342286415460"
+      },
+      {
+        "file": "tools/compose/traefik.yml",
+        "hash": "1506744278934892438"
+      },
+      {
+        "file": ".claude/mcp.json",
+        "hash": "2047183785253814074"
+      },
+      {
+        "file": "tools/prisma/schema.prisma",
+        "hash": "15091031222989677966"
+      },
+      {
+        "file": "OPENPIX_SETUP.md",
+        "hash": "1531507435286813604"
+      },
+      {
+        "file": ".claude/agents/mcp-expert.md",
+        "hash": "9414975610474354957"
+      },
+      {
+        "file": "package.json",
+        "hash": "1975817598751862868"
+      },
+      {
+        "file": ".github/ISSUE_TEMPLATE/bug-report.yml",
+        "hash": "18370429156378589339"
+      },
+      {
+        "file": "DEPLOYMENT_READINESS_CHECKLIST.md",
+        "hash": "12531588648954182670"
+      },
+      {
+        "file": ".claude/agents/business-analyst.md",
+        "hash": "7479584424514044351"
+      },
+      {
+        "file": ".prettierignore",
+        "hash": "404821422070351792"
+      },
+      {
+        "file": ".github/workflows/lint-test-build.yml",
+        "hash": "4616919346094233763"
+      },
+      {
+        "file": "LICENSE.md",
+        "hash": "5482489377333255808"
+      },
+      {
+        "file": "PIX_INTEGRATION_COMPLETE.md",
+        "hash": "9827113083221042224"
+      },
+      {
+        "file": "CONTRIBUTING.md",
+        "hash": "10917642195762178303"
+      },
+      {
+        "file": "nx.json",
+        "hash": "66358124841959836"
+      },
+      {
+        "file": ".claude/agents/debugger.md",
+        "hash": "2002066384754602103"
+      },
+      {
+        "file": ".github/workflows/sync-crowdin-translations.yml",
+        "hash": "4618936286895735658"
+      },
+      {
+        "file": ".eslintignore",
+        "hash": "7663861978715868291"
+      },
+      {
+        "file": ".cursor/mcp.json",
+        "hash": "16338170594633248098"
+      },
+      {
+        "file": "tools/prisma/migrations/20250113145008_add_openid_provider_to_enums/migration.sql",
+        "hash": "2164771067578009322"
+      },
+      {
+        "file": "jest.config.ts",
+        "hash": "2392540309333994723"
+      },
+      {
+        "file": "tools/compose/development.yml",
+        "hash": "13051559701842844177"
+      },
+      {
+        "file": ".ncurc.json",
+        "hash": "9959110822654473737"
+      },
+      {
+        "file": "tools/prisma/migrations/20250112140257_normalize_user_email_fields/migration.sql",
+        "hash": "4728493651007952001"
+      },
+      {
+        "file": "tools/prisma/schema-brazilian.prisma",
+        "hash": "17100668912254506657"
       }
     ],
     "projectFileMap": {
+      "artboard": [
+        {
+          "file": "apps/artboard/.eslintrc.json",
+          "hash": "13191015176494656349"
+        },
+        {
+          "file": "apps/artboard/index.html",
+          "hash": "1362638886382915792"
+        },
+        {
+          "file": "apps/artboard/postcss.config.js",
+          "hash": "8460736116372828212"
+        },
+        {
+          "file": "apps/artboard/project.json",
+          "hash": "6088969813325233017"
+        },
+        {
+          "file": "apps/artboard/src/assets/.gitkeep",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "apps/artboard/src/components/brand-icon.tsx",
+          "hash": "12556943573201102079",
+          "deps": [
+            "npm:react"
+          ]
+        },
+        {
+          "file": "apps/artboard/src/components/page.tsx",
+          "hash": "4332450334466559790",
+          "deps": [
+            "hooks",
+            "utils"
+          ]
+        },
+        {
+          "file": "apps/artboard/src/components/picture.tsx",
+          "hash": "16608530127879777101",
+          "deps": [
+            "utils"
+          ]
+        },
+        {
+          "file": "apps/artboard/src/constants/helmet.ts",
+          "hash": "13265076384133066500",
+          "deps": [
+            "npm:react-helmet-async"
+          ]
+        },
+        {
+          "file": "apps/artboard/src/main.tsx",
+          "hash": "18346437365913139855",
+          "deps": [
+            "npm:react",
+            "npm:react-dom",
+            "npm:react-router"
+          ]
+        },
+        {
+          "file": "apps/artboard/src/pages/artboard.tsx",
+          "hash": "8237864314250287078",
+          "deps": [
+            "npm:react",
+            "npm:react-helmet-async",
+            "npm:react-router",
+            "npm:webfontloader"
+          ]
+        },
+        {
+          "file": "apps/artboard/src/pages/builder.tsx",
+          "hash": "12840172114438575527",
+          "deps": [
+            "schema",
+            "utils",
+            "npm:framer-motion",
+            "npm:react",
+            "npm:react-zoom-pan-pinch"
+          ]
+        },
+        {
+          "file": "apps/artboard/src/pages/preview.tsx",
+          "hash": "13637627592834546760",
+          "deps": [
+            "schema",
+            "utils",
+            "npm:react"
+          ]
+        },
+        {
+          "file": "apps/artboard/src/providers/index.tsx",
+          "hash": "7651836732323853001",
+          "deps": [
+            "npm:react",
+            "npm:react-helmet-async",
+            "npm:react-router"
+          ]
+        },
+        {
+          "file": "apps/artboard/src/router/index.tsx",
+          "hash": "6711426825841007294",
+          "deps": [
+            "npm:react-router"
+          ]
+        },
+        {
+          "file": "apps/artboard/src/store/artboard.ts",
+          "hash": "17431701236006507337",
+          "deps": [
+            "schema",
+            "npm:zustand"
+          ]
+        },
+        {
+          "file": "apps/artboard/src/styles/main.css",
+          "hash": "80890217045900937"
+        },
+        {
+          "file": "apps/artboard/src/templates/azurill.tsx",
+          "hash": "728518718610864347",
+          "deps": [
+            "schema",
+            "utils",
+            "npm:lodash.get",
+            "npm:react"
+          ]
+        },
+        {
+          "file": "apps/artboard/src/templates/bronzor.tsx",
+          "hash": "16817793022181618317",
+          "deps": [
+            "schema",
+            "utils",
+            "npm:lodash.get",
+            "npm:react"
+          ]
+        },
+        {
+          "file": "apps/artboard/src/templates/chikorita.tsx",
+          "hash": "2726380003960798977",
+          "deps": [
+            "schema",
+            "utils",
+            "npm:lodash.get",
+            "npm:react"
+          ]
+        },
+        {
+          "file": "apps/artboard/src/templates/ditto.tsx",
+          "hash": "11883911948567296570",
+          "deps": [
+            "schema",
+            "utils",
+            "npm:lodash.get",
+            "npm:react"
+          ]
+        },
+        {
+          "file": "apps/artboard/src/templates/gengar.tsx",
+          "hash": "16448331463118917962",
+          "deps": [
+            "schema",
+            "utils",
+            "npm:lodash.get",
+            "npm:react"
+          ]
+        },
+        {
+          "file": "apps/artboard/src/templates/glalie.tsx",
+          "hash": "2554689298985510286",
+          "deps": [
+            "schema",
+            "utils",
+            "npm:lodash.get",
+            "npm:react"
+          ]
+        },
+        {
+          "file": "apps/artboard/src/templates/index.tsx",
+          "hash": "6147886190344907239",
+          "deps": [
+            "utils"
+          ]
+        },
+        {
+          "file": "apps/artboard/src/templates/kakuna.tsx",
+          "hash": "14879051436171961366",
+          "deps": [
+            "schema",
+            "utils",
+            "npm:lodash.get",
+            "npm:react"
+          ]
+        },
+        {
+          "file": "apps/artboard/src/templates/leafish.tsx",
+          "hash": "10493564979522281425",
+          "deps": [
+            "schema",
+            "utils",
+            "npm:lodash.get",
+            "npm:react"
+          ]
+        },
+        {
+          "file": "apps/artboard/src/templates/nosepass.tsx",
+          "hash": "4784395354526651557",
+          "deps": [
+            "schema",
+            "utils",
+            "npm:lodash.get",
+            "npm:react"
+          ]
+        },
+        {
+          "file": "apps/artboard/src/templates/onyx.tsx",
+          "hash": "7955027767508418862",
+          "deps": [
+            "schema",
+            "utils",
+            "npm:lodash.get",
+            "npm:react"
+          ]
+        },
+        {
+          "file": "apps/artboard/src/templates/pikachu.tsx",
+          "hash": "10262933233806972413",
+          "deps": [
+            "schema",
+            "utils",
+            "npm:lodash.get",
+            "npm:react"
+          ]
+        },
+        {
+          "file": "apps/artboard/src/templates/rhyhorn.tsx",
+          "hash": "1189343430573248113",
+          "deps": [
+            "schema",
+            "utils",
+            "npm:lodash.get",
+            "npm:react"
+          ]
+        },
+        {
+          "file": "apps/artboard/src/types/template.ts",
+          "hash": "12639052813117771389",
+          "deps": [
+            "schema"
+          ]
+        },
+        {
+          "file": "apps/artboard/tailwind.config.js",
+          "hash": "14109157089866771552",
+          "deps": [
+            "npm:@nx/react",
+            "npm:@tailwindcss/typography"
+          ]
+        },
+        {
+          "file": "apps/artboard/tsconfig.app.json",
+          "hash": "7232119452847825095"
+        },
+        {
+          "file": "apps/artboard/tsconfig.json",
+          "hash": "2843773793157498944"
+        },
+        {
+          "file": "apps/artboard/vite.config.ts",
+          "hash": "3730388779241239432",
+          "deps": [
+            "npm:@nx/vite",
+            "npm:@vitejs/plugin-react-swc",
+            "npm:vite"
+          ]
+        }
+      ],
+      "hooks": [
+        {
+          "file": "libs/hooks/.eslintrc.json",
+          "hash": "4166942475683579515"
+        },
+        {
+          "file": "libs/hooks/package.json",
+          "hash": "4370716221162490288"
+        },
+        {
+          "file": "libs/hooks/pnpm-lock.yaml",
+          "hash": "17644326953179042929"
+        },
+        {
+          "file": "libs/hooks/project.json",
+          "hash": "9562043862544435243"
+        },
+        {
+          "file": "libs/hooks/src/hooks/use-breakpoint.ts",
+          "hash": "15029793669360496688",
+          "deps": [
+            "utils",
+            "npm:react",
+            "npm:use-breakpoint"
+          ]
+        },
+        {
+          "file": "libs/hooks/src/hooks/use-form-field.ts",
+          "hash": "17625242466123235919",
+          "deps": [
+            "npm:react",
+            "npm:react-hook-form"
+          ]
+        },
+        {
+          "file": "libs/hooks/src/hooks/use-password-toggle.ts",
+          "hash": "3081375084080534717",
+          "deps": [
+            "npm:react"
+          ]
+        },
+        {
+          "file": "libs/hooks/src/hooks/use-theme.ts",
+          "hash": "12223496232131800874",
+          "deps": [
+            "npm:react",
+            "npm:usehooks-ts"
+          ]
+        },
+        {
+          "file": "libs/hooks/src/index.ts",
+          "hash": "15153310531018775641"
+        },
+        {
+          "file": "libs/hooks/tsconfig.json",
+          "hash": "6996585143515498368"
+        },
+        {
+          "file": "libs/hooks/tsconfig.lib.json",
+          "hash": "2270014238471540235"
+        },
+        {
+          "file": "libs/hooks/tsconfig.spec.json",
+          "hash": "3905317577701168930"
+        },
+        {
+          "file": "libs/hooks/vite.config.ts",
+          "hash": "17342059192970653851",
+          "deps": [
+            "npm:@nx/vite",
+            "npm:@vitejs/plugin-react-swc",
+            "npm:vite",
+            "npm:vite-plugin-dts"
+          ]
+        }
+      ],
       "client": [
         {
           "file": "apps/client/.eslintrc.json",
@@ -513,27 +983,46 @@
         {
           "file": "apps/client/src/components/ai-actions.tsx",
           "hash": "8705386630410196513",
-          "deps": ["npm:@lingui/macro", "npm:@phosphor-icons/react", "ui", "utils", "npm:react"]
+          "deps": [
+            "npm:@lingui/macro",
+            "npm:@phosphor-icons/react",
+            "ui",
+            "utils",
+            "npm:react"
+          ]
         },
         {
           "file": "apps/client/src/components/brand-icon.tsx",
           "hash": "2951670697702290694",
-          "deps": ["npm:react", "npm:usehooks-ts"]
+          "deps": [
+            "npm:react",
+            "npm:usehooks-ts"
+          ]
         },
         {
           "file": "apps/client/src/components/copyright.tsx",
           "hash": "11167015963831672770",
-          "deps": ["npm:@lingui/macro", "utils"]
+          "deps": [
+            "npm:@lingui/macro",
+            "utils"
+          ]
         },
         {
           "file": "apps/client/src/components/credits/credit-display.tsx",
           "hash": "5005721141373763607",
-          "deps": ["npm:@lingui/macro", "npm:@phosphor-icons/react", "npm:react"]
+          "deps": [
+            "npm:@lingui/macro",
+            "npm:@phosphor-icons/react",
+            "npm:react"
+          ]
         },
         {
           "file": "apps/client/src/components/icon.tsx",
           "hash": "5040907320727719334",
-          "deps": ["hooks", "utils"]
+          "deps": [
+            "hooks",
+            "utils"
+          ]
         },
         {
           "file": "apps/client/src/components/locale-combobox.tsx",
@@ -550,27 +1039,58 @@
         {
           "file": "apps/client/src/components/locale-switch.tsx",
           "hash": "3672049012213225709",
-          "deps": ["npm:@lingui/react", "npm:@phosphor-icons/react", "ui", "npm:react"]
+          "deps": [
+            "npm:@lingui/react",
+            "npm:@phosphor-icons/react",
+            "ui",
+            "npm:react"
+          ]
         },
         {
           "file": "apps/client/src/components/logo.tsx",
           "hash": "16969265730023848375",
-          "deps": ["hooks", "utils"]
+          "deps": [
+            "hooks",
+            "utils"
+          ]
+        },
+        {
+          "file": "apps/client/src/components/openpix/pix-payment.tsx",
+          "hash": "4152396489459814548",
+          "deps": [
+            "npm:@lingui/macro",
+            "npm:@phosphor-icons/react",
+            "ui",
+            "npm:qrcode.react",
+            "npm:react"
+          ]
         },
         {
           "file": "apps/client/src/components/theme-switch.tsx",
           "hash": "1651672795892745850",
-          "deps": ["npm:@phosphor-icons/react", "hooks", "ui", "npm:framer-motion", "npm:react"]
+          "deps": [
+            "npm:@phosphor-icons/react",
+            "hooks",
+            "ui",
+            "npm:framer-motion",
+            "npm:react"
+          ]
         },
         {
           "file": "apps/client/src/components/user-avatar.tsx",
           "hash": "2544669944368130543",
-          "deps": ["utils"]
+          "deps": [
+            "utils"
+          ]
         },
         {
           "file": "apps/client/src/components/user-options.tsx",
           "hash": "9629810720907540960",
-          "deps": ["npm:@lingui/macro", "ui", "npm:react-router"]
+          "deps": [
+            "npm:@lingui/macro",
+            "ui",
+            "npm:react-router"
+          ]
         },
         {
           "file": "apps/client/src/constants/colors.ts",
@@ -579,7 +1099,9 @@
         {
           "file": "apps/client/src/constants/helmet.ts",
           "hash": "13265076384133066500",
-          "deps": ["npm:react-helmet-async"]
+          "deps": [
+            "npm:react-helmet-async"
+          ]
         },
         {
           "file": "apps/client/src/constants/llm.ts",
@@ -588,17 +1110,29 @@
         {
           "file": "apps/client/src/constants/parallax-tilt.ts",
           "hash": "14475582021815311250",
-          "deps": ["npm:react-parallax-tilt"]
+          "deps": [
+            "npm:react-parallax-tilt"
+          ]
         },
         {
           "file": "apps/client/src/constants/query-keys.ts",
           "hash": "8911188177768874813",
-          "deps": ["npm:@tanstack/react-query"]
+          "deps": [
+            "npm:@tanstack/react-query"
+          ]
         },
         {
           "file": "apps/client/src/hooks/use-toast.ts",
           "hash": "6739027913509862056",
-          "deps": ["npm:@paralleldrive/cuid2", "ui", "npm:react"]
+          "deps": [
+            "npm:@paralleldrive/cuid2",
+            "ui",
+            "npm:react"
+          ]
+        },
+        {
+          "file": "apps/client/src/lib/currency.ts",
+          "hash": "1470954578152462495"
         },
         {
           "file": "apps/client/src/libs/axios.ts",
@@ -614,17 +1148,28 @@
         {
           "file": "apps/client/src/libs/dayjs.ts",
           "hash": "17328852228730573071",
-          "deps": ["npm:dayjs", ["npm:dayjs", "dynamic"]]
+          "deps": [
+            "npm:dayjs",
+            [
+              "npm:dayjs",
+              "dynamic"
+            ]
+          ]
         },
         {
           "file": "apps/client/src/libs/lingui.ts",
           "hash": "13777498549092913819",
-          "deps": ["npm:@lingui/core", "npm:dayjs"]
+          "deps": [
+            "npm:@lingui/core",
+            "npm:dayjs"
+          ]
         },
         {
           "file": "apps/client/src/libs/query-client.ts",
           "hash": "14341560623500778666",
-          "deps": ["npm:@tanstack/react-query"]
+          "deps": [
+            "npm:@tanstack/react-query"
+          ]
         },
         {
           "file": "apps/client/src/locales/af-ZA/messages.po",
@@ -833,12 +1378,20 @@
         {
           "file": "apps/client/src/main.tsx",
           "hash": "18346437365913139855",
-          "deps": ["npm:react", "npm:react-dom", "npm:react-router"]
+          "deps": [
+            "npm:react",
+            "npm:react-dom",
+            "npm:react-router"
+          ]
         },
         {
           "file": "apps/client/src/pages/auth/_components/social-auth.tsx",
           "hash": "1293607619969154221",
-          "deps": ["npm:@lingui/macro", "npm:@phosphor-icons/react", "ui"]
+          "deps": [
+            "npm:@lingui/macro",
+            "npm:@phosphor-icons/react",
+            "ui"
+          ]
         },
         {
           "file": "apps/client/src/pages/auth/backup-otp/page.tsx",
@@ -876,7 +1429,12 @@
         {
           "file": "apps/client/src/pages/auth/layout.tsx",
           "hash": "14396943351180680989",
-          "deps": ["npm:@lingui/macro", "utils", "npm:react", "npm:react-router"]
+          "deps": [
+            "npm:@lingui/macro",
+            "utils",
+            "npm:react",
+            "npm:react-router"
+          ]
         },
         {
           "file": "apps/client/src/pages/auth/login/page.tsx",
@@ -984,7 +1542,12 @@
         {
           "file": "apps/client/src/pages/builder/layout.tsx",
           "hash": "11805238741857838742",
-          "deps": ["hooks", "ui", "utils", "npm:react-router"]
+          "deps": [
+            "hooks",
+            "ui",
+            "utils",
+            "npm:react-router"
+          ]
         },
         {
           "file": "apps/client/src/pages/builder/page.tsx",
@@ -1180,7 +1743,11 @@
         {
           "file": "apps/client/src/pages/builder/sidebars/left/sections/basics.tsx",
           "hash": "61799007809073028",
-          "deps": ["npm:@lingui/macro", "schema", "ui"]
+          "deps": [
+            "npm:@lingui/macro",
+            "schema",
+            "ui"
+          ]
         },
         {
           "file": "apps/client/src/pages/builder/sidebars/left/sections/custom/section.tsx",
@@ -1198,7 +1765,11 @@
         {
           "file": "apps/client/src/pages/builder/sidebars/left/sections/picture/options.tsx",
           "hash": "7673180315582573882",
-          "deps": ["npm:@lingui/macro", "ui", "npm:react"]
+          "deps": [
+            "npm:@lingui/macro",
+            "ui",
+            "npm:react"
+          ]
         },
         {
           "file": "apps/client/src/pages/builder/sidebars/left/sections/picture/section.tsx",
@@ -1248,7 +1819,12 @@
         {
           "file": "apps/client/src/pages/builder/sidebars/left/sections/shared/section-icon.tsx",
           "hash": "2177594183115847453",
-          "deps": ["npm:@phosphor-icons/react", "schema", "ui", "npm:lodash.get"]
+          "deps": [
+            "npm:@phosphor-icons/react",
+            "schema",
+            "ui",
+            "npm:lodash.get"
+          ]
         },
         {
           "file": "apps/client/src/pages/builder/sidebars/left/sections/shared/section-list-item.tsx",
@@ -1278,17 +1854,31 @@
         {
           "file": "apps/client/src/pages/builder/sidebars/left/sections/shared/url-input.tsx",
           "hash": "14689017496391206249",
-          "deps": ["npm:@lingui/macro", "npm:@phosphor-icons/react", "schema", "ui", "npm:react"]
+          "deps": [
+            "npm:@lingui/macro",
+            "npm:@phosphor-icons/react",
+            "schema",
+            "ui",
+            "npm:react"
+          ]
         },
         {
           "file": "apps/client/src/pages/builder/sidebars/left/sections/summary.tsx",
           "hash": "3433715464177497784",
-          "deps": ["schema", "ui", "utils"]
+          "deps": [
+            "schema",
+            "ui",
+            "utils"
+          ]
         },
         {
           "file": "apps/client/src/pages/builder/sidebars/right/index.tsx",
           "hash": "7122800517437595209",
-          "deps": ["npm:@lingui/macro", "ui", "npm:react"]
+          "deps": [
+            "npm:@lingui/macro",
+            "ui",
+            "npm:react"
+          ]
         },
         {
           "file": "apps/client/src/pages/builder/sidebars/right/sections/css.tsx",
@@ -1316,7 +1906,12 @@
         {
           "file": "apps/client/src/pages/builder/sidebars/right/sections/information.tsx",
           "hash": "16738225867770678309",
-          "deps": ["npm:@lingui/macro", "npm:@phosphor-icons/react", "ui", "utils"]
+          "deps": [
+            "npm:@lingui/macro",
+            "npm:@phosphor-icons/react",
+            "ui",
+            "utils"
+          ]
         },
         {
           "file": "apps/client/src/pages/builder/sidebars/right/sections/layout.tsx",
@@ -1337,17 +1932,28 @@
         {
           "file": "apps/client/src/pages/builder/sidebars/right/sections/notes.tsx",
           "hash": "6249594827831967871",
-          "deps": ["npm:@lingui/macro", "ui"]
+          "deps": [
+            "npm:@lingui/macro",
+            "ui"
+          ]
         },
         {
           "file": "apps/client/src/pages/builder/sidebars/right/sections/page.tsx",
           "hash": "14894328328328951005",
-          "deps": ["npm:@lingui/macro", "ui"]
+          "deps": [
+            "npm:@lingui/macro",
+            "ui"
+          ]
         },
         {
           "file": "apps/client/src/pages/builder/sidebars/right/sections/sharing.tsx",
           "hash": "13937254031288462631",
-          "deps": ["npm:@lingui/macro", "npm:@phosphor-icons/react", "ui", "npm:framer-motion"]
+          "deps": [
+            "npm:@lingui/macro",
+            "npm:@phosphor-icons/react",
+            "ui",
+            "npm:framer-motion"
+          ]
         },
         {
           "file": "apps/client/src/pages/builder/sidebars/right/sections/statistics.tsx",
@@ -1363,22 +1969,41 @@
         {
           "file": "apps/client/src/pages/builder/sidebars/right/sections/template.tsx",
           "hash": "5039409769942367231",
-          "deps": ["npm:@lingui/macro", "ui", "utils", "npm:framer-motion"]
+          "deps": [
+            "npm:@lingui/macro",
+            "ui",
+            "utils",
+            "npm:framer-motion"
+          ]
         },
         {
           "file": "apps/client/src/pages/builder/sidebars/right/sections/theme.tsx",
           "hash": "1121234830937696942",
-          "deps": ["npm:@lingui/macro", "ui", "utils", "npm:react-colorful"]
+          "deps": [
+            "npm:@lingui/macro",
+            "ui",
+            "utils",
+            "npm:react-colorful"
+          ]
         },
         {
           "file": "apps/client/src/pages/builder/sidebars/right/sections/typography.tsx",
           "hash": "16183003512140491154",
-          "deps": ["npm:@lingui/macro", "ui", "utils", "npm:react", "npm:webfontloader"]
+          "deps": [
+            "npm:@lingui/macro",
+            "ui",
+            "utils",
+            "npm:react",
+            "npm:webfontloader"
+          ]
         },
         {
           "file": "apps/client/src/pages/builder/sidebars/right/shared/section-icon.tsx",
           "hash": "1871027725761024258",
-          "deps": ["npm:@phosphor-icons/react", "ui"]
+          "deps": [
+            "npm:@phosphor-icons/react",
+            "ui"
+          ]
         },
         {
           "file": "apps/client/src/pages/dashboard/_components/sidebar.tsx",
@@ -1395,8 +2020,12 @@
         },
         {
           "file": "apps/client/src/pages/dashboard/credits/page.tsx",
-          "hash": "9395748137063481777",
-          "deps": ["npm:@lingui/macro", "npm:@phosphor-icons/react", "npm:react"]
+          "hash": "3685673007384507620",
+          "deps": [
+            "npm:@lingui/macro",
+            "npm:@phosphor-icons/react",
+            "npm:react"
+          ]
         },
         {
           "file": "apps/client/src/pages/dashboard/layout.tsx",
@@ -1428,7 +2057,11 @@
         {
           "file": "apps/client/src/pages/dashboard/resumes/_dialogs/lock.tsx",
           "hash": "7205778617979831114",
-          "deps": ["npm:@lingui/macro", "dto", "ui"]
+          "deps": [
+            "npm:@lingui/macro",
+            "dto",
+            "ui"
+          ]
         },
         {
           "file": "apps/client/src/pages/dashboard/resumes/_dialogs/resume.tsx",
@@ -1450,17 +2083,32 @@
         {
           "file": "apps/client/src/pages/dashboard/resumes/_layouts/grid/_components/base-card.tsx",
           "hash": "10784893853438157554",
-          "deps": ["ui", "utils", "npm:react", "npm:react-parallax-tilt"]
+          "deps": [
+            "ui",
+            "utils",
+            "npm:react",
+            "npm:react-parallax-tilt"
+          ]
         },
         {
           "file": "apps/client/src/pages/dashboard/resumes/_layouts/grid/_components/create-card.tsx",
           "hash": "18164659278482987537",
-          "deps": ["npm:@lingui/macro", "npm:@phosphor-icons/react", "ui", "utils"]
+          "deps": [
+            "npm:@lingui/macro",
+            "npm:@phosphor-icons/react",
+            "ui",
+            "utils"
+          ]
         },
         {
           "file": "apps/client/src/pages/dashboard/resumes/_layouts/grid/_components/import-card.tsx",
           "hash": "10510302960831690604",
-          "deps": ["npm:@lingui/macro", "npm:@phosphor-icons/react", "ui", "utils"]
+          "deps": [
+            "npm:@lingui/macro",
+            "npm:@phosphor-icons/react",
+            "ui",
+            "utils"
+          ]
         },
         {
           "file": "apps/client/src/pages/dashboard/resumes/_layouts/grid/_components/resume-card.tsx",
@@ -1479,22 +2127,36 @@
         {
           "file": "apps/client/src/pages/dashboard/resumes/_layouts/grid/index.tsx",
           "hash": "13642162726714984181",
-          "deps": ["utils", "npm:framer-motion"]
+          "deps": [
+            "utils",
+            "npm:framer-motion"
+          ]
         },
         {
           "file": "apps/client/src/pages/dashboard/resumes/_layouts/list/_components/base-item.tsx",
           "hash": "16257381481127175969",
-          "deps": ["utils"]
+          "deps": [
+            "utils"
+          ]
         },
         {
           "file": "apps/client/src/pages/dashboard/resumes/_layouts/list/_components/create-item.tsx",
           "hash": "205856112348336351",
-          "deps": ["npm:@lingui/macro", "npm:@phosphor-icons/react", "dto", "ui"]
+          "deps": [
+            "npm:@lingui/macro",
+            "npm:@phosphor-icons/react",
+            "dto",
+            "ui"
+          ]
         },
         {
           "file": "apps/client/src/pages/dashboard/resumes/_layouts/list/_components/import-item.tsx",
           "hash": "4980501766064005404",
-          "deps": ["npm:@lingui/macro", "npm:@phosphor-icons/react", "ui"]
+          "deps": [
+            "npm:@lingui/macro",
+            "npm:@phosphor-icons/react",
+            "ui"
+          ]
         },
         {
           "file": "apps/client/src/pages/dashboard/resumes/_layouts/list/_components/resume-item.tsx",
@@ -1511,7 +2173,10 @@
         {
           "file": "apps/client/src/pages/dashboard/resumes/_layouts/list/index.tsx",
           "hash": "15332703185237551665",
-          "deps": ["utils", "npm:framer-motion"]
+          "deps": [
+            "utils",
+            "npm:framer-motion"
+          ]
         },
         {
           "file": "apps/client/src/pages/dashboard/resumes/page.tsx",
@@ -1609,52 +2274,93 @@
         {
           "file": "apps/client/src/pages/dashboard/settings/page.tsx",
           "hash": "403973323458129244",
-          "deps": ["npm:@lingui/macro", "ui", "npm:framer-motion", "npm:react-helmet-async"]
+          "deps": [
+            "npm:@lingui/macro",
+            "ui",
+            "npm:framer-motion",
+            "npm:react-helmet-async"
+          ]
         },
         {
           "file": "apps/client/src/pages/home/components/donation-banner.tsx",
           "hash": "14390388018523853724",
-          "deps": ["npm:@phosphor-icons/react", "npm:framer-motion"]
+          "deps": [
+            "npm:@phosphor-icons/react",
+            "npm:framer-motion"
+          ]
         },
         {
           "file": "apps/client/src/pages/home/components/footer.tsx",
           "hash": "6725763602740140508",
-          "deps": ["npm:@lingui/macro", "ui", "npm:react-router"]
+          "deps": [
+            "npm:@lingui/macro",
+            "ui",
+            "npm:react-router"
+          ]
         },
         {
           "file": "apps/client/src/pages/home/components/header.tsx",
           "hash": "8345874598115452303",
-          "deps": ["npm:framer-motion", "npm:react-router"]
+          "deps": [
+            "npm:framer-motion",
+            "npm:react-router"
+          ]
         },
         {
           "file": "apps/client/src/pages/home/layout.tsx",
           "hash": "7187289233878057624",
-          "deps": ["ui", "npm:react-router"]
+          "deps": [
+            "ui",
+            "npm:react-router"
+          ]
         },
         {
           "file": "apps/client/src/pages/home/page.tsx",
           "hash": "16037993198859909256",
-          "deps": ["npm:@lingui/macro", "npm:@lingui/react", "npm:react-helmet-async"]
+          "deps": [
+            "npm:@lingui/macro",
+            "npm:@lingui/react",
+            "npm:react-helmet-async"
+          ]
         },
         {
           "file": "apps/client/src/pages/home/sections/contributors/index.tsx",
           "hash": "10406187009547895149",
-          "deps": ["npm:@lingui/macro", "ui", "utils", "npm:framer-motion", "npm:react"]
+          "deps": [
+            "npm:@lingui/macro",
+            "ui",
+            "utils",
+            "npm:framer-motion",
+            "npm:react"
+          ]
         },
         {
           "file": "apps/client/src/pages/home/sections/faq/index.tsx",
           "hash": "7245772443360862233",
-          "deps": ["ui", "utils"]
+          "deps": [
+            "ui",
+            "utils"
+          ]
         },
         {
           "file": "apps/client/src/pages/home/sections/features/index.tsx",
           "hash": "10216519496695048203",
-          "deps": ["npm:@lingui/macro", "npm:@phosphor-icons/react", "utils", "npm:framer-motion"]
+          "deps": [
+            "npm:@lingui/macro",
+            "npm:@phosphor-icons/react",
+            "utils",
+            "npm:framer-motion"
+          ]
         },
         {
           "file": "apps/client/src/pages/home/sections/hero/call-to-action.tsx",
           "hash": "8223167365293377442",
-          "deps": ["npm:@lingui/macro", "npm:@phosphor-icons/react", "ui", "npm:react-router"]
+          "deps": [
+            "npm:@lingui/macro",
+            "npm:@phosphor-icons/react",
+            "ui",
+            "npm:react-router"
+          ]
         },
         {
           "file": "apps/client/src/pages/home/sections/hero/decoration.tsx",
@@ -1675,37 +2381,59 @@
         {
           "file": "apps/client/src/pages/home/sections/logo-cloud/index.tsx",
           "hash": "7856903335978441782",
-          "deps": ["npm:@lingui/macro", "ui", "utils"]
+          "deps": [
+            "npm:@lingui/macro",
+            "ui",
+            "utils"
+          ]
         },
         {
           "file": "apps/client/src/pages/home/sections/statistics/counter.tsx",
           "hash": "15229079243699862761",
-          "deps": ["npm:framer-motion", "npm:react"]
+          "deps": [
+            "npm:framer-motion",
+            "npm:react"
+          ]
         },
         {
           "file": "apps/client/src/pages/home/sections/statistics/index.tsx",
           "hash": "12360243850029744682",
-          "deps": ["npm:@lingui/macro"]
+          "deps": [
+            "npm:@lingui/macro"
+          ]
         },
         {
           "file": "apps/client/src/pages/home/sections/support/index.tsx",
           "hash": "16336536833102322150",
-          "deps": ["npm:@lingui/macro"]
+          "deps": [
+            "npm:@lingui/macro"
+          ]
         },
         {
           "file": "apps/client/src/pages/home/sections/templates/index.tsx",
           "hash": "9040114280217966239",
-          "deps": ["npm:@lingui/macro", "utils", "npm:framer-motion"]
+          "deps": [
+            "npm:@lingui/macro",
+            "utils",
+            "npm:framer-motion"
+          ]
         },
         {
           "file": "apps/client/src/pages/home/sections/testimonials/index.tsx",
           "hash": "6297498804745466280",
-          "deps": ["npm:@lingui/macro", "npm:@phosphor-icons/react", "utils", "npm:framer-motion"]
+          "deps": [
+            "npm:@lingui/macro",
+            "npm:@phosphor-icons/react",
+            "utils",
+            "npm:framer-motion"
+          ]
         },
         {
           "file": "apps/client/src/providers/auth-refresh.tsx",
           "hash": "8374117909482945274",
-          "deps": ["npm:react"]
+          "deps": [
+            "npm:react"
+          ]
         },
         {
           "file": "apps/client/src/providers/dialog.tsx",
@@ -1714,7 +2442,12 @@
         {
           "file": "apps/client/src/providers/index.tsx",
           "hash": "8007381008578760158",
-          "deps": ["ui", "npm:@tanstack/react-query", "npm:react-helmet-async", "npm:react-router"]
+          "deps": [
+            "ui",
+            "npm:@tanstack/react-query",
+            "npm:react-helmet-async",
+            "npm:react-router"
+          ]
         },
         {
           "file": "apps/client/src/providers/locale.tsx",
@@ -1730,42 +2463,64 @@
         {
           "file": "apps/client/src/providers/theme.tsx",
           "hash": "2584032985384589566",
-          "deps": ["hooks", "npm:react"]
+          "deps": [
+            "hooks",
+            "npm:react"
+          ]
         },
         {
           "file": "apps/client/src/providers/toaster.tsx",
           "hash": "4718728881520675662",
-          "deps": ["ui"]
+          "deps": [
+            "ui"
+          ]
         },
         {
           "file": "apps/client/src/router/guards/auth.tsx",
           "hash": "16627476508029834213",
-          "deps": ["npm:react-router"]
+          "deps": [
+            "npm:react-router"
+          ]
         },
         {
           "file": "apps/client/src/router/guards/guest.tsx",
           "hash": "11745283105685660890",
-          "deps": ["npm:react-router"]
+          "deps": [
+            "npm:react-router"
+          ]
         },
         {
           "file": "apps/client/src/router/index.tsx",
           "hash": "15843392424584103503",
-          "deps": ["npm:react-router"]
+          "deps": [
+            "npm:react-router"
+          ]
         },
         {
           "file": "apps/client/src/router/loaders/auth.ts",
           "hash": "2357041765959311081",
-          "deps": ["dto", "npm:react-router"]
+          "deps": [
+            "dto",
+            "npm:react-router"
+          ]
         },
         {
           "file": "apps/client/src/services/auth/email-verification/resend-verify-email.ts",
           "hash": "13809772894829385379",
-          "deps": ["dto", "npm:@tanstack/react-query", "npm:axios"]
+          "deps": [
+            "dto",
+            "npm:@tanstack/react-query",
+            "npm:axios"
+          ]
         },
         {
           "file": "apps/client/src/services/auth/email-verification/verify-email.ts",
           "hash": "3638779964489646964",
-          "deps": ["dto", "npm:@tanstack/react-query", "npm:axios"]
+          "deps": [
+            "dto",
+            "npm:@tanstack/react-query",
+            "npm:axios"
+          ]
         },
         {
           "file": "apps/client/src/services/auth/index.ts",
@@ -1774,82 +2529,139 @@
         {
           "file": "apps/client/src/services/auth/login.ts",
           "hash": "4896481532479565381",
-          "deps": ["dto", "npm:@tanstack/react-query", "npm:axios", "npm:react-router"]
+          "deps": [
+            "dto",
+            "npm:@tanstack/react-query",
+            "npm:axios",
+            "npm:react-router"
+          ]
         },
         {
           "file": "apps/client/src/services/auth/logout.ts",
           "hash": "2926722483556671044",
-          "deps": ["npm:@tanstack/react-query"]
+          "deps": [
+            "npm:@tanstack/react-query"
+          ]
         },
         {
           "file": "apps/client/src/services/auth/password-recovery/forgot-password.ts",
           "hash": "17165014720291008908",
-          "deps": ["dto", "npm:@tanstack/react-query", "npm:axios"]
+          "deps": [
+            "dto",
+            "npm:@tanstack/react-query",
+            "npm:axios"
+          ]
         },
         {
           "file": "apps/client/src/services/auth/password-recovery/reset-password.ts",
           "hash": "3669743876004563436",
-          "deps": ["dto", "npm:@tanstack/react-query", "npm:axios"]
+          "deps": [
+            "dto",
+            "npm:@tanstack/react-query",
+            "npm:axios"
+          ]
         },
         {
           "file": "apps/client/src/services/auth/providers.ts",
           "hash": "4387694639221617700",
-          "deps": ["dto", "npm:@tanstack/react-query"]
+          "deps": [
+            "dto",
+            "npm:@tanstack/react-query"
+          ]
         },
         {
           "file": "apps/client/src/services/auth/refresh.ts",
           "hash": "15008956122973891044",
-          "deps": ["dto", "npm:axios"]
+          "deps": [
+            "dto",
+            "npm:axios"
+          ]
         },
         {
           "file": "apps/client/src/services/auth/register.ts",
           "hash": "643928266939494741",
-          "deps": ["dto", "npm:@tanstack/react-query", "npm:axios"]
+          "deps": [
+            "dto",
+            "npm:@tanstack/react-query",
+            "npm:axios"
+          ]
         },
         {
           "file": "apps/client/src/services/auth/two-factor-authentication/backup-otp.tsx",
           "hash": "5849370843392514044",
-          "deps": ["dto", "npm:@tanstack/react-query", "npm:axios"]
+          "deps": [
+            "dto",
+            "npm:@tanstack/react-query",
+            "npm:axios"
+          ]
         },
         {
           "file": "apps/client/src/services/auth/two-factor-authentication/disable.ts",
           "hash": "10617998878736996302",
-          "deps": ["dto", "npm:@tanstack/react-query", "npm:axios"]
+          "deps": [
+            "dto",
+            "npm:@tanstack/react-query",
+            "npm:axios"
+          ]
         },
         {
           "file": "apps/client/src/services/auth/two-factor-authentication/enable.ts",
           "hash": "1500165444529344130",
-          "deps": ["dto", "npm:@tanstack/react-query", "npm:axios"]
+          "deps": [
+            "dto",
+            "npm:@tanstack/react-query",
+            "npm:axios"
+          ]
         },
         {
           "file": "apps/client/src/services/auth/two-factor-authentication/setup.ts",
           "hash": "5661637979083138785",
-          "deps": ["dto", "npm:@tanstack/react-query", "npm:axios"]
+          "deps": [
+            "dto",
+            "npm:@tanstack/react-query",
+            "npm:axios"
+          ]
         },
         {
           "file": "apps/client/src/services/auth/two-factor-authentication/verify-otp.tsx",
           "hash": "10628083469392341473",
-          "deps": ["dto", "npm:@tanstack/react-query", "npm:axios"]
+          "deps": [
+            "dto",
+            "npm:@tanstack/react-query",
+            "npm:axios"
+          ]
         },
         {
           "file": "apps/client/src/services/auth/update-password.ts",
           "hash": "16299988276285972547",
-          "deps": ["dto", "npm:@tanstack/react-query", "npm:axios"]
+          "deps": [
+            "dto",
+            "npm:@tanstack/react-query",
+            "npm:axios"
+          ]
         },
         {
           "file": "apps/client/src/services/credits/index.ts",
           "hash": "2579285977945875092",
-          "deps": ["npm:@tanstack/react-query"]
+          "deps": [
+            "npm:@tanstack/react-query"
+          ]
         },
         {
           "file": "apps/client/src/services/errors/translate-error.ts",
           "hash": "6401064806646463027",
-          "deps": ["npm:@lingui/macro", "utils"]
+          "deps": [
+            "npm:@lingui/macro",
+            "utils"
+          ]
         },
         {
           "file": "apps/client/src/services/feature/flags.ts",
           "hash": "9456785392040603201",
-          "deps": ["dto", "npm:@tanstack/react-query"]
+          "deps": [
+            "dto",
+            "npm:@tanstack/react-query"
+          ]
         },
         {
           "file": "apps/client/src/services/feature/index.ts",
@@ -1858,47 +2670,77 @@
         {
           "file": "apps/client/src/services/openai/change-tone.ts",
           "hash": "14126423089714004844",
-          "deps": ["npm:@lingui/macro"]
+          "deps": [
+            "npm:@lingui/macro"
+          ]
         },
         {
           "file": "apps/client/src/services/openai/client.ts",
           "hash": "7024341678212363194",
-          "deps": ["npm:@lingui/macro", "npm:openai"]
+          "deps": [
+            "npm:@lingui/macro",
+            "npm:openai"
+          ]
         },
         {
           "file": "apps/client/src/services/openai/fix-grammar.ts",
           "hash": "4680136997120178449",
-          "deps": ["npm:@lingui/macro"]
+          "deps": [
+            "npm:@lingui/macro"
+          ]
         },
         {
           "file": "apps/client/src/services/openai/improve-writing.ts",
           "hash": "9199256381228875010",
-          "deps": ["npm:@lingui/macro"]
+          "deps": [
+            "npm:@lingui/macro"
+          ]
+        },
+        {
+          "file": "apps/client/src/services/openpix/index.ts",
+          "hash": "6715647650481125326"
         },
         {
           "file": "apps/client/src/services/payment/index.ts",
           "hash": "336884347309858328",
-          "deps": ["npm:@tanstack/react-query"]
+          "deps": [
+            "npm:@tanstack/react-query"
+          ]
         },
         {
           "file": "apps/client/src/services/resume/contributors.ts",
           "hash": "4130068814632452616",
-          "deps": ["dto", "npm:@tanstack/react-query"]
+          "deps": [
+            "dto",
+            "npm:@tanstack/react-query"
+          ]
         },
         {
           "file": "apps/client/src/services/resume/create.ts",
           "hash": "10145053414732643600",
-          "deps": ["dto", "npm:@tanstack/react-query", "npm:axios"]
+          "deps": [
+            "dto",
+            "npm:@tanstack/react-query",
+            "npm:axios"
+          ]
         },
         {
           "file": "apps/client/src/services/resume/delete.ts",
           "hash": "4348306762324701599",
-          "deps": ["dto", "npm:@tanstack/react-query", "npm:axios"]
+          "deps": [
+            "dto",
+            "npm:@tanstack/react-query",
+            "npm:axios"
+          ]
         },
         {
           "file": "apps/client/src/services/resume/import.ts",
           "hash": "8390226774708401670",
-          "deps": ["dto", "npm:@tanstack/react-query", "npm:axios"]
+          "deps": [
+            "dto",
+            "npm:@tanstack/react-query",
+            "npm:axios"
+          ]
         },
         {
           "file": "apps/client/src/services/resume/index.ts",
@@ -1907,42 +2749,69 @@
         {
           "file": "apps/client/src/services/resume/lock.ts",
           "hash": "18208536980695120819",
-          "deps": ["dto", "npm:@tanstack/react-query"]
+          "deps": [
+            "dto",
+            "npm:@tanstack/react-query"
+          ]
         },
         {
           "file": "apps/client/src/services/resume/preview.ts",
           "hash": "6538310697903063002",
-          "deps": ["dto", "npm:@tanstack/react-query"]
+          "deps": [
+            "dto",
+            "npm:@tanstack/react-query"
+          ]
         },
         {
           "file": "apps/client/src/services/resume/print.tsx",
           "hash": "3768851396930760232",
-          "deps": ["npm:@lingui/macro", "dto", "npm:@tanstack/react-query"]
+          "deps": [
+            "npm:@lingui/macro",
+            "dto",
+            "npm:@tanstack/react-query"
+          ]
         },
         {
           "file": "apps/client/src/services/resume/resume.ts",
           "hash": "3811508105570703398",
-          "deps": ["dto"]
+          "deps": [
+            "dto"
+          ]
         },
         {
           "file": "apps/client/src/services/resume/resumes.ts",
           "hash": "7373212067098050812",
-          "deps": ["dto", "npm:@tanstack/react-query", "npm:axios"]
+          "deps": [
+            "dto",
+            "npm:@tanstack/react-query",
+            "npm:axios"
+          ]
         },
         {
           "file": "apps/client/src/services/resume/statistics.ts",
           "hash": "13356284116188849332",
-          "deps": ["dto", "npm:@tanstack/react-query"]
+          "deps": [
+            "dto",
+            "npm:@tanstack/react-query"
+          ]
         },
         {
           "file": "apps/client/src/services/resume/translation.ts",
           "hash": "9550828307343574268",
-          "deps": ["utils", "npm:@tanstack/react-query"]
+          "deps": [
+            "utils",
+            "npm:@tanstack/react-query"
+          ]
         },
         {
           "file": "apps/client/src/services/resume/update.tsx",
           "hash": "4276538240521339028",
-          "deps": ["dto", "npm:@tanstack/react-query", "npm:axios", "npm:lodash.debounce"]
+          "deps": [
+            "dto",
+            "npm:@tanstack/react-query",
+            "npm:axios",
+            "npm:lodash.debounce"
+          ]
         },
         {
           "file": "apps/client/src/services/storage/index.ts",
@@ -1951,12 +2820,19 @@
         {
           "file": "apps/client/src/services/storage/upload-image.ts",
           "hash": "7505743434890676926",
-          "deps": ["npm:@tanstack/react-query", "npm:axios"]
+          "deps": [
+            "npm:@tanstack/react-query",
+            "npm:axios"
+          ]
         },
         {
           "file": "apps/client/src/services/user/delete-user.ts",
           "hash": "13117694774732735918",
-          "deps": ["dto", "npm:@tanstack/react-query", "npm:axios"]
+          "deps": [
+            "dto",
+            "npm:@tanstack/react-query",
+            "npm:axios"
+          ]
         },
         {
           "file": "apps/client/src/services/user/index.ts",
@@ -1965,32 +2841,51 @@
         {
           "file": "apps/client/src/services/user/update-user.ts",
           "hash": "16100818062577177953",
-          "deps": ["dto", "npm:@tanstack/react-query", "npm:axios"]
+          "deps": [
+            "dto",
+            "npm:@tanstack/react-query",
+            "npm:axios"
+          ]
         },
         {
           "file": "apps/client/src/services/user/user.ts",
           "hash": "14402303437687185005",
-          "deps": ["dto", "npm:@tanstack/react-query", "npm:axios", "npm:react"]
+          "deps": [
+            "dto",
+            "npm:@tanstack/react-query",
+            "npm:axios",
+            "npm:react"
+          ]
         },
         {
           "file": "apps/client/src/stores/auth.ts",
           "hash": "8725039594598320513",
-          "deps": ["dto", "npm:zustand"]
+          "deps": [
+            "dto",
+            "npm:zustand"
+          ]
         },
         {
           "file": "apps/client/src/stores/builder.ts",
           "hash": "49771776198783559",
-          "deps": ["npm:zustand"]
+          "deps": [
+            "npm:zustand"
+          ]
         },
         {
           "file": "apps/client/src/stores/dialog.ts",
           "hash": "4941728161038770752",
-          "deps": ["schema", "npm:zustand"]
+          "deps": [
+            "schema",
+            "npm:zustand"
+          ]
         },
         {
           "file": "apps/client/src/stores/openai.ts",
           "hash": "6845647311579937758",
-          "deps": ["npm:zustand"]
+          "deps": [
+            "npm:zustand"
+          ]
         },
         {
           "file": "apps/client/src/stores/resume.ts",
@@ -2033,7 +2928,9 @@
         {
           "file": "apps/client/tailwind.config.js",
           "hash": "1025764399254396147",
-          "deps": ["npm:@nx/react"]
+          "deps": [
+            "npm:@nx/react"
+          ]
         },
         {
           "file": "apps/client/tsconfig.app.json",
@@ -2058,219 +2955,452 @@
           ]
         }
       ],
-      "schema": [
+      "ui": [
         {
-          "file": "libs/schema/.eslintrc.json",
-          "hash": "10905178498824427073"
+          "file": "libs/ui/.eslintrc.json",
+          "hash": "7118798815127207976"
         },
         {
-          "file": "libs/schema/.swcrc",
-          "hash": "16777374493166073853"
+          "file": "libs/ui/package.json",
+          "hash": "17509179724767060673"
         },
         {
-          "file": "libs/schema/package.json",
-          "hash": "16713443223670057801",
-          "deps": ["npm:@paralleldrive/cuid2", "npm:@swc/helpers", "npm:zod"]
-        },
-        {
-          "file": "libs/schema/pnpm-lock.yaml",
-          "hash": "10309302798162674810"
-        },
-        {
-          "file": "libs/schema/project.json",
-          "hash": "3660265183686260541"
-        },
-        {
-          "file": "libs/schema/src/basics/custom.ts",
-          "hash": "831599206969838142",
-          "deps": ["npm:zod"]
-        },
-        {
-          "file": "libs/schema/src/basics/index.ts",
-          "hash": "8573708198706920208",
-          "deps": ["npm:zod"]
-        },
-        {
-          "file": "libs/schema/src/index.ts",
-          "hash": "5444514367642710340",
-          "deps": ["npm:zod"]
-        },
-        {
-          "file": "libs/schema/src/metadata/index.ts",
-          "hash": "3375565608144783989",
-          "deps": ["npm:zod"]
-        },
-        {
-          "file": "libs/schema/src/sample.ts",
-          "hash": "14843729159879840522"
-        },
-        {
-          "file": "libs/schema/src/sections/award.ts",
-          "hash": "10264190314138766217",
-          "deps": ["npm:zod"]
-        },
-        {
-          "file": "libs/schema/src/sections/certification.ts",
-          "hash": "8090965389002026442",
-          "deps": ["npm:zod"]
-        },
-        {
-          "file": "libs/schema/src/sections/custom-section.ts",
-          "hash": "13078451413776718263",
-          "deps": ["npm:zod"]
-        },
-        {
-          "file": "libs/schema/src/sections/education.ts",
-          "hash": "13739630387234899627",
-          "deps": ["npm:zod"]
-        },
-        {
-          "file": "libs/schema/src/sections/experience.ts",
-          "hash": "8048435035027117551",
-          "deps": ["npm:zod"]
-        },
-        {
-          "file": "libs/schema/src/sections/index.ts",
-          "hash": "14279016886252322176",
-          "deps": ["npm:zod"]
-        },
-        {
-          "file": "libs/schema/src/sections/interest.ts",
-          "hash": "17054304163677612105",
-          "deps": ["npm:zod"]
-        },
-        {
-          "file": "libs/schema/src/sections/language.ts",
-          "hash": "3828774589124860184",
-          "deps": ["npm:zod"]
-        },
-        {
-          "file": "libs/schema/src/sections/profile.ts",
-          "hash": "9159362368632258153",
-          "deps": ["npm:zod"]
-        },
-        {
-          "file": "libs/schema/src/sections/project.ts",
-          "hash": "3785391943703045951",
-          "deps": ["npm:zod"]
-        },
-        {
-          "file": "libs/schema/src/sections/publication.ts",
-          "hash": "15845881947444457905",
-          "deps": ["npm:zod"]
-        },
-        {
-          "file": "libs/schema/src/sections/reference.ts",
-          "hash": "116490559630060543",
-          "deps": ["npm:zod"]
-        },
-        {
-          "file": "libs/schema/src/sections/skill.ts",
-          "hash": "3599658560214962545",
-          "deps": ["npm:zod"]
-        },
-        {
-          "file": "libs/schema/src/sections/volunteer.ts",
-          "hash": "15469804711941817930",
-          "deps": ["npm:zod"]
-        },
-        {
-          "file": "libs/schema/src/shared/id.ts",
-          "hash": "12371910861242898021",
-          "deps": ["npm:@paralleldrive/cuid2", "npm:zod"]
-        },
-        {
-          "file": "libs/schema/src/shared/index.ts",
-          "hash": "11416410542166649309"
-        },
-        {
-          "file": "libs/schema/src/shared/item.ts",
-          "hash": "7879985572272558073",
-          "deps": ["npm:zod"]
-        },
-        {
-          "file": "libs/schema/src/shared/types.ts",
-          "hash": "3148953796799234279"
-        },
-        {
-          "file": "libs/schema/src/shared/url.ts",
-          "hash": "9485765620747948345",
-          "deps": ["npm:zod"]
-        },
-        {
-          "file": "libs/schema/tsconfig.json",
-          "hash": "5840880287502376438"
-        },
-        {
-          "file": "libs/schema/tsconfig.lib.json",
-          "hash": "3632393694954060084"
-        },
-        {
-          "file": "libs/schema/tsconfig.spec.json",
-          "hash": "3905317577701168930"
-        },
-        {
-          "file": "libs/schema/vite.config.ts",
-          "hash": "9746681103306424653",
-          "deps": ["npm:@nx/vite", "npm:vite"]
-        }
-      ],
-      "hooks": [
-        {
-          "file": "libs/hooks/.eslintrc.json",
-          "hash": "4166942475683579515"
-        },
-        {
-          "file": "libs/hooks/package.json",
-          "hash": "4370716221162490288"
-        },
-        {
-          "file": "libs/hooks/pnpm-lock.yaml",
+          "file": "libs/ui/pnpm-lock.yaml",
           "hash": "17644326953179042929"
         },
         {
-          "file": "libs/hooks/project.json",
-          "hash": "9562043862544435243"
+          "file": "libs/ui/postcss.config.js",
+          "hash": "15072321357058817229"
         },
         {
-          "file": "libs/hooks/src/hooks/use-breakpoint.ts",
-          "hash": "15029793669360496688",
-          "deps": ["utils", "npm:react", "npm:use-breakpoint"]
+          "file": "libs/ui/project.json",
+          "hash": "14095077290658583749"
         },
         {
-          "file": "libs/hooks/src/hooks/use-form-field.ts",
-          "hash": "17625242466123235919",
-          "deps": ["npm:react", "npm:react-hook-form"]
+          "file": "libs/ui/src/components/accordion.tsx",
+          "hash": "16464492845963134177",
+          "deps": [
+            "npm:@phosphor-icons/react",
+            "npm:@radix-ui/react-accordion",
+            "utils",
+            "npm:react"
+          ]
         },
         {
-          "file": "libs/hooks/src/hooks/use-password-toggle.ts",
-          "hash": "3081375084080534717",
-          "deps": ["npm:react"]
+          "file": "libs/ui/src/components/alert-dialog.tsx",
+          "hash": "12669416466528485919",
+          "deps": [
+            "npm:@radix-ui/react-alert-dialog",
+            "utils",
+            "npm:react"
+          ]
         },
         {
-          "file": "libs/hooks/src/hooks/use-theme.ts",
-          "hash": "12223496232131800874",
-          "deps": ["npm:react", "npm:usehooks-ts"]
+          "file": "libs/ui/src/components/alert.tsx",
+          "hash": "2701171092411302674",
+          "deps": [
+            "utils",
+            "npm:class-variance-authority",
+            "npm:react"
+          ]
         },
         {
-          "file": "libs/hooks/src/index.ts",
-          "hash": "15153310531018775641"
+          "file": "libs/ui/src/components/aspect-ratio.tsx",
+          "hash": "13213775543408763760",
+          "deps": [
+            "npm:@radix-ui/react-aspect-ratio"
+          ]
         },
         {
-          "file": "libs/hooks/tsconfig.json",
+          "file": "libs/ui/src/components/avatar.tsx",
+          "hash": "11619858037751554053",
+          "deps": [
+            "npm:@radix-ui/react-avatar",
+            "utils",
+            "npm:react"
+          ]
+        },
+        {
+          "file": "libs/ui/src/components/badge-input.tsx",
+          "hash": "9739531305026996212",
+          "deps": [
+            "npm:react"
+          ]
+        },
+        {
+          "file": "libs/ui/src/components/badge.tsx",
+          "hash": "12912619998465033854",
+          "deps": [
+            "utils",
+            "npm:class-variance-authority"
+          ]
+        },
+        {
+          "file": "libs/ui/src/components/button.tsx",
+          "hash": "9013945085146371684",
+          "deps": [
+            "npm:@radix-ui/react-slot",
+            "utils",
+            "npm:class-variance-authority",
+            "npm:react"
+          ]
+        },
+        {
+          "file": "libs/ui/src/components/card.tsx",
+          "hash": "8435302638288496757",
+          "deps": [
+            "utils",
+            "npm:react"
+          ]
+        },
+        {
+          "file": "libs/ui/src/components/checkbox.tsx",
+          "hash": "6219283813424633014",
+          "deps": [
+            "npm:@phosphor-icons/react",
+            "npm:@radix-ui/react-checkbox",
+            "utils",
+            "npm:react"
+          ]
+        },
+        {
+          "file": "libs/ui/src/components/combobox.tsx",
+          "hash": "5859780049263193867",
+          "deps": [
+            "npm:@phosphor-icons/react",
+            "utils",
+            "npm:react"
+          ]
+        },
+        {
+          "file": "libs/ui/src/components/command.tsx",
+          "hash": "4308622902495269296",
+          "deps": [
+            "npm:@phosphor-icons/react",
+            "utils",
+            "npm:cmdk",
+            "npm:react"
+          ]
+        },
+        {
+          "file": "libs/ui/src/components/context-menu.tsx",
+          "hash": "14163030255254525010",
+          "deps": [
+            "npm:@phosphor-icons/react",
+            "npm:@radix-ui/react-context-menu",
+            "utils",
+            "npm:react"
+          ]
+        },
+        {
+          "file": "libs/ui/src/components/dialog.tsx",
+          "hash": "9450856834944426112",
+          "deps": [
+            "npm:@phosphor-icons/react",
+            "npm:@radix-ui/react-dialog",
+            "utils",
+            "npm:react"
+          ]
+        },
+        {
+          "file": "libs/ui/src/components/dropdown-menu.tsx",
+          "hash": "12672777299630787794",
+          "deps": [
+            "npm:@phosphor-icons/react",
+            "npm:@radix-ui/react-dropdown-menu",
+            "utils",
+            "npm:react"
+          ]
+        },
+        {
+          "file": "libs/ui/src/components/form.tsx",
+          "hash": "12907398033818213244",
+          "deps": [
+            "npm:@radix-ui/react-label",
+            "npm:@radix-ui/react-slot",
+            "hooks",
+            "utils",
+            "npm:react",
+            "npm:react-hook-form"
+          ]
+        },
+        {
+          "file": "libs/ui/src/components/hover-card.tsx",
+          "hash": "13563148334118263208",
+          "deps": [
+            "npm:@radix-ui/react-hover-card",
+            "utils",
+            "npm:react"
+          ]
+        },
+        {
+          "file": "libs/ui/src/components/index.ts",
+          "hash": "13524528089861980016"
+        },
+        {
+          "file": "libs/ui/src/components/input.tsx",
+          "hash": "6980698421766803397",
+          "deps": [
+            "utils",
+            "npm:react"
+          ]
+        },
+        {
+          "file": "libs/ui/src/components/label.tsx",
+          "hash": "8588863405310538455",
+          "deps": [
+            "npm:@radix-ui/react-label",
+            "utils",
+            "npm:class-variance-authority",
+            "npm:react"
+          ]
+        },
+        {
+          "file": "libs/ui/src/components/popover.tsx",
+          "hash": "2906370642166496231",
+          "deps": [
+            "npm:@radix-ui/react-popover",
+            "utils",
+            "npm:react"
+          ]
+        },
+        {
+          "file": "libs/ui/src/components/portal.tsx",
+          "hash": "14360132747506065174",
+          "deps": [
+            "npm:@radix-ui/react-portal"
+          ]
+        },
+        {
+          "file": "libs/ui/src/components/resizable-panel.tsx",
+          "hash": "10575720010267291665",
+          "deps": [
+            "npm:@phosphor-icons/react",
+            "utils",
+            "npm:react-resizable-panels"
+          ]
+        },
+        {
+          "file": "libs/ui/src/components/rich-input.tsx",
+          "hash": "7699319148861129409",
+          "deps": [
+            "npm:@hookform/resolvers",
+            "npm:@phosphor-icons/react",
+            "npm:@radix-ui/react-popover",
+            "utils",
+            "npm:@tiptap/extension-highlight",
+            "npm:@tiptap/extension-image",
+            "npm:@tiptap/extension-link",
+            "npm:@tiptap/extension-text-align",
+            "npm:@tiptap/extension-underline",
+            "npm:@tiptap/react",
+            "npm:@tiptap/starter-kit",
+            "npm:react",
+            "npm:react-hook-form",
+            "npm:zod"
+          ]
+        },
+        {
+          "file": "libs/ui/src/components/scroll-area.tsx",
+          "hash": "11627468046902032500",
+          "deps": [
+            "npm:@radix-ui/react-scroll-area",
+            "utils",
+            "npm:react"
+          ]
+        },
+        {
+          "file": "libs/ui/src/components/select.tsx",
+          "hash": "13511520852022778547",
+          "deps": [
+            "npm:@phosphor-icons/react",
+            "npm:@radix-ui/react-select",
+            "utils",
+            "npm:react"
+          ]
+        },
+        {
+          "file": "libs/ui/src/components/separator.tsx",
+          "hash": "8991699908171486891",
+          "deps": [
+            "npm:@radix-ui/react-separator",
+            "utils",
+            "npm:react"
+          ]
+        },
+        {
+          "file": "libs/ui/src/components/sheet.tsx",
+          "hash": "12485165799746200781",
+          "deps": [
+            "npm:@phosphor-icons/react",
+            "npm:@radix-ui/react-dialog",
+            "utils",
+            "npm:class-variance-authority",
+            "npm:react"
+          ]
+        },
+        {
+          "file": "libs/ui/src/components/shortcut.tsx",
+          "hash": "5192081156539624340",
+          "deps": [
+            "utils",
+            "npm:react",
+            "npm:usehooks-ts"
+          ]
+        },
+        {
+          "file": "libs/ui/src/components/skeleton.tsx",
+          "hash": "7869387296050955713",
+          "deps": [
+            "utils"
+          ]
+        },
+        {
+          "file": "libs/ui/src/components/slider.tsx",
+          "hash": "14957384188357013927",
+          "deps": [
+            "npm:@radix-ui/react-slider",
+            "utils",
+            "npm:react"
+          ]
+        },
+        {
+          "file": "libs/ui/src/components/switch.tsx",
+          "hash": "13232515771866438774",
+          "deps": [
+            "npm:@radix-ui/react-switch",
+            "utils",
+            "npm:react"
+          ]
+        },
+        {
+          "file": "libs/ui/src/components/tabs.tsx",
+          "hash": "16937518444022001377",
+          "deps": [
+            "npm:@radix-ui/react-tabs",
+            "utils",
+            "npm:react"
+          ]
+        },
+        {
+          "file": "libs/ui/src/components/toast.tsx",
+          "hash": "540686659834910657",
+          "deps": [
+            "npm:@phosphor-icons/react",
+            "npm:@radix-ui/react-toast",
+            "utils",
+            "npm:class-variance-authority",
+            "npm:react"
+          ]
+        },
+        {
+          "file": "libs/ui/src/components/toggle-group.tsx",
+          "hash": "192755663252345453",
+          "deps": [
+            "npm:@radix-ui/react-toggle-group",
+            "utils",
+            "npm:class-variance-authority",
+            "npm:react"
+          ]
+        },
+        {
+          "file": "libs/ui/src/components/toggle.tsx",
+          "hash": "7084654914859981571",
+          "deps": [
+            "npm:@radix-ui/react-toggle",
+            "utils",
+            "npm:class-variance-authority",
+            "npm:react"
+          ]
+        },
+        {
+          "file": "libs/ui/src/components/tooltip.tsx",
+          "hash": "12855987313578166767",
+          "deps": [
+            "npm:@radix-ui/react-tooltip",
+            "utils",
+            "npm:react"
+          ]
+        },
+        {
+          "file": "libs/ui/src/components/visually-hidden.tsx",
+          "hash": "3061205929973649235",
+          "deps": [
+            "npm:@radix-ui/react-visually-hidden"
+          ]
+        },
+        {
+          "file": "libs/ui/src/index.ts",
+          "hash": "4015617590384224623"
+        },
+        {
+          "file": "libs/ui/src/variants/alert.ts",
+          "hash": "36121954774299095",
+          "deps": [
+            "npm:class-variance-authority"
+          ]
+        },
+        {
+          "file": "libs/ui/src/variants/badge.ts",
+          "hash": "1735570582978383462",
+          "deps": [
+            "npm:class-variance-authority"
+          ]
+        },
+        {
+          "file": "libs/ui/src/variants/button.ts",
+          "hash": "6173528085704059201",
+          "deps": [
+            "npm:class-variance-authority"
+          ]
+        },
+        {
+          "file": "libs/ui/src/variants/index.ts",
+          "hash": "2648058627744963833"
+        },
+        {
+          "file": "libs/ui/src/variants/sheet.ts",
+          "hash": "6766996747465083431",
+          "deps": [
+            "npm:class-variance-authority"
+          ]
+        },
+        {
+          "file": "libs/ui/src/variants/toast.ts",
+          "hash": "13559306200805860668",
+          "deps": [
+            "npm:class-variance-authority"
+          ]
+        },
+        {
+          "file": "libs/ui/src/variants/toggle.ts",
+          "hash": "15607392271952187667",
+          "deps": [
+            "npm:class-variance-authority"
+          ]
+        },
+        {
+          "file": "libs/ui/tailwind.config.js",
+          "hash": "10456122484538361574",
+          "deps": [
+            "npm:@nx/react"
+          ]
+        },
+        {
+          "file": "libs/ui/tsconfig.json",
           "hash": "6996585143515498368"
         },
         {
-          "file": "libs/hooks/tsconfig.lib.json",
-          "hash": "2270014238471540235"
+          "file": "libs/ui/tsconfig.lib.json",
+          "hash": "1480945559902334742"
         },
         {
-          "file": "libs/hooks/tsconfig.spec.json",
+          "file": "libs/ui/tsconfig.spec.json",
           "hash": "3905317577701168930"
         },
         {
-          "file": "libs/hooks/vite.config.ts",
-          "hash": "17342059192970653851",
+          "file": "libs/ui/vite.config.ts",
+          "hash": "8851780436073813066",
           "deps": [
             "npm:@nx/vite",
             "npm:@vitejs/plugin-react-swc",
@@ -2325,12 +3455,17 @@
         {
           "file": "libs/utils/src/namespaces/csv.ts",
           "hash": "13269591172123451853",
-          "deps": ["npm:papaparse"]
+          "deps": [
+            "npm:papaparse"
+          ]
         },
         {
           "file": "libs/utils/src/namespaces/date.ts",
           "hash": "1886865757200556336",
-          "deps": ["npm:dayjs", "npm:zod"]
+          "deps": [
+            "npm:dayjs",
+            "npm:zod"
+          ]
         },
         {
           "file": "libs/utils/src/namespaces/error.ts",
@@ -2363,12 +3498,18 @@
         {
           "file": "libs/utils/src/namespaces/string.ts",
           "hash": "12680811579401583258",
-          "deps": ["npm:sanitize-html", "npm:unique-names-generator"]
+          "deps": [
+            "npm:sanitize-html",
+            "npm:unique-names-generator"
+          ]
         },
         {
           "file": "libs/utils/src/namespaces/style.ts",
           "hash": "17366123346679584615",
-          "deps": ["npm:clsx", "npm:tailwind-merge"]
+          "deps": [
+            "npm:clsx",
+            "npm:tailwind-merge"
+          ]
         },
         {
           "file": "libs/utils/src/namespaces/template.ts",
@@ -2377,27 +3518,37 @@
         {
           "file": "libs/utils/src/namespaces/tests/array.test.ts",
           "hash": "8884373983093614429",
-          "deps": ["npm:vitest"]
+          "deps": [
+            "npm:vitest"
+          ]
         },
         {
           "file": "libs/utils/src/namespaces/tests/date.test.ts",
           "hash": "14619324912124439817",
-          "deps": ["npm:vitest"]
+          "deps": [
+            "npm:vitest"
+          ]
         },
         {
           "file": "libs/utils/src/namespaces/tests/number.test.ts",
           "hash": "14855684733858427881",
-          "deps": ["npm:vitest"]
+          "deps": [
+            "npm:vitest"
+          ]
         },
         {
           "file": "libs/utils/src/namespaces/tests/object.test.ts",
           "hash": "651342149145078968",
-          "deps": ["npm:vitest"]
+          "deps": [
+            "npm:vitest"
+          ]
         },
         {
           "file": "libs/utils/src/namespaces/tests/string.test.ts",
           "hash": "10994313874731763657",
-          "deps": ["npm:vitest"]
+          "deps": [
+            "npm:vitest"
+          ]
         },
         {
           "file": "libs/utils/src/namespaces/types.ts",
@@ -2418,360 +3569,10 @@
         {
           "file": "libs/utils/vite.config.ts",
           "hash": "10963280004388571022",
-          "deps": ["npm:@nx/vite", "npm:vite"]
-        }
-      ],
-      "dto": [
-        {
-          "file": "libs/dto/.eslintrc.json",
-          "hash": "10905178498824427073"
-        },
-        {
-          "file": "libs/dto/.swcrc",
-          "hash": "16777374493166073853"
-        },
-        {
-          "file": "libs/dto/package.json",
-          "hash": "15927852279466995321",
           "deps": [
-            "utils",
-            "schema",
-            "npm:@sindresorhus/slugify",
-            "npm:nestjs-zod",
-            "npm:@swc/helpers",
-            "npm:zod",
-            "npm:@paralleldrive/cuid2"
+            "npm:@nx/vite",
+            "npm:vite"
           ]
-        },
-        {
-          "file": "libs/dto/pnpm-lock.yaml",
-          "hash": "6510935700225116644"
-        },
-        {
-          "file": "libs/dto/project.json",
-          "hash": "14427880205404663005"
-        },
-        {
-          "file": "libs/dto/src/auth/forgot-password.ts",
-          "hash": "8671272919792471510",
-          "deps": ["npm:nestjs-zod", "npm:zod"]
-        },
-        {
-          "file": "libs/dto/src/auth/index.ts",
-          "hash": "12089529944501818229"
-        },
-        {
-          "file": "libs/dto/src/auth/login.ts",
-          "hash": "639198429546491304",
-          "deps": ["npm:nestjs-zod", "npm:zod"]
-        },
-        {
-          "file": "libs/dto/src/auth/message.ts",
-          "hash": "10539715413663803856",
-          "deps": ["npm:nestjs-zod", "npm:zod"]
-        },
-        {
-          "file": "libs/dto/src/auth/providers.ts",
-          "hash": "392815010364836312",
-          "deps": ["npm:nestjs-zod", "npm:zod"]
-        },
-        {
-          "file": "libs/dto/src/auth/register.ts",
-          "hash": "6116441148950734205",
-          "deps": ["npm:nestjs-zod", "npm:zod"]
-        },
-        {
-          "file": "libs/dto/src/auth/reset-password.ts",
-          "hash": "271197217315900705",
-          "deps": ["npm:nestjs-zod", "npm:zod"]
-        },
-        {
-          "file": "libs/dto/src/auth/response.ts",
-          "hash": "1102079509867214176",
-          "deps": ["npm:nestjs-zod", "npm:zod"]
-        },
-        {
-          "file": "libs/dto/src/auth/two-factor.ts",
-          "hash": "12283194474312916718",
-          "deps": ["npm:nestjs-zod", "npm:zod"]
-        },
-        {
-          "file": "libs/dto/src/auth/update-password.ts",
-          "hash": "18325009927106112862",
-          "deps": ["npm:nestjs-zod", "npm:zod"]
-        },
-        {
-          "file": "libs/dto/src/contributors/index.ts",
-          "hash": "9381369924587740693",
-          "deps": ["npm:nestjs-zod", "npm:zod"]
-        },
-        {
-          "file": "libs/dto/src/feature/index.ts",
-          "hash": "1842647693361813830",
-          "deps": ["npm:nestjs-zod", "npm:zod"]
-        },
-        {
-          "file": "libs/dto/src/index.ts",
-          "hash": "7002253001479343837"
-        },
-        {
-          "file": "libs/dto/src/resume/create.ts",
-          "hash": "5085995356930674729",
-          "deps": [
-            "npm:@paralleldrive/cuid2",
-            "npm:@sindresorhus/slugify",
-            "npm:nestjs-zod",
-            "npm:zod"
-          ]
-        },
-        {
-          "file": "libs/dto/src/resume/delete.ts",
-          "hash": "12990130859416839717",
-          "deps": ["schema", "npm:nestjs-zod", "npm:zod"]
-        },
-        {
-          "file": "libs/dto/src/resume/import.ts",
-          "hash": "3224201213728079766",
-          "deps": [
-            "npm:@paralleldrive/cuid2",
-            "schema",
-            "npm:@sindresorhus/slugify",
-            "npm:nestjs-zod",
-            "npm:zod"
-          ]
-        },
-        {
-          "file": "libs/dto/src/resume/index.ts",
-          "hash": "7917248488074950274"
-        },
-        {
-          "file": "libs/dto/src/resume/resume.ts",
-          "hash": "8582483190715488235",
-          "deps": ["schema", "utils", "npm:nestjs-zod", "npm:zod"]
-        },
-        {
-          "file": "libs/dto/src/resume/update.ts",
-          "hash": "5972713811318064864",
-          "deps": ["npm:nestjs-zod"]
-        },
-        {
-          "file": "libs/dto/src/resume/url.ts",
-          "hash": "17908923175627011263",
-          "deps": ["npm:nestjs-zod", "npm:zod"]
-        },
-        {
-          "file": "libs/dto/src/secrets/index.ts",
-          "hash": "3075838583209509249"
-        },
-        {
-          "file": "libs/dto/src/secrets/secrets.ts",
-          "hash": "13549368871181314801",
-          "deps": ["schema", "npm:zod"]
-        },
-        {
-          "file": "libs/dto/src/statistics/index.ts",
-          "hash": "11433721498475855693",
-          "deps": ["npm:nestjs-zod", "npm:zod"]
-        },
-        {
-          "file": "libs/dto/src/user/index.ts",
-          "hash": "14592645933579726677"
-        },
-        {
-          "file": "libs/dto/src/user/update-user.ts",
-          "hash": "14436848295923975531",
-          "deps": ["npm:nestjs-zod"]
-        },
-        {
-          "file": "libs/dto/src/user/user.ts",
-          "hash": "16344000614711180490",
-          "deps": ["schema", "utils", "npm:nestjs-zod", "npm:zod"]
-        },
-        {
-          "file": "libs/dto/tsconfig.json",
-          "hash": "5840880287502376438"
-        },
-        {
-          "file": "libs/dto/tsconfig.lib.json",
-          "hash": "3632393694954060084"
-        },
-        {
-          "file": "libs/dto/tsconfig.spec.json",
-          "hash": "3905317577701168930"
-        },
-        {
-          "file": "libs/dto/vite.config.ts",
-          "hash": "6552778559700818611",
-          "deps": ["npm:@nx/vite", "npm:vite"]
-        }
-      ],
-      "artboard": [
-        {
-          "file": "apps/artboard/.eslintrc.json",
-          "hash": "13191015176494656349"
-        },
-        {
-          "file": "apps/artboard/index.html",
-          "hash": "1362638886382915792"
-        },
-        {
-          "file": "apps/artboard/postcss.config.js",
-          "hash": "8460736116372828212"
-        },
-        {
-          "file": "apps/artboard/project.json",
-          "hash": "6088969813325233017"
-        },
-        {
-          "file": "apps/artboard/src/assets/.gitkeep",
-          "hash": "3244421341483603138"
-        },
-        {
-          "file": "apps/artboard/src/components/brand-icon.tsx",
-          "hash": "12556943573201102079",
-          "deps": ["npm:react"]
-        },
-        {
-          "file": "apps/artboard/src/components/page.tsx",
-          "hash": "4332450334466559790",
-          "deps": ["hooks", "utils"]
-        },
-        {
-          "file": "apps/artboard/src/components/picture.tsx",
-          "hash": "16608530127879777101",
-          "deps": ["utils"]
-        },
-        {
-          "file": "apps/artboard/src/constants/helmet.ts",
-          "hash": "13265076384133066500",
-          "deps": ["npm:react-helmet-async"]
-        },
-        {
-          "file": "apps/artboard/src/main.tsx",
-          "hash": "18346437365913139855",
-          "deps": ["npm:react", "npm:react-dom", "npm:react-router"]
-        },
-        {
-          "file": "apps/artboard/src/pages/artboard.tsx",
-          "hash": "8237864314250287078",
-          "deps": ["npm:react", "npm:react-helmet-async", "npm:react-router", "npm:webfontloader"]
-        },
-        {
-          "file": "apps/artboard/src/pages/builder.tsx",
-          "hash": "12840172114438575527",
-          "deps": ["schema", "utils", "npm:framer-motion", "npm:react", "npm:react-zoom-pan-pinch"]
-        },
-        {
-          "file": "apps/artboard/src/pages/preview.tsx",
-          "hash": "13637627592834546760",
-          "deps": ["schema", "utils", "npm:react"]
-        },
-        {
-          "file": "apps/artboard/src/providers/index.tsx",
-          "hash": "7651836732323853001",
-          "deps": ["npm:react", "npm:react-helmet-async", "npm:react-router"]
-        },
-        {
-          "file": "apps/artboard/src/router/index.tsx",
-          "hash": "6711426825841007294",
-          "deps": ["npm:react-router"]
-        },
-        {
-          "file": "apps/artboard/src/store/artboard.ts",
-          "hash": "17431701236006507337",
-          "deps": ["schema", "npm:zustand"]
-        },
-        {
-          "file": "apps/artboard/src/styles/main.css",
-          "hash": "80890217045900937"
-        },
-        {
-          "file": "apps/artboard/src/templates/azurill.tsx",
-          "hash": "728518718610864347",
-          "deps": ["schema", "utils", "npm:lodash.get", "npm:react"]
-        },
-        {
-          "file": "apps/artboard/src/templates/bronzor.tsx",
-          "hash": "16817793022181618317",
-          "deps": ["schema", "utils", "npm:lodash.get", "npm:react"]
-        },
-        {
-          "file": "apps/artboard/src/templates/chikorita.tsx",
-          "hash": "2726380003960798977",
-          "deps": ["schema", "utils", "npm:lodash.get", "npm:react"]
-        },
-        {
-          "file": "apps/artboard/src/templates/ditto.tsx",
-          "hash": "11883911948567296570",
-          "deps": ["schema", "utils", "npm:lodash.get", "npm:react"]
-        },
-        {
-          "file": "apps/artboard/src/templates/gengar.tsx",
-          "hash": "16448331463118917962",
-          "deps": ["schema", "utils", "npm:lodash.get", "npm:react"]
-        },
-        {
-          "file": "apps/artboard/src/templates/glalie.tsx",
-          "hash": "2554689298985510286",
-          "deps": ["schema", "utils", "npm:lodash.get", "npm:react"]
-        },
-        {
-          "file": "apps/artboard/src/templates/index.tsx",
-          "hash": "6147886190344907239",
-          "deps": ["utils"]
-        },
-        {
-          "file": "apps/artboard/src/templates/kakuna.tsx",
-          "hash": "14879051436171961366",
-          "deps": ["schema", "utils", "npm:lodash.get", "npm:react"]
-        },
-        {
-          "file": "apps/artboard/src/templates/leafish.tsx",
-          "hash": "10493564979522281425",
-          "deps": ["schema", "utils", "npm:lodash.get", "npm:react"]
-        },
-        {
-          "file": "apps/artboard/src/templates/nosepass.tsx",
-          "hash": "4784395354526651557",
-          "deps": ["schema", "utils", "npm:lodash.get", "npm:react"]
-        },
-        {
-          "file": "apps/artboard/src/templates/onyx.tsx",
-          "hash": "7955027767508418862",
-          "deps": ["schema", "utils", "npm:lodash.get", "npm:react"]
-        },
-        {
-          "file": "apps/artboard/src/templates/pikachu.tsx",
-          "hash": "10262933233806972413",
-          "deps": ["schema", "utils", "npm:lodash.get", "npm:react"]
-        },
-        {
-          "file": "apps/artboard/src/templates/rhyhorn.tsx",
-          "hash": "1189343430573248113",
-          "deps": ["schema", "utils", "npm:lodash.get", "npm:react"]
-        },
-        {
-          "file": "apps/artboard/src/types/template.ts",
-          "hash": "12639052813117771389",
-          "deps": ["schema"]
-        },
-        {
-          "file": "apps/artboard/tailwind.config.js",
-          "hash": "14109157089866771552",
-          "deps": ["npm:@nx/react", "npm:@tailwindcss/typography"]
-        },
-        {
-          "file": "apps/artboard/tsconfig.app.json",
-          "hash": "7232119452847825095"
-        },
-        {
-          "file": "apps/artboard/tsconfig.json",
-          "hash": "2843773793157498944"
-        },
-        {
-          "file": "apps/artboard/vite.config.ts",
-          "hash": "3730388779241239432",
-          "deps": ["npm:@nx/vite", "npm:@vitejs/plugin-react-swc", "npm:vite"]
         }
       ],
       "parser": [
@@ -2811,82 +3612,128 @@
         {
           "file": "libs/parser/src/interfaces/parser.ts",
           "hash": "16070963182802910739",
-          "deps": ["schema", "npm:nestjs-zod", "npm:zod"]
+          "deps": [
+            "schema",
+            "npm:nestjs-zod",
+            "npm:zod"
+          ]
         },
         {
           "file": "libs/parser/src/json-resume/index.ts",
           "hash": "17863342569949615164",
-          "deps": ["npm:@paralleldrive/cuid2", "schema", "utils", "npm:zod"]
+          "deps": [
+            "npm:@paralleldrive/cuid2",
+            "schema",
+            "utils",
+            "npm:zod"
+          ]
         },
         {
           "file": "libs/parser/src/json-resume/schema.ts",
           "hash": "2739349276008063947",
-          "deps": ["npm:zod"]
+          "deps": [
+            "npm:zod"
+          ]
         },
         {
           "file": "libs/parser/src/linkedin/index.ts",
           "hash": "2315467277510905620",
-          "deps": ["npm:@paralleldrive/cuid2", "schema", "utils", "npm:jszip", "npm:zod"]
+          "deps": [
+            "npm:@paralleldrive/cuid2",
+            "schema",
+            "utils",
+            "npm:jszip",
+            "npm:zod"
+          ]
         },
         {
           "file": "libs/parser/src/linkedin/schema/certification.ts",
           "hash": "4248281665018218392",
-          "deps": ["npm:zod"]
+          "deps": [
+            "npm:zod"
+          ]
         },
         {
           "file": "libs/parser/src/linkedin/schema/education.ts",
           "hash": "6402973433997499815",
-          "deps": ["npm:zod"]
+          "deps": [
+            "npm:zod"
+          ]
         },
         {
           "file": "libs/parser/src/linkedin/schema/email.ts",
           "hash": "7226170839643318958",
-          "deps": ["npm:zod"]
+          "deps": [
+            "npm:zod"
+          ]
         },
         {
           "file": "libs/parser/src/linkedin/schema/index.ts",
           "hash": "2053506376207795357",
-          "deps": ["npm:zod"]
+          "deps": [
+            "npm:zod"
+          ]
         },
         {
           "file": "libs/parser/src/linkedin/schema/language.ts",
           "hash": "13116670268241152549",
-          "deps": ["npm:zod"]
+          "deps": [
+            "npm:zod"
+          ]
         },
         {
           "file": "libs/parser/src/linkedin/schema/position.ts",
           "hash": "10958895489225754551",
-          "deps": ["npm:zod"]
+          "deps": [
+            "npm:zod"
+          ]
         },
         {
           "file": "libs/parser/src/linkedin/schema/profile.ts",
           "hash": "2455770372908599593",
-          "deps": ["npm:zod"]
+          "deps": [
+            "npm:zod"
+          ]
         },
         {
           "file": "libs/parser/src/linkedin/schema/project.ts",
           "hash": "17652113324264593902",
-          "deps": ["npm:zod"]
+          "deps": [
+            "npm:zod"
+          ]
         },
         {
           "file": "libs/parser/src/linkedin/schema/skill.ts",
           "hash": "1145178011667550503",
-          "deps": ["npm:zod"]
+          "deps": [
+            "npm:zod"
+          ]
         },
         {
           "file": "libs/parser/src/reactive-resume-v3/index.ts",
           "hash": "7388433699735787191",
-          "deps": ["npm:@paralleldrive/cuid2", "schema", "utils", "npm:zod"]
+          "deps": [
+            "npm:@paralleldrive/cuid2",
+            "schema",
+            "utils",
+            "npm:zod"
+          ]
         },
         {
           "file": "libs/parser/src/reactive-resume-v3/schema.ts",
           "hash": "14479582910729455529",
-          "deps": ["npm:zod"]
+          "deps": [
+            "npm:zod"
+          ]
         },
         {
           "file": "libs/parser/src/reactive-resume/index.ts",
           "hash": "17739710217033581432",
-          "deps": ["schema", "utils", "npm:zod"]
+          "deps": [
+            "schema",
+            "utils",
+            "npm:zod"
+          ]
         },
         {
           "file": "libs/parser/tsconfig.json",
@@ -2903,7 +3750,10 @@
         {
           "file": "libs/parser/vite.config.ts",
           "hash": "10240243554968542795",
-          "deps": ["npm:@nx/vite", "npm:vite"]
+          "deps": [
+            "npm:@nx/vite",
+            "npm:vite"
+          ]
         }
       ],
       "server": [
@@ -2921,7 +3771,7 @@
         },
         {
           "file": "apps/server/src/app.module.ts",
-          "hash": "16615511456496056808",
+          "hash": "13601600933417172572",
           "deps": [
             "npm:@nestjs/common",
             "npm:@nestjs/core",
@@ -2973,47 +3823,76 @@
         {
           "file": "apps/server/src/auth/guards/github.guard.ts",
           "hash": "14750390728592143522",
-          "deps": ["npm:@nestjs/common", "npm:@nestjs/passport"]
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/passport"
+          ]
         },
         {
           "file": "apps/server/src/auth/guards/google.guard.ts",
           "hash": "13042052513782240358",
-          "deps": ["npm:@nestjs/common", "npm:@nestjs/passport"]
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/passport"
+          ]
         },
         {
           "file": "apps/server/src/auth/guards/jwt.guard.ts",
           "hash": "10489447177092028112",
-          "deps": ["npm:@nestjs/common", "npm:@nestjs/passport"]
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/passport"
+          ]
         },
         {
           "file": "apps/server/src/auth/guards/local.guard.ts",
           "hash": "11777836862100987120",
-          "deps": ["npm:@nestjs/common", "npm:@nestjs/passport"]
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/passport"
+          ]
         },
         {
           "file": "apps/server/src/auth/guards/openid.guard.ts",
           "hash": "229946579339243614",
-          "deps": ["npm:@nestjs/common", "npm:@nestjs/passport"]
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/passport"
+          ]
         },
         {
           "file": "apps/server/src/auth/guards/optional.guard.ts",
           "hash": "11823716992412125753",
-          "deps": ["npm:@nestjs/common", "npm:@nestjs/passport", "dto"]
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/passport",
+            "dto"
+          ]
         },
         {
           "file": "apps/server/src/auth/guards/refresh.guard.ts",
           "hash": "893533241282590759",
-          "deps": ["npm:@nestjs/common", "npm:@nestjs/passport"]
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/passport"
+          ]
         },
         {
           "file": "apps/server/src/auth/guards/two-factor.guard.ts",
           "hash": "16825427204864375335",
-          "deps": ["npm:@nestjs/common", "npm:@nestjs/passport"]
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/passport"
+          ]
         },
         {
           "file": "apps/server/src/auth/strategy/dummy.strategy.ts",
           "hash": "11953245001518445504",
-          "deps": ["npm:@nestjs/common", "npm:@nestjs/passport", "npm:passport"]
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/passport",
+            "npm:passport"
+          ]
         },
         {
           "file": "apps/server/src/auth/strategy/github.strategy.ts",
@@ -3053,7 +3932,12 @@
         {
           "file": "apps/server/src/auth/strategy/local.strategy.ts",
           "hash": "8205369006064719211",
-          "deps": ["npm:@nestjs/common", "npm:@nestjs/passport", "utils", "npm:passport-local"]
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/passport",
+            "utils",
+            "npm:passport-local"
+          ]
         },
         {
           "file": "apps/server/src/auth/strategy/openid.strategy.ts",
@@ -3091,102 +3975,163 @@
         {
           "file": "apps/server/src/auth/utils/cookie.ts",
           "hash": "10263623320138071587",
-          "deps": ["npm:express"]
+          "deps": [
+            "npm:express"
+          ]
         },
         {
           "file": "apps/server/src/auth/utils/payload.ts",
           "hash": "4817731449555064525",
-          "deps": ["schema", "npm:zod"]
+          "deps": [
+            "schema",
+            "npm:zod"
+          ]
         },
         {
           "file": "apps/server/src/config/config.module.ts",
           "hash": "5537123787934532176",
-          "deps": ["npm:@nestjs/common", "npm:@nestjs/config"]
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/config"
+          ]
         },
         {
           "file": "apps/server/src/config/schema.ts",
           "hash": "17738255958779317623",
-          "deps": ["npm:zod"]
+          "deps": [
+            "npm:zod"
+          ]
         },
         {
           "file": "apps/server/src/contributors/contributors.controller.ts",
           "hash": "1550573201127705156",
-          "deps": ["npm:@nestjs/common"]
+          "deps": [
+            "npm:@nestjs/common"
+          ]
         },
         {
           "file": "apps/server/src/contributors/contributors.module.ts",
           "hash": "13719525956194900926",
-          "deps": ["npm:@nestjs/axios", "npm:@nestjs/common"]
+          "deps": [
+            "npm:@nestjs/axios",
+            "npm:@nestjs/common"
+          ]
         },
         {
           "file": "apps/server/src/contributors/contributors.service.ts",
           "hash": "12517574230696220241",
-          "deps": ["npm:@nestjs/axios", "npm:@nestjs/common", "npm:@nestjs/config", "dto"]
+          "deps": [
+            "npm:@nestjs/axios",
+            "npm:@nestjs/common",
+            "npm:@nestjs/config",
+            "dto"
+          ]
         },
         {
           "file": "apps/server/src/credits/credits.controller.ts",
           "hash": "6353655802282148684",
-          "deps": ["npm:@nestjs/common", "npm:@nestjs/swagger", "npm:@prisma/client"]
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/swagger",
+            "npm:@prisma/client"
+          ]
         },
         {
           "file": "apps/server/src/credits/credits.module.ts",
           "hash": "9871830584144017323",
-          "deps": ["npm:@nestjs/common"]
+          "deps": [
+            "npm:@nestjs/common"
+          ]
         },
         {
           "file": "apps/server/src/credits/credits.service.ts",
-          "hash": "8806889702741873092",
-          "deps": ["npm:@nestjs/common", "npm:@prisma/client", "npm:nestjs-prisma"]
+          "hash": "14526856837161474474",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@prisma/client",
+            "npm:nestjs-prisma"
+          ]
         },
         {
           "file": "apps/server/src/credits/dto/credits.dto.ts",
           "hash": "10244966221246137318",
-          "deps": ["npm:@nestjs/swagger", "npm:@prisma/client"]
+          "deps": [
+            "npm:@nestjs/swagger",
+            "npm:@prisma/client"
+          ]
         },
         {
           "file": "apps/server/src/database/database.module.ts",
           "hash": "6123975288688041958",
-          "deps": ["npm:@nestjs/common", "npm:@nestjs/config", "npm:nestjs-prisma"]
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/config",
+            "npm:nestjs-prisma"
+          ]
         },
         {
           "file": "apps/server/src/feature/feature.controller.ts",
           "hash": "3675009712749151124",
-          "deps": ["npm:@nestjs/common"]
+          "deps": [
+            "npm:@nestjs/common"
+          ]
         },
         {
           "file": "apps/server/src/feature/feature.module.ts",
           "hash": "14120888947307257749",
-          "deps": ["npm:@nestjs/common"]
+          "deps": [
+            "npm:@nestjs/common"
+          ]
         },
         {
           "file": "apps/server/src/feature/feature.service.ts",
           "hash": "7810264816942461463",
-          "deps": ["npm:@nestjs/common", "npm:@nestjs/config"]
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/config"
+          ]
         },
         {
           "file": "apps/server/src/health/browser.health.ts",
           "hash": "9489982795138628322",
-          "deps": ["npm:@nestjs/common", "npm:@nestjs/terminus"]
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/terminus"
+          ]
         },
         {
           "file": "apps/server/src/health/database.health.ts",
           "hash": "13727314099810705613",
-          "deps": ["npm:@nestjs/common", "npm:@nestjs/terminus", "npm:nestjs-prisma"]
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/terminus",
+            "npm:nestjs-prisma"
+          ]
         },
         {
           "file": "apps/server/src/health/health.controller.ts",
           "hash": "16711790807592412143",
-          "deps": ["npm:@nestjs/common", "npm:@nestjs/swagger", "npm:@nestjs/terminus"]
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/swagger",
+            "npm:@nestjs/terminus"
+          ]
         },
         {
           "file": "apps/server/src/health/health.module.ts",
           "hash": "12274061778272252512",
-          "deps": ["npm:@nestjs/common", "npm:@nestjs/terminus"]
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/terminus"
+          ]
         },
         {
           "file": "apps/server/src/health/storage.health.ts",
           "hash": "2736104058689736002",
-          "deps": ["npm:@nestjs/common", "npm:@nestjs/terminus"]
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/terminus"
+          ]
         },
         {
           "file": "apps/server/src/mail/mail.module.ts",
@@ -3201,7 +4146,11 @@
         {
           "file": "apps/server/src/mail/mail.service.ts",
           "hash": "2885622658860708379",
-          "deps": ["npm:@nestjs/common", "npm:@nestjs/config", "npm:@nestjs-modules/mailer"]
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/config",
+            "npm:@nestjs-modules/mailer"
+          ]
         },
         {
           "file": "apps/server/src/main.ts",
@@ -3219,19 +4168,51 @@
           ]
         },
         {
+          "file": "apps/server/src/openpix/openpix.controller.ts",
+          "hash": "3619744725949876209",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:express@4.21.2"
+          ]
+        },
+        {
+          "file": "apps/server/src/openpix/openpix.module.ts",
+          "hash": "11555111090331102992",
+          "deps": [
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "apps/server/src/openpix/openpix.service.ts",
+          "hash": "10344651889018666065",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/config",
+            "npm:@woovi/node-sdk"
+          ]
+        },
+        {
           "file": "apps/server/src/payment/dto/payment.dto.ts",
           "hash": "626259275167811296",
-          "deps": ["npm:@nestjs/swagger"]
+          "deps": [
+            "npm:@nestjs/swagger"
+          ]
         },
         {
           "file": "apps/server/src/payment/payment.controller.ts",
           "hash": "3385858823675533220",
-          "deps": ["npm:@nestjs/common", "npm:@nestjs/swagger", "npm:@prisma/client"]
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/swagger",
+            "npm:@prisma/client"
+          ]
         },
         {
           "file": "apps/server/src/payment/payment.module.ts",
           "hash": "6319185702071073424",
-          "deps": ["npm:@nestjs/common"]
+          "deps": [
+            "npm:@nestjs/common"
+          ]
         },
         {
           "file": "apps/server/src/payment/payment.service.ts",
@@ -3246,7 +4227,10 @@
         {
           "file": "apps/server/src/printer/printer.module.ts",
           "hash": "4036743550416198053",
-          "deps": ["npm:@nestjs/axios", "npm:@nestjs/common"]
+          "deps": [
+            "npm:@nestjs/axios",
+            "npm:@nestjs/common"
+          ]
         },
         {
           "file": "apps/server/src/printer/printer.service.ts",
@@ -3265,12 +4249,20 @@
         {
           "file": "apps/server/src/resume/decorators/resume.decorator.ts",
           "hash": "8593916148684155877",
-          "deps": ["npm:@nestjs/common", "dto"]
+          "deps": [
+            "npm:@nestjs/common",
+            "dto"
+          ]
         },
         {
           "file": "apps/server/src/resume/guards/resume.guard.ts",
           "hash": "3834958476587550784",
-          "deps": ["npm:@nestjs/common", "dto", "utils", "npm:express"]
+          "deps": [
+            "npm:@nestjs/common",
+            "dto",
+            "utils",
+            "npm:express"
+          ]
         },
         {
           "file": "apps/server/src/resume/resume.controller.ts",
@@ -3288,7 +4280,9 @@
         {
           "file": "apps/server/src/resume/resume.module.ts",
           "hash": "9251095958422727571",
-          "deps": ["npm:@nestjs/common"]
+          "deps": [
+            "npm:@nestjs/common"
+          ]
         },
         {
           "file": "apps/server/src/resume/resume.service.ts",
@@ -3307,7 +4301,11 @@
         {
           "file": "apps/server/src/storage/storage.controller.ts",
           "hash": "55219160336885153",
-          "deps": ["npm:@nestjs/common", "npm:@nestjs/platform-express", "npm:@nestjs/swagger"]
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/platform-express",
+            "npm:@nestjs/swagger"
+          ]
         },
         {
           "file": "apps/server/src/storage/storage.module.ts",
@@ -3334,27 +4332,42 @@
         {
           "file": "apps/server/src/translation/translation.controller.ts",
           "hash": "10064020828430477467",
-          "deps": ["npm:@nestjs/common"]
+          "deps": [
+            "npm:@nestjs/common"
+          ]
         },
         {
           "file": "apps/server/src/translation/translation.module.ts",
           "hash": "7815595957436016320",
-          "deps": ["npm:@nestjs/axios", "npm:@nestjs/common"]
+          "deps": [
+            "npm:@nestjs/axios",
+            "npm:@nestjs/common"
+          ]
         },
         {
           "file": "apps/server/src/translation/translation.service.ts",
           "hash": "14793084793937451019",
-          "deps": ["npm:@nestjs/axios", "npm:@nestjs/common", "npm:@nestjs/config", "utils"]
+          "deps": [
+            "npm:@nestjs/axios",
+            "npm:@nestjs/common",
+            "npm:@nestjs/config",
+            "utils"
+          ]
         },
         {
           "file": "apps/server/src/types/express.d.ts",
           "hash": "16708249680286485366",
-          "deps": ["npm:@prisma/client"]
+          "deps": [
+            "npm:@prisma/client"
+          ]
         },
         {
           "file": "apps/server/src/user/decorators/user.decorator.ts",
           "hash": "14102257592591095461",
-          "deps": ["npm:@nestjs/common", "dto"]
+          "deps": [
+            "npm:@nestjs/common",
+            "dto"
+          ]
         },
         {
           "file": "apps/server/src/user/user.controller.ts",
@@ -3371,12 +4384,20 @@
         {
           "file": "apps/server/src/user/user.module.ts",
           "hash": "82482689349202787",
-          "deps": ["npm:@nestjs/common"]
+          "deps": [
+            "npm:@nestjs/common"
+          ]
         },
         {
           "file": "apps/server/src/user/user.service.ts",
           "hash": "10104215582662338896",
-          "deps": ["npm:@nestjs/common", "npm:@prisma/client", "dto", "utils", "npm:nestjs-prisma"]
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@prisma/client",
+            "dto",
+            "utils",
+            "npm:nestjs-prisma"
+          ]
         },
         {
           "file": "apps/server/tsconfig.app.json",
@@ -3393,351 +4414,462 @@
         {
           "file": "apps/server/webpack.config.js",
           "hash": "1741996030928640101",
-          "deps": ["npm:@nx/webpack"]
+          "deps": [
+            "npm:@nx/webpack"
+          ]
         }
       ],
-      "ui": [
+      "dto": [
         {
-          "file": "libs/ui/.eslintrc.json",
-          "hash": "7118798815127207976"
+          "file": "libs/dto/.eslintrc.json",
+          "hash": "10905178498824427073"
         },
         {
-          "file": "libs/ui/package.json",
-          "hash": "17509179724767060673"
+          "file": "libs/dto/.swcrc",
+          "hash": "16777374493166073853"
         },
         {
-          "file": "libs/ui/pnpm-lock.yaml",
-          "hash": "17644326953179042929"
-        },
-        {
-          "file": "libs/ui/postcss.config.js",
-          "hash": "15072321357058817229"
-        },
-        {
-          "file": "libs/ui/project.json",
-          "hash": "14095077290658583749"
-        },
-        {
-          "file": "libs/ui/src/components/accordion.tsx",
-          "hash": "16464492845963134177",
+          "file": "libs/dto/package.json",
+          "hash": "15927852279466995321",
           "deps": [
-            "npm:@phosphor-icons/react",
-            "npm:@radix-ui/react-accordion",
             "utils",
-            "npm:react"
+            "schema",
+            "npm:@sindresorhus/slugify",
+            "npm:nestjs-zod",
+            "npm:@swc/helpers",
+            "npm:zod",
+            "npm:@paralleldrive/cuid2"
           ]
         },
         {
-          "file": "libs/ui/src/components/alert-dialog.tsx",
-          "hash": "12669416466528485919",
-          "deps": ["npm:@radix-ui/react-alert-dialog", "utils", "npm:react"]
+          "file": "libs/dto/pnpm-lock.yaml",
+          "hash": "6510935700225116644"
         },
         {
-          "file": "libs/ui/src/components/alert.tsx",
-          "hash": "2701171092411302674",
-          "deps": ["utils", "npm:class-variance-authority", "npm:react"]
+          "file": "libs/dto/project.json",
+          "hash": "14427880205404663005"
         },
         {
-          "file": "libs/ui/src/components/aspect-ratio.tsx",
-          "hash": "13213775543408763760",
-          "deps": ["npm:@radix-ui/react-aspect-ratio"]
-        },
-        {
-          "file": "libs/ui/src/components/avatar.tsx",
-          "hash": "11619858037751554053",
-          "deps": ["npm:@radix-ui/react-avatar", "utils", "npm:react"]
-        },
-        {
-          "file": "libs/ui/src/components/badge-input.tsx",
-          "hash": "9739531305026996212",
-          "deps": ["npm:react"]
-        },
-        {
-          "file": "libs/ui/src/components/badge.tsx",
-          "hash": "12912619998465033854",
-          "deps": ["utils", "npm:class-variance-authority"]
-        },
-        {
-          "file": "libs/ui/src/components/button.tsx",
-          "hash": "9013945085146371684",
-          "deps": ["npm:@radix-ui/react-slot", "utils", "npm:class-variance-authority", "npm:react"]
-        },
-        {
-          "file": "libs/ui/src/components/card.tsx",
-          "hash": "8435302638288496757",
-          "deps": ["utils", "npm:react"]
-        },
-        {
-          "file": "libs/ui/src/components/checkbox.tsx",
-          "hash": "6219283813424633014",
+          "file": "libs/dto/src/auth/forgot-password.ts",
+          "hash": "8671272919792471510",
           "deps": [
-            "npm:@phosphor-icons/react",
-            "npm:@radix-ui/react-checkbox",
-            "utils",
-            "npm:react"
-          ]
-        },
-        {
-          "file": "libs/ui/src/components/combobox.tsx",
-          "hash": "5859780049263193867",
-          "deps": ["npm:@phosphor-icons/react", "utils", "npm:react"]
-        },
-        {
-          "file": "libs/ui/src/components/command.tsx",
-          "hash": "4308622902495269296",
-          "deps": ["npm:@phosphor-icons/react", "utils", "npm:cmdk", "npm:react"]
-        },
-        {
-          "file": "libs/ui/src/components/context-menu.tsx",
-          "hash": "14163030255254525010",
-          "deps": [
-            "npm:@phosphor-icons/react",
-            "npm:@radix-ui/react-context-menu",
-            "utils",
-            "npm:react"
-          ]
-        },
-        {
-          "file": "libs/ui/src/components/dialog.tsx",
-          "hash": "9450856834944426112",
-          "deps": ["npm:@phosphor-icons/react", "npm:@radix-ui/react-dialog", "utils", "npm:react"]
-        },
-        {
-          "file": "libs/ui/src/components/dropdown-menu.tsx",
-          "hash": "12672777299630787794",
-          "deps": [
-            "npm:@phosphor-icons/react",
-            "npm:@radix-ui/react-dropdown-menu",
-            "utils",
-            "npm:react"
-          ]
-        },
-        {
-          "file": "libs/ui/src/components/form.tsx",
-          "hash": "12907398033818213244",
-          "deps": [
-            "npm:@radix-ui/react-label",
-            "npm:@radix-ui/react-slot",
-            "hooks",
-            "utils",
-            "npm:react",
-            "npm:react-hook-form"
-          ]
-        },
-        {
-          "file": "libs/ui/src/components/hover-card.tsx",
-          "hash": "13563148334118263208",
-          "deps": ["npm:@radix-ui/react-hover-card", "utils", "npm:react"]
-        },
-        {
-          "file": "libs/ui/src/components/index.ts",
-          "hash": "13524528089861980016"
-        },
-        {
-          "file": "libs/ui/src/components/input.tsx",
-          "hash": "6980698421766803397",
-          "deps": ["utils", "npm:react"]
-        },
-        {
-          "file": "libs/ui/src/components/label.tsx",
-          "hash": "8588863405310538455",
-          "deps": [
-            "npm:@radix-ui/react-label",
-            "utils",
-            "npm:class-variance-authority",
-            "npm:react"
-          ]
-        },
-        {
-          "file": "libs/ui/src/components/popover.tsx",
-          "hash": "2906370642166496231",
-          "deps": ["npm:@radix-ui/react-popover", "utils", "npm:react"]
-        },
-        {
-          "file": "libs/ui/src/components/portal.tsx",
-          "hash": "14360132747506065174",
-          "deps": ["npm:@radix-ui/react-portal"]
-        },
-        {
-          "file": "libs/ui/src/components/resizable-panel.tsx",
-          "hash": "10575720010267291665",
-          "deps": ["npm:@phosphor-icons/react", "utils", "npm:react-resizable-panels"]
-        },
-        {
-          "file": "libs/ui/src/components/rich-input.tsx",
-          "hash": "7699319148861129409",
-          "deps": [
-            "npm:@hookform/resolvers",
-            "npm:@phosphor-icons/react",
-            "npm:@radix-ui/react-popover",
-            "utils",
-            "npm:@tiptap/extension-highlight",
-            "npm:@tiptap/extension-image",
-            "npm:@tiptap/extension-link",
-            "npm:@tiptap/extension-text-align",
-            "npm:@tiptap/extension-underline",
-            "npm:@tiptap/react",
-            "npm:@tiptap/starter-kit",
-            "npm:react",
-            "npm:react-hook-form",
+            "npm:nestjs-zod",
             "npm:zod"
           ]
         },
         {
-          "file": "libs/ui/src/components/scroll-area.tsx",
-          "hash": "11627468046902032500",
-          "deps": ["npm:@radix-ui/react-scroll-area", "utils", "npm:react"]
+          "file": "libs/dto/src/auth/index.ts",
+          "hash": "12089529944501818229"
         },
         {
-          "file": "libs/ui/src/components/select.tsx",
-          "hash": "13511520852022778547",
-          "deps": ["npm:@phosphor-icons/react", "npm:@radix-ui/react-select", "utils", "npm:react"]
-        },
-        {
-          "file": "libs/ui/src/components/separator.tsx",
-          "hash": "8991699908171486891",
-          "deps": ["npm:@radix-ui/react-separator", "utils", "npm:react"]
-        },
-        {
-          "file": "libs/ui/src/components/sheet.tsx",
-          "hash": "12485165799746200781",
+          "file": "libs/dto/src/auth/login.ts",
+          "hash": "639198429546491304",
           "deps": [
-            "npm:@phosphor-icons/react",
-            "npm:@radix-ui/react-dialog",
-            "utils",
-            "npm:class-variance-authority",
-            "npm:react"
+            "npm:nestjs-zod",
+            "npm:zod"
           ]
         },
         {
-          "file": "libs/ui/src/components/shortcut.tsx",
-          "hash": "5192081156539624340",
-          "deps": ["utils", "npm:react", "npm:usehooks-ts"]
-        },
-        {
-          "file": "libs/ui/src/components/skeleton.tsx",
-          "hash": "7869387296050955713",
-          "deps": ["utils"]
-        },
-        {
-          "file": "libs/ui/src/components/slider.tsx",
-          "hash": "14957384188357013927",
-          "deps": ["npm:@radix-ui/react-slider", "utils", "npm:react"]
-        },
-        {
-          "file": "libs/ui/src/components/switch.tsx",
-          "hash": "13232515771866438774",
-          "deps": ["npm:@radix-ui/react-switch", "utils", "npm:react"]
-        },
-        {
-          "file": "libs/ui/src/components/tabs.tsx",
-          "hash": "16937518444022001377",
-          "deps": ["npm:@radix-ui/react-tabs", "utils", "npm:react"]
-        },
-        {
-          "file": "libs/ui/src/components/toast.tsx",
-          "hash": "540686659834910657",
+          "file": "libs/dto/src/auth/message.ts",
+          "hash": "10539715413663803856",
           "deps": [
-            "npm:@phosphor-icons/react",
-            "npm:@radix-ui/react-toast",
-            "utils",
-            "npm:class-variance-authority",
-            "npm:react"
+            "npm:nestjs-zod",
+            "npm:zod"
           ]
         },
         {
-          "file": "libs/ui/src/components/toggle-group.tsx",
-          "hash": "192755663252345453",
+          "file": "libs/dto/src/auth/providers.ts",
+          "hash": "392815010364836312",
           "deps": [
-            "npm:@radix-ui/react-toggle-group",
-            "utils",
-            "npm:class-variance-authority",
-            "npm:react"
+            "npm:nestjs-zod",
+            "npm:zod"
           ]
         },
         {
-          "file": "libs/ui/src/components/toggle.tsx",
-          "hash": "7084654914859981571",
+          "file": "libs/dto/src/auth/register.ts",
+          "hash": "6116441148950734205",
           "deps": [
-            "npm:@radix-ui/react-toggle",
-            "utils",
-            "npm:class-variance-authority",
-            "npm:react"
+            "npm:nestjs-zod",
+            "npm:zod"
           ]
         },
         {
-          "file": "libs/ui/src/components/tooltip.tsx",
-          "hash": "12855987313578166767",
-          "deps": ["npm:@radix-ui/react-tooltip", "utils", "npm:react"]
+          "file": "libs/dto/src/auth/reset-password.ts",
+          "hash": "271197217315900705",
+          "deps": [
+            "npm:nestjs-zod",
+            "npm:zod"
+          ]
         },
         {
-          "file": "libs/ui/src/components/visually-hidden.tsx",
-          "hash": "3061205929973649235",
-          "deps": ["npm:@radix-ui/react-visually-hidden"]
+          "file": "libs/dto/src/auth/response.ts",
+          "hash": "1102079509867214176",
+          "deps": [
+            "npm:nestjs-zod",
+            "npm:zod"
+          ]
         },
         {
-          "file": "libs/ui/src/index.ts",
-          "hash": "4015617590384224623"
+          "file": "libs/dto/src/auth/two-factor.ts",
+          "hash": "12283194474312916718",
+          "deps": [
+            "npm:nestjs-zod",
+            "npm:zod"
+          ]
         },
         {
-          "file": "libs/ui/src/variants/alert.ts",
-          "hash": "36121954774299095",
-          "deps": ["npm:class-variance-authority"]
+          "file": "libs/dto/src/auth/update-password.ts",
+          "hash": "18325009927106112862",
+          "deps": [
+            "npm:nestjs-zod",
+            "npm:zod"
+          ]
         },
         {
-          "file": "libs/ui/src/variants/badge.ts",
-          "hash": "1735570582978383462",
-          "deps": ["npm:class-variance-authority"]
+          "file": "libs/dto/src/contributors/index.ts",
+          "hash": "9381369924587740693",
+          "deps": [
+            "npm:nestjs-zod",
+            "npm:zod"
+          ]
         },
         {
-          "file": "libs/ui/src/variants/button.ts",
-          "hash": "6173528085704059201",
-          "deps": ["npm:class-variance-authority"]
+          "file": "libs/dto/src/feature/index.ts",
+          "hash": "1842647693361813830",
+          "deps": [
+            "npm:nestjs-zod",
+            "npm:zod"
+          ]
         },
         {
-          "file": "libs/ui/src/variants/index.ts",
-          "hash": "2648058627744963833"
+          "file": "libs/dto/src/index.ts",
+          "hash": "7002253001479343837"
         },
         {
-          "file": "libs/ui/src/variants/sheet.ts",
-          "hash": "6766996747465083431",
-          "deps": ["npm:class-variance-authority"]
+          "file": "libs/dto/src/resume/create.ts",
+          "hash": "5085995356930674729",
+          "deps": [
+            "npm:@paralleldrive/cuid2",
+            "npm:@sindresorhus/slugify",
+            "npm:nestjs-zod",
+            "npm:zod"
+          ]
         },
         {
-          "file": "libs/ui/src/variants/toast.ts",
-          "hash": "13559306200805860668",
-          "deps": ["npm:class-variance-authority"]
+          "file": "libs/dto/src/resume/delete.ts",
+          "hash": "12990130859416839717",
+          "deps": [
+            "schema",
+            "npm:nestjs-zod",
+            "npm:zod"
+          ]
         },
         {
-          "file": "libs/ui/src/variants/toggle.ts",
-          "hash": "15607392271952187667",
-          "deps": ["npm:class-variance-authority"]
+          "file": "libs/dto/src/resume/import.ts",
+          "hash": "3224201213728079766",
+          "deps": [
+            "npm:@paralleldrive/cuid2",
+            "schema",
+            "npm:@sindresorhus/slugify",
+            "npm:nestjs-zod",
+            "npm:zod"
+          ]
         },
         {
-          "file": "libs/ui/tailwind.config.js",
-          "hash": "10456122484538361574",
-          "deps": ["npm:@nx/react"]
+          "file": "libs/dto/src/resume/index.ts",
+          "hash": "7917248488074950274"
         },
         {
-          "file": "libs/ui/tsconfig.json",
-          "hash": "6996585143515498368"
+          "file": "libs/dto/src/resume/resume.ts",
+          "hash": "8582483190715488235",
+          "deps": [
+            "schema",
+            "utils",
+            "npm:nestjs-zod",
+            "npm:zod"
+          ]
         },
         {
-          "file": "libs/ui/tsconfig.lib.json",
-          "hash": "1480945559902334742"
+          "file": "libs/dto/src/resume/update.ts",
+          "hash": "5972713811318064864",
+          "deps": [
+            "npm:nestjs-zod"
+          ]
         },
         {
-          "file": "libs/ui/tsconfig.spec.json",
+          "file": "libs/dto/src/resume/url.ts",
+          "hash": "17908923175627011263",
+          "deps": [
+            "npm:nestjs-zod",
+            "npm:zod"
+          ]
+        },
+        {
+          "file": "libs/dto/src/secrets/index.ts",
+          "hash": "3075838583209509249"
+        },
+        {
+          "file": "libs/dto/src/secrets/secrets.ts",
+          "hash": "13549368871181314801",
+          "deps": [
+            "schema",
+            "npm:zod"
+          ]
+        },
+        {
+          "file": "libs/dto/src/statistics/index.ts",
+          "hash": "11433721498475855693",
+          "deps": [
+            "npm:nestjs-zod",
+            "npm:zod"
+          ]
+        },
+        {
+          "file": "libs/dto/src/user/index.ts",
+          "hash": "14592645933579726677"
+        },
+        {
+          "file": "libs/dto/src/user/update-user.ts",
+          "hash": "14436848295923975531",
+          "deps": [
+            "npm:nestjs-zod"
+          ]
+        },
+        {
+          "file": "libs/dto/src/user/user.ts",
+          "hash": "16344000614711180490",
+          "deps": [
+            "schema",
+            "utils",
+            "npm:nestjs-zod",
+            "npm:zod"
+          ]
+        },
+        {
+          "file": "libs/dto/tsconfig.json",
+          "hash": "5840880287502376438"
+        },
+        {
+          "file": "libs/dto/tsconfig.lib.json",
+          "hash": "3632393694954060084"
+        },
+        {
+          "file": "libs/dto/tsconfig.spec.json",
           "hash": "3905317577701168930"
         },
         {
-          "file": "libs/ui/vite.config.ts",
-          "hash": "8851780436073813066",
+          "file": "libs/dto/vite.config.ts",
+          "hash": "6552778559700818611",
           "deps": [
             "npm:@nx/vite",
-            "npm:@vitejs/plugin-react-swc",
-            "npm:vite",
-            "npm:vite-plugin-dts"
+            "npm:vite"
+          ]
+        }
+      ],
+      "schema": [
+        {
+          "file": "libs/schema/.eslintrc.json",
+          "hash": "10905178498824427073"
+        },
+        {
+          "file": "libs/schema/.swcrc",
+          "hash": "16777374493166073853"
+        },
+        {
+          "file": "libs/schema/package.json",
+          "hash": "16713443223670057801",
+          "deps": [
+            "npm:@paralleldrive/cuid2",
+            "npm:@swc/helpers",
+            "npm:zod"
+          ]
+        },
+        {
+          "file": "libs/schema/pnpm-lock.yaml",
+          "hash": "10309302798162674810"
+        },
+        {
+          "file": "libs/schema/project.json",
+          "hash": "3660265183686260541"
+        },
+        {
+          "file": "libs/schema/src/basics/custom.ts",
+          "hash": "831599206969838142",
+          "deps": [
+            "npm:zod"
+          ]
+        },
+        {
+          "file": "libs/schema/src/basics/index.ts",
+          "hash": "8573708198706920208",
+          "deps": [
+            "npm:zod"
+          ]
+        },
+        {
+          "file": "libs/schema/src/index.ts",
+          "hash": "5444514367642710340",
+          "deps": [
+            "npm:zod"
+          ]
+        },
+        {
+          "file": "libs/schema/src/metadata/index.ts",
+          "hash": "3375565608144783989",
+          "deps": [
+            "npm:zod"
+          ]
+        },
+        {
+          "file": "libs/schema/src/sample.ts",
+          "hash": "14843729159879840522"
+        },
+        {
+          "file": "libs/schema/src/sections/award.ts",
+          "hash": "10264190314138766217",
+          "deps": [
+            "npm:zod"
+          ]
+        },
+        {
+          "file": "libs/schema/src/sections/certification.ts",
+          "hash": "8090965389002026442",
+          "deps": [
+            "npm:zod"
+          ]
+        },
+        {
+          "file": "libs/schema/src/sections/custom-section.ts",
+          "hash": "13078451413776718263",
+          "deps": [
+            "npm:zod"
+          ]
+        },
+        {
+          "file": "libs/schema/src/sections/education.ts",
+          "hash": "13739630387234899627",
+          "deps": [
+            "npm:zod"
+          ]
+        },
+        {
+          "file": "libs/schema/src/sections/experience.ts",
+          "hash": "8048435035027117551",
+          "deps": [
+            "npm:zod"
+          ]
+        },
+        {
+          "file": "libs/schema/src/sections/index.ts",
+          "hash": "14279016886252322176",
+          "deps": [
+            "npm:zod"
+          ]
+        },
+        {
+          "file": "libs/schema/src/sections/interest.ts",
+          "hash": "17054304163677612105",
+          "deps": [
+            "npm:zod"
+          ]
+        },
+        {
+          "file": "libs/schema/src/sections/language.ts",
+          "hash": "3828774589124860184",
+          "deps": [
+            "npm:zod"
+          ]
+        },
+        {
+          "file": "libs/schema/src/sections/profile.ts",
+          "hash": "9159362368632258153",
+          "deps": [
+            "npm:zod"
+          ]
+        },
+        {
+          "file": "libs/schema/src/sections/project.ts",
+          "hash": "3785391943703045951",
+          "deps": [
+            "npm:zod"
+          ]
+        },
+        {
+          "file": "libs/schema/src/sections/publication.ts",
+          "hash": "15845881947444457905",
+          "deps": [
+            "npm:zod"
+          ]
+        },
+        {
+          "file": "libs/schema/src/sections/reference.ts",
+          "hash": "116490559630060543",
+          "deps": [
+            "npm:zod"
+          ]
+        },
+        {
+          "file": "libs/schema/src/sections/skill.ts",
+          "hash": "3599658560214962545",
+          "deps": [
+            "npm:zod"
+          ]
+        },
+        {
+          "file": "libs/schema/src/sections/volunteer.ts",
+          "hash": "15469804711941817930",
+          "deps": [
+            "npm:zod"
+          ]
+        },
+        {
+          "file": "libs/schema/src/shared/id.ts",
+          "hash": "12371910861242898021",
+          "deps": [
+            "npm:@paralleldrive/cuid2",
+            "npm:zod"
+          ]
+        },
+        {
+          "file": "libs/schema/src/shared/index.ts",
+          "hash": "11416410542166649309"
+        },
+        {
+          "file": "libs/schema/src/shared/item.ts",
+          "hash": "7879985572272558073",
+          "deps": [
+            "npm:zod"
+          ]
+        },
+        {
+          "file": "libs/schema/src/shared/types.ts",
+          "hash": "3148953796799234279"
+        },
+        {
+          "file": "libs/schema/src/shared/url.ts",
+          "hash": "9485765620747948345",
+          "deps": [
+            "npm:zod"
+          ]
+        },
+        {
+          "file": "libs/schema/tsconfig.json",
+          "hash": "5840880287502376438"
+        },
+        {
+          "file": "libs/schema/tsconfig.lib.json",
+          "hash": "3632393694954060084"
+        },
+        {
+          "file": "libs/schema/tsconfig.spec.json",
+          "hash": "3905317577701168930"
+        },
+        {
+          "file": "libs/schema/vite.config.ts",
+          "hash": "9746681103306424653",
+          "deps": [
+            "npm:@nx/vite",
+            "npm:vite"
           ]
         }
       ]

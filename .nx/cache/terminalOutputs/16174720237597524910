@@ -1,0 +1,52 @@
+
+Linting "client"...
+[0m[0m
+[0m[4m/home/arthur/Reactive-Resume/apps/client/src/components/openpix/pix-payment.tsx[24m[0m
+[0m    [2m1:1[22m   [31merror[39m    Run autofix to sort these imports!                                                                                                                                                                             [2msimple-import-sort/imports[22m[0m
+[0m    [2m4:9[22m   [33mwarning[39m  Replace `·Button,·Card,·CardContent,·CardDescription,·CardHeader,·CardTitle,·Badge·` with `⏎··Button,⏎··Card,⏎··CardContent,⏎··CardDescription,⏎··CardHeader,⏎··CardTitle,⏎··Badge,⏎`                          [2mprettier/prettier[22m[0m
+[0m   [2m33:91[22m  [33mwarning[39m  Replace `"waiting"` with `⏎····"waiting",⏎··`                                                                                                                                                                  [2mprettier/prettier[22m[0m
+[0m   [2m42:47[22m  [33mwarning[39m  Delete `⏎`                                                                                                                                                                                                     [2mprettier/prettier[22m[0m
+[0m   [2m75:1[22m   [33mwarning[39m  Delete `······`                                                                                                                                                                                                [2mprettier/prettier[22m[0m
+[0m   [2m93:36[22m  [31merror[39m    Returning a void expression from an arrow function shorthand is forbidden. Please add braces to the arrow function                                                                                             [2m@typescript-eslint/no-confusing-void-expression[22m[0m
+[0m   [2m94:18[22m  [31merror[39m    Returning a void expression from an arrow function shorthand is forbidden. Please add braces to the arrow function                                                                                             [2m@typescript-eslint/no-confusing-void-expression[22m[0m
+[0m  [2m115:28[22m  [33mwarning[39m  Delete `⏎`                                                                                                                                                                                                     [2mprettier/prettier[22m[0m
+[0m  [2m163:18[22m  [33mwarning[39m  Replace `{credits}·créditos·por·{formattedPrice}` with `⏎············{credits}·créditos·por·{formattedPrice}⏎··········`                                                                                       [2mprettier/prettier[22m[0m
+[0m  [2m169:1[22m   [33mwarning[39m  Delete `······`                                                                                                                                                                                                [2mprettier/prettier[22m[0m
+[0m  [2m173:21[22m  [33mwarning[39m  Replace `⏎············value={charge.brCode}⏎············size={200}⏎············level="M"⏎············marginSize={4}⏎·········` with `·value={charge.brCode}·size={200}·level="M"·marginSize={4}`               [2mprettier/prettier[22m[0m
+[0m  [2m190:15[22m  [31merror[39m    Shorthand props must be listed before all other props                                                                                                                                                          [2mreact/jsx-sort-props[22m[0m
+[0m  [2m240:18[22m  [33mwarning[39m  Replace `⏎············variant="ghost"⏎············size="sm"⏎············className="flex-1"⏎············onClick={onCancel}⏎··········` with `·variant="ghost"·size="sm"·className="flex-1"·onClick={onCancel}`  [2mprettier/prettier[22m[0m
+[0m[0m
+[0m[4m/home/arthur/Reactive-Resume/apps/client/src/pages/dashboard/credits/page.tsx[24m[0m
+[0m    [2m1:1[22m   [31merror[39m    Run autofix to sort these imports!                                                                                [2msimple-import-sort/imports[22m[0m
+[0m  [2m134:14[22m  [31merror[39m    Remove unused catch binding `error`                                                                               [2municorn/prefer-optional-catch-binding[22m[0m
+[0m  [2m134:14[22m  [33mwarning[39m  'error' is defined but never used                                                                                 [2munused-imports/no-unused-vars[22m[0m
+[0m  [2m148:1[22m   [33mwarning[39m  Delete `····`                                                                                                     [2mprettier/prettier[22m[0m
+[0m  [2m153:1[22m   [33mwarning[39m  Delete `····`                                                                                                     [2mprettier/prettier[22m[0m
+[0m  [2m336:14[22m  [33mwarning[39m  Invalid Tailwind CSS classnames order                                                                             [2mtailwindcss/classnames-order[22m[0m
+[0m  [2m336:39[22m  [33mwarning[39m  Replace `bg-black/50·flex·items-center·justify-center·z-` with `z-50·flex·items-center·justify-center·bg-black/`  [2mprettier/prettier[22m[0m
+[0m[0m
+[0m[4m/home/arthur/Reactive-Resume/apps/client/src/pages/dashboard/settings/_sections/security.tsx[24m[0m
+[0m  [2m94:37[22m  [33mwarning[39m  'fieldState' is defined but never used. Allowed unused args must match /^_/u  [2munused-imports/no-unused-vars[22m[0m
+[0m[0m
+[0m[4m/home/arthur/Reactive-Resume/apps/client/src/services/openpix/index.ts[24m[0m
+[0m    [2m9:2[22m   [33mwarning[39m  Insert `;`                                                                           [2mprettier/prettier[22m[0m
+[0m   [2m22:2[22m   [33mwarning[39m  Insert `;`                                                                           [2mprettier/prettier[22m[0m
+[0m   [2m32:2[22m   [33mwarning[39m  Insert `;`                                                                           [2mprettier/prettier[22m[0m
+[0m   [2m38:2[22m   [33mwarning[39m  Insert `;`                                                                           [2mprettier/prettier[22m[0m
+[0m   [2m45:1[22m   [33mwarning[39m  Delete `····`                                                                        [2mprettier/prettier[22m[0m
+[0m   [2m50:9[22m   [31merror[39m    Using the spread operator on an array in an object will result in a list of indices  [2m@typescript-eslint/no-misused-spread[22m[0m
+[0m   [2m89:69[22m  [33mwarning[39m  Insert `,`                                                                           [2mprettier/prettier[22m[0m
+[0m  [2m139:1[22m   [33mwarning[39m  Delete `····`                                                                        [2mprettier/prettier[22m[0m
+[0m  [2m147:1[22m   [33mwarning[39m  Delete `····`                                                                        [2mprettier/prettier[22m[0m
+[0m  [2m156:1[22m   [33mwarning[39m  Delete `····`                                                                        [2mprettier/prettier[22m[0m
+[0m  [2m187:1[22m   [33mwarning[39m  Delete `····`                                                                        [2mprettier/prettier[22m[0m
+[0m  [2m195:1[22m   [33mwarning[39m  Delete `····`                                                                        [2mprettier/prettier[22m[0m
+[0m  [2m201:1[22m   [31merror[39m    Run autofix to sort these exports!                                                   [2msimple-import-sort/exports[22m[0m
+[0m[0m
+[0m[31m[1m✖ 34 problems (8 errors, 26 warnings)[22m[39m[0m
+[0m[31m[1m[22m[39m[31m[1m  7 errors and 24 warnings potentially fixable with the `--fix` option.[22m[39m[0m
+[0m[31m[1m[22m[39m[0m
+✖ 34 problems (8 errors, 26 warnings)
+
+  7 errors and 24 warnings are potentially fixable with the `--fix` option.
+

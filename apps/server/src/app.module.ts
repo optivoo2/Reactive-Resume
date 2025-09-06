@@ -14,6 +14,7 @@ import { DatabaseModule } from "./database/database.module";
 import { FeatureModule } from "./feature/feature.module";
 import { HealthModule } from "./health/health.module";
 import { MailModule } from "./mail/mail.module";
+import { OpenPixModule } from "./openpix/openpix.module";
 import { PaymentModule } from "./payment/payment.module";
 import { PrinterModule } from "./printer/printer.module";
 import { ResumeModule } from "./resume/resume.module";
@@ -41,6 +42,7 @@ import { UserModule } from "./user/user.module";
     ContributorsModule,
     CreditsModule,
     PaymentModule,
+    OpenPixModule,
 
     // Static Assets
     ServeStaticModule.forRoot({

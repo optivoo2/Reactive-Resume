@@ -22831,6 +22831,11 @@
       },
       {
         "source": "client",
+        "target": "npm:react-router",
+        "type": "static"
+      },
+      {
+        "source": "client",
         "target": "npm:fuzzy",
         "type": "static"
       },
@@ -22847,11 +22852,6 @@
       {
         "source": "client",
         "target": "npm:framer-motion",
-        "type": "static"
-      },
-      {
-        "source": "client",
-        "target": "npm:react-router",
         "type": "static"
       },
       {

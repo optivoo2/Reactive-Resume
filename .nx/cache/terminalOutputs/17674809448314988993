@@ -1,0 +1,190 @@
+
+Linting "client"...
+[0m[0m
+[0m[4m/home/arthur/Reactive-Resume/apps/client/src/components/lgpd/cookie-consent.tsx[24m[0m
+[0m   [2m87:13[22m  [33mwarning[39m  Emojis should be wrapped in <span>, have role="img", and have an accessible description with aria-label or aria-labelledby  [2mjsx-a11y/accessible-emoji[22m[0m
+[0m   [2m87:70[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m   [2m88:66[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m   [2m91:98[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m   [2m93:27[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m101:62[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m106:64[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m107:52[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m111:95[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m118:64[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m119:52[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m123:93[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m130:64[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m131:52[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m135:93[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m151:30[22m  [31merror[39m    String not marked for translation. Wrap it with t``, <Trans>, or msg``                                                      [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m151:51[22m  [31merror[39m    String not marked for translation. Wrap it with t``, <Trans>, or msg``                                                      [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m155:92[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m158:99[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m166:62[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m208:27[22m  [31merror[39m    Move arrow function 'clearConsent' to the outer scope                                                                       [2municorn/consistent-function-scoping[22m[0m
+[0m  [2m214:51[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m219:49[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m223:17[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m224:56[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m227:17[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m229:34[22m  [31merror[39m    String not marked for translation. Wrap it with t``, <Trans>, or msg``                                                      [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m229:44[22m  [31merror[39m    String not marked for translation. Wrap it with t``, <Trans>, or msg``                                                      [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m233:17[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m235:34[22m  [31merror[39m    String not marked for translation. Wrap it with t``, <Trans>, or msg``                                                      [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m235:44[22m  [31merror[39m    String not marked for translation. Wrap it with t``, <Trans>, or msg``                                                      [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m241:51[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m244:68[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m[0m
+[0m[4m/home/arthur/Reactive-Resume/apps/client/src/pages/dashboard/settings/_sections/security.tsx[24m[0m
+[0m  [2m94:37[22m  [33mwarning[39m  'fieldState' is defined but never used. Allowed unused args must match /^_/u  [2munused-imports/no-unused-vars[22m[0m
+[0m[0m
+[0m[4m/home/arthur/Reactive-Resume/apps/client/src/pages/privacy-policy/page.tsx[24m[0m
+[0m   [2m15:11[22m  [33mwarning[39m  't' is assigned a value but never used. Allowed unused vars must match /^_/u                                                [2munused-imports/no-unused-vars[22m[0m
+[0m   [2m20:16[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m   [2m30:60[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m   [2m31:48[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m   [2m32:50[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m   [2m41:73[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m   [2m42:65[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m   [2m43:70[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m   [2m43:94[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m   [2m49:27[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m   [2m49:57[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m   [2m51:27[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m   [2m53:27[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m   [2m62:73[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m   [2m64:70[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m   [2m68:21[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m   [2m69:21[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m   [2m70:21[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m   [2m71:21[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m   [2m72:21[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m   [2m75:70[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m   [2m79:21[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m   [2m80:21[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m   [2m81:21[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m   [2m82:21[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m   [2m83:21[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m   [2m86:70[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m   [2m88:21[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m   [2m89:21[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m   [2m90:21[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m   [2m93:17[22m  [33mwarning[39m  Emojis should be wrapped in <span>, have role="img", and have an accessible description with aria-label or aria-labelledby  [2mjsx-a11y/accessible-emoji[22m[0m
+[0m   [2m93:25[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m   [2m93:48[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m103:73[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m109:19[22m  [33mwarning[39m  Emojis should be wrapped in <span>, have role="img", and have an accessible description with aria-label or aria-labelledby  [2mjsx-a11y/accessible-emoji[22m[0m
+[0m  [2m109:66[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m111:25[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m112:25[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m113:25[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m114:25[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m118:19[22m  [33mwarning[39m  Emojis should be wrapped in <span>, have role="img", and have an accessible description with aria-label or aria-labelledby  [2mjsx-a11y/accessible-emoji[22m[0m
+[0m  [2m118:66[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m120:25[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m121:25[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m122:25[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m123:25[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m130:27[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m130:54[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m141:73[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m147:19[22m  [33mwarning[39m  Emojis should be wrapped in <span>, have role="img", and have an accessible description with aria-label or aria-labelledby  [2mjsx-a11y/accessible-emoji[22m[0m
+[0m  [2m147:66[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m150:56[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m156:19[22m  [33mwarning[39m  Emojis should be wrapped in <span>, have role="img", and have an accessible description with aria-label or aria-labelledby  [2mjsx-a11y/accessible-emoji[22m[0m
+[0m  [2m156:67[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m159:56[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m165:19[22m  [33mwarning[39m  Emojis should be wrapped in <span>, have role="img", and have an accessible description with aria-label or aria-labelledby  [2mjsx-a11y/accessible-emoji[22m[0m
+[0m  [2m165:65[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m168:56[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m174:19[22m  [33mwarning[39m  Emojis should be wrapped in <span>, have role="img", and have an accessible description with aria-label or aria-labelledby  [2mjsx-a11y/accessible-emoji[22m[0m
+[0m  [2m174:68[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m177:56[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m183:19[22m  [33mwarning[39m  Emojis should be wrapped in <span>, have role="img", and have an accessible description with aria-label or aria-labelledby  [2mjsx-a11y/accessible-emoji[22m[0m
+[0m  [2m183:68[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m186:56[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m193:64[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m194:59[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m198:19[22m  [33mwarning[39m  Emojis should be wrapped in <span>, have role="img", and have an accessible description with aria-label or aria-labelledby  [2mjsx-a11y/accessible-emoji[22m[0m
+[0m  [2m198:23[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m201:19[22m  [33mwarning[39m  Emojis should be wrapped in <span>, have role="img", and have an accessible description with aria-label or aria-labelledby  [2mjsx-a11y/accessible-emoji[22m[0m
+[0m  [2m201:23[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m204:19[22m  [33mwarning[39m  Emojis should be wrapped in <span>, have role="img", and have an accessible description with aria-label or aria-labelledby  [2mjsx-a11y/accessible-emoji[22m[0m
+[0m  [2m204:23[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m205:50[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m215:73[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m220:17[22m  [33mwarning[39m  Emojis should be wrapped in <span>, have role="img", and have an accessible description with aria-label or aria-labelledby  [2mjsx-a11y/accessible-emoji[22m[0m
+[0m  [2m220:57[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m225:49[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m229:27[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m229:62[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m233:27[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m233:56[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m236:27[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m236:55[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m239:27[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m239:54[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m248:73[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m252:19[22m  [33mwarning[39m  Emojis should be wrapped in <span>, have role="img", and have an accessible description with aria-label or aria-labelledby  [2mjsx-a11y/accessible-emoji[22m[0m
+[0m  [2m252:66[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m254:25[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m255:25[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m256:25[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m257:25[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m261:19[22m  [33mwarning[39m  Emojis should be wrapped in <span>, have role="img", and have an accessible description with aria-label or aria-labelledby  [2mjsx-a11y/accessible-emoji[22m[0m
+[0m  [2m261:66[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m263:25[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m264:25[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m265:25[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m266:25[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m276:73[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m280:49[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m281:52[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m284:49[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m285:53[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m288:49[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m289:51[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m292:49[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m293:53[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m302:73[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m306:49[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m312:19[22m  [33mwarning[39m  Emojis should be wrapped in <span>, have role="img", and have an accessible description with aria-label or aria-labelledby  [2mjsx-a11y/accessible-emoji[22m[0m
+[0m  [2m312:62[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m313:57[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m318:19[22m  [33mwarning[39m  Emojis should be wrapped in <span>, have role="img", and have an accessible description with aria-label or aria-labelledby  [2mjsx-a11y/accessible-emoji[22m[0m
+[0m  [2m318:61[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m319:56[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m324:19[22m  [33mwarning[39m  Emojis should be wrapped in <span>, have role="img", and have an accessible description with aria-label or aria-labelledby  [2mjsx-a11y/accessible-emoji[22m[0m
+[0m  [2m324:63[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m325:58[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m330:56[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m341:73[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m345:49[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m350:21[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m351:21[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m352:21[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m353:21[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m361:73[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m366:17[22m  [33mwarning[39m  Emojis should be wrapped in <span>, have role="img", and have an accessible description with aria-label or aria-labelledby  [2mjsx-a11y/accessible-emoji[22m[0m
+[0m  [2m366:64[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m372:64[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m376:64[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m380:64[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m384:64[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m385:52[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m390:56[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m402:25[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m405:17[22m  [33mwarning[39m  Emojis should be wrapped in <span>, have role="img", and have an accessible description with aria-label or aria-labelledby  [2mjsx-a11y/accessible-emoji[22m[0m
+[0m  [2m405:23[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m407:17[22m  [33mwarning[39m  Emojis should be wrapped in <span>, have role="img", and have an accessible description with aria-label or aria-labelledby  [2mjsx-a11y/accessible-emoji[22m[0m
+[0m  [2m407:23[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m409:17[22m  [33mwarning[39m  Emojis should be wrapped in <span>, have role="img", and have an accessible description with aria-label or aria-labelledby  [2mjsx-a11y/accessible-emoji[22m[0m
+[0m  [2m409:23[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m418:39[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m421:21[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                     [2mlingui/no-unlocalized-strings[22m[0m
+[0m[0m
+[0m[31m[1m✖ 177 problems (153 errors, 24 warnings)[22m[39m[0m
+[0m[31m[1m[22m[39m[0m
+✖ 177 problems (153 errors, 24 warnings)
+

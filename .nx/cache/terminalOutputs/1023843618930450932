@@ -1,0 +1,56 @@
+
+Linting "client"...
+[0m[0m
+[0m[4m/home/arthur/Reactive-Resume/apps/client/src/components/lgpd/cookie-consent.tsx[24m[0m
+[0m    [2m6:1[22m   [31merror[39m    Run autofix to sort these imports!                                                                                                                                                      [2msimple-import-sort/imports[22m[0m
+[0m   [2m90:43[22m  [31merror[39m    String not marked for translation. Wrap it with t``, <Trans>, or msg``                                                                                                                  [2mlingui/no-unlocalized-strings[22m[0m
+[0m   [2m90:54[22m  [33mwarning[39m  Insert `{"·"}⏎·············`                                                                                                                                                            [2mprettier/prettier[22m[0m
+[0m  [2m162:25[22m  [33mwarning[39m  Replace `{showDetails·?·LGPD_STRINGS.HIDE_DETAILS·:·LGPD_STRINGS.CUSTOMIZE}` with `⏎················{showDetails·?·LGPD_STRINGS.HIDE_DETAILS·:·LGPD_STRINGS.CUSTOMIZE}⏎··············`  [2mprettier/prettier[22m[0m
+[0m  [2m230:19[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                                                                                 [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m238:19[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                                                                                 [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m243:17[22m  [33mwarning[39m  Replace `<LgpdText>{LGPD_STRINGS.NECESSARY_COOKIES}:</LgpdText>` with `⏎············<LgpdText>{LGPD_STRINGS.NECESSARY_COOKIES}:</LgpdText>⏎··········`                                  [2mprettier/prettier[22m[0m
+[0m  [2m245:23[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                                                                                 [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m249:17[22m  [33mwarning[39m  Replace `<LgpdText>{LGPD_STRINGS.ANALYTICS_COOKIES}:</LgpdText>` with `⏎············<LgpdText>{LGPD_STRINGS.ANALYTICS_COOKIES}:</LgpdText>⏎··········`                                  [2mprettier/prettier[22m[0m
+[0m  [2m251:44[22m  [31merror[39m    String not marked for translation. Wrap it with t``, <Trans>, or msg``                                                                                                                  [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m251:54[22m  [31merror[39m    String not marked for translation. Wrap it with t``, <Trans>, or msg``                                                                                                                  [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m255:17[22m  [33mwarning[39m  Replace `<LgpdText>{LGPD_STRINGS.MARKETING_COOKIES}:</LgpdText>` with `⏎············<LgpdText>{LGPD_STRINGS.MARKETING_COOKIES}:</LgpdText>⏎··········`                                  [2mprettier/prettier[22m[0m
+[0m  [2m257:44[22m  [31merror[39m    String not marked for translation. Wrap it with t``, <Trans>, or msg``                                                                                                                  [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m257:54[22m  [31merror[39m    String not marked for translation. Wrap it with t``, <Trans>, or msg``                                                                                                                  [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m264:21[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                                                                                 [2mlingui/no-unlocalized-strings[22m[0m
+[0m  [2m264:54[22m  [33mwarning[39m  Insert `{"·"}⏎·········`                                                                                                                                                                [2mprettier/prettier[22m[0m
+[0m  [2m267:21[22m  [31merror[39m    String not marked for translation. Wrap it with <Trans>                                                                                                                                 [2mlingui/no-unlocalized-strings[22m[0m
+[0m[0m
+[0m[4m/home/arthur/Reactive-Resume/apps/client/src/components/lgpd/lgpd-text.tsx[24m[0m
+[0m   [2m3:3[22m   [33mwarning[39m  Delete `·`                                                                                                                                    [2mprettier/prettier[22m[0m
+[0m   [2m6:3[22m   [33mwarning[39m  Delete `·`                                                                                                                                    [2mprettier/prettier[22m[0m
+[0m  [2m11:1[22m   [31merror[39m    All imports in the declaration are only used as types. Use `import type`                                                                      [2m@typescript-eslint/consistent-type-imports[22m[0m
+[0m  [2m13:11[22m  [31merror[39m    Use a `type` instead of an `interface`                                                                                                        [2m@typescript-eslint/consistent-type-definitions[22m[0m
+[0m  [2m23:10[22m  [33mwarning[39m  Fragments should contain more than one child - otherwise, there’s no need for a Fragment at all                                               [2mreact/jsx-no-useless-fragment[22m[0m
+[0m  [2m33:23[22m  [33mwarning[39m  Insert `⏎···`                                                                                                                                 [2mprettier/prettier[22m[0m
+[0m  [2m35:19[22m  [33mwarning[39m  Insert `⏎···`                                                                                                                                 [2mprettier/prettier[22m[0m
+[0m  [2m40:43[22m  [33mwarning[39m  Delete `·`                                                                                                                                    [2mprettier/prettier[22m[0m
+[0m  [2m49:1[22m   [33mwarning[39m  Delete `··`                                                                                                                                   [2mprettier/prettier[22m[0m
+[0m  [2m58:43[22m  [33mwarning[39m  Delete `·`                                                                                                                                    [2mprettier/prettier[22m[0m
+[0m  [2m63:1[22m   [33mwarning[39m  Delete `··`                                                                                                                                   [2mprettier/prettier[22m[0m
+[0m  [2m66:61[22m  [33mwarning[39m  Delete `·`                                                                                                                                    [2mprettier/prettier[22m[0m
+[0m  [2m70:1[22m   [33mwarning[39m  Delete `··`                                                                                                                                   [2mprettier/prettier[22m[0m
+[0m  [2m77:1[22m   [33mwarning[39m  Delete `··`                                                                                                                                   [2mprettier/prettier[22m[0m
+[0m  [2m83:1[22m   [33mwarning[39m  Delete `··`                                                                                                                                   [2mprettier/prettier[22m[0m
+[0m  [2m86:61[22m  [33mwarning[39m  Delete `·`                                                                                                                                    [2mprettier/prettier[22m[0m
+[0m  [2m93:11[22m  [31merror[39m    Use a `type` instead of an `interface`                                                                                                        [2m@typescript-eslint/consistent-type-definitions[22m[0m
+[0m  [2m99:10[22m  [33mwarning[39m  Replace `<span·role="img"·aria-label={label}>{emoji}</span>` with `(⏎····<span·role="img"·aria-label={label}>⏎······{emoji}⏎····</span>⏎··)`  [2mprettier/prettier[22m[0m
+[0m[0m
+[0m[4m/home/arthur/Reactive-Resume/apps/client/src/pages/dashboard/settings/_sections/security.tsx[24m[0m
+[0m  [2m94:37[22m  [33mwarning[39m  'fieldState' is defined but never used. Allowed unused args must match /^_/u  [2munused-imports/no-unused-vars[22m[0m
+[0m[0m
+[0m[4m/home/arthur/Reactive-Resume/apps/client/src/pages/privacy-policy/page.tsx[24m[0m
+[0m   [2m4:3[22m   [33mwarning[39m  Delete `·`  [2mprettier/prettier[22m[0m
+[0m  [2m20:41[22m  [33mwarning[39m  Delete `⏎`  [2mprettier/prettier[22m[0m
+[0m[0m
+[0m[31m[1m✖ 38 problems (14 errors, 24 warnings)[22m[39m[0m
+[0m[31m[1m[22m[39m[31m[1m  4 errors and 22 warnings potentially fixable with the `--fix` option.[22m[39m[0m
+[0m[31m[1m[22m[39m[0m
+✖ 38 problems (14 errors, 24 warnings)
+
+  4 errors and 22 warnings are potentially fixable with the `--fix` option.
+

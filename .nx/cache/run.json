@@ -1,9 +1,109 @@
 {
   "run": {
-    "command": "nx run-many -t typecheck",
-    "startTime": "2025-09-06T16:41:26.440Z",
-    "endTime": "2025-09-06T16:41:26.456Z",
+    "command": "nx run-many -t lint",
+    "startTime": "2025-09-06T17:09:57.904Z",
+    "endTime": "2025-09-06T17:10:29.226Z",
     "inner": false
   },
-  "tasks": []
+  "tasks": [
+    {
+      "taskId": "utils:lint",
+      "target": "lint",
+      "projectName": "utils",
+      "hash": "887728675591365407",
+      "startTime": "2025-09-06T17:09:57.945Z",
+      "endTime": "2025-09-06T17:09:57.946Z",
+      "params": "",
+      "cacheStatus": "local-cache-hit",
+      "status": 0
+    },
+    {
+      "taskId": "schema:lint",
+      "target": "lint",
+      "projectName": "schema",
+      "hash": "10990615177934727987",
+      "startTime": "2025-09-06T17:09:57.954Z",
+      "endTime": "2025-09-06T17:09:57.959Z",
+      "params": "",
+      "cacheStatus": "local-cache-hit",
+      "status": 0
+    },
+    {
+      "taskId": "hooks:lint",
+      "target": "lint",
+      "projectName": "hooks",
+      "hash": "5804496405329248165",
+      "startTime": "2025-09-06T17:09:57.968Z",
+      "endTime": "2025-09-06T17:09:57.971Z",
+      "params": "",
+      "cacheStatus": "local-cache-hit",
+      "status": 0
+    },
+    {
+      "taskId": "dto:lint",
+      "target": "lint",
+      "projectName": "dto",
+      "hash": "17710495684844837929",
+      "startTime": "2025-09-06T17:09:58.043Z",
+      "endTime": "2025-09-06T17:09:58.048Z",
+      "params": "",
+      "cacheStatus": "local-cache-hit",
+      "status": 0
+    },
+    {
+      "taskId": "ui:lint",
+      "target": "lint",
+      "projectName": "ui",
+      "hash": "787856040328796651",
+      "startTime": "2025-09-06T17:09:58.045Z",
+      "endTime": "2025-09-06T17:09:58.048Z",
+      "params": "",
+      "cacheStatus": "local-cache-hit",
+      "status": 0
+    },
+    {
+      "taskId": "parser:lint",
+      "target": "lint",
+      "projectName": "parser",
+      "hash": "8850567455852683022",
+      "startTime": "2025-09-06T17:09:58.047Z",
+      "endTime": "2025-09-06T17:09:58.048Z",
+      "params": "",
+      "cacheStatus": "local-cache-hit",
+      "status": 0
+    },
+    {
+      "taskId": "server:lint",
+      "target": "lint",
+      "projectName": "server",
+      "hash": "7623795280145737522",
+      "startTime": "2025-09-06T17:09:58.050Z",
+      "endTime": "2025-09-06T17:09:58.063Z",
+      "params": "",
+      "cacheStatus": "local-cache-hit",
+      "status": 0
+    },
+    {
+      "taskId": "artboard:lint",
+      "target": "lint",
+      "projectName": "artboard",
+      "hash": "15128631590256822527",
+      "startTime": "2025-09-06T17:09:58.052Z",
+      "endTime": "2025-09-06T17:09:58.063Z",
+      "params": "",
+      "cacheStatus": "local-cache-hit",
+      "status": 0
+    },
+    {
+      "taskId": "client:lint",
+      "target": "lint",
+      "projectName": "client",
+      "hash": "2375561228212736606",
+      "startTime": "2025-09-06T17:09:58.053Z",
+      "endTime": "2025-09-06T17:10:29.222Z",
+      "params": "",
+      "cacheStatus": "cache-miss",
+      "status": 0
+    }
+  ]
 }

@@ -37,7 +37,7 @@ fi
 
 # 5. Check branch naming convention
 BRANCH_NAME=$(git rev-parse --abbrev-ref HEAD)
-if [[ ! $BRANCH_NAME =~ ^(main|develop|feature/|fix/|hotfix/|release/) ]]; then
+if ! echo "$BRANCH_NAME" | grep -qE "^(main|develop|feature/|fix/|hotfix/|release/)"; then
     echo "⚠️  Branch name '$BRANCH_NAME' doesn't follow convention (feature/, fix/, etc.)"
 fi
 

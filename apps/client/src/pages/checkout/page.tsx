@@ -171,7 +171,6 @@ export const CheckoutPage = () => {
         {/* Stripe Checkout Form */}
         <Elements stripe={stripe} options={options}>
           <StripeCheckoutForm
-            clientSecret={clientSecret}
             amount={Number.parseInt(amount ?? "0")}
             onSuccess={handlePaymentSuccess}
             onError={handlePaymentError}

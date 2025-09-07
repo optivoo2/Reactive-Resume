@@ -203,7 +203,7 @@ export class CreditsService {
         provider: data.provider,
         status: data.status.toUpperCase(),
         transactionId: data.correlationID,
-        metadata: data.metadata ?? null,
+        metadata: data.metadata || {},
       },
     });
   }
